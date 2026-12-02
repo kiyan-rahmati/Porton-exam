@@ -1,4 +1,4 @@
-# Proton Exam V2.1
+# Proton Exam V2.3 — Theme Studio
 
 A Persian RTL learning and assessment management demo built with HTML, CSS and vanilla JavaScript.
 
@@ -47,7 +47,7 @@ See `assets/README.md` for naming and format conventions. The folders are intent
 
 
 ## Artax Dev footer branding
-A shared responsive footer is mounted on the login view and the application dashboard. Add the approved logo at `assets/images/brand/artax-dev-logo.png`; the footer loads it automatically. Until the image is added, a branded fallback mark is shown.
+A shared responsive footer is mounted on the login view and the application dashboard. The approved Artax Dev golden logo is included at `assets/images/brand/artax-dev-logo.png` and is loaded automatically in the shared footer on the login screen and dashboard. A fallback mark remains available if the image cannot load.
 
 
 ## Responsive Foundation
@@ -66,3 +66,18 @@ Shared responsive rules are organized in `css/responsive/`. See `css/responsive/
 - Existing questions remain compatible: questions without difficulty are treated as medium, and questions without tags remain untagged.
 
 All metrics are calculated from the current browser's LocalStorage data. Difficulty and topic tags are manually assigned by the teacher; this release does not claim AI-generated classification.
+
+
+## Theme Studio (V2.3)
+
+The Theme Studio adds 12 visual themes that users can preview and apply from the dashboard palette button. The selected theme is saved per browser using `localStorage` and is restored on the next visit. Themes update shared design tokens for surfaces, text, borders, primary actions, and navigation.
+
+Available themes: Midnight, Arctic, Aurora, Sunset, Ocean, Cyberpunk, Forest, Royal, Rose, Dracula, Nord, and Solar.
+
+Theme implementation: `js/modules/theme-studio/theme-studio.js` and `css/components/theme-studio/theme-studio.css`. This is a client-side preference in the current demo; it is stored per browser, not synced across devices or accounts.
+
+
+## Artax Dev official logo
+- Included asset: `assets/images/brand/artax-dev-logo.png`.
+- Displayed in the shared footer across login and dashboard views.
+- Keep the filename and relative path unchanged when deploying so the footer can load the image.

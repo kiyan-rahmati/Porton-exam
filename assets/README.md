@@ -35,3 +35,6 @@
 `assets/images/brand/artax-dev-logo.png`
 
 فرمت PNG شفاف پیشنهاد می‌شود. اگر فایل هنوز اضافه نشده باشد، نشان حرف A به‌صورت جایگزین نمایش داده می‌شود؛ پس از قرار دادن لوگو، تصویر به‌صورت خودکار در فوتر صفحه ورود و پنل کاربری بارگذاری خواهد شد.
+
+
+Official Artax Dev footer logo: `images/brand/artax-dev-logo.png`.

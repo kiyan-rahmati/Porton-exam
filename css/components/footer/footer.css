@@ -8,8 +8,8 @@
 }
 .site-footer:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;left:-90px;top:-135px;border-radius:50%;background:radial-gradient(circle,rgba(127,105,230,.13),transparent 70%)}
 .footer-brand{display:flex;align-items:center;gap:14px;flex:none}
-.footer-logo-wrap{width:58px;height:58px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:17px;border:1px solid rgba(124,105,220,.17);background:linear-gradient(145deg,#fff,#f0edff);box-shadow:0 8px 22px rgba(83,67,170,.12)}
-.footer-logo{display:block;width:100%;height:100%;object-fit:contain;padding:5px}
+.footer-logo-wrap{width:92px;height:92px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(212,166,75,.55);background:#050505;box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 18px rgba(212,166,75,.12)}
+.footer-logo{display:block;width:100%;height:100%;object-fit:contain;padding:0}
 .footer-logo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(145deg,#25244f,#7764dc);color:white;font-size:26px;font-weight:900}
 .footer-logo-fallback[hidden]{display:none}
 .footer-brand-copy{display:grid;gap:3px;line-height:1.45}
@@ -21,7 +21,7 @@
 .footer-meta{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px 16px;font-size:9px;color:#9aa1b4;direction:ltr}
 .footer-meta b{color:#7667d5}
 .site-footer-login{margin:32px 0 0;padding:17px 18px;gap:14px;box-shadow:none;background:rgba(255,255,255,.72)}
-.site-footer-login .footer-logo-wrap{width:46px;height:46px;border-radius:14px}
+.site-footer-login .footer-logo-wrap{width:76px;height:76px;border-radius:14px}
 .site-footer-login .footer-description{text-align:right}
 .site-footer-login .footer-meta{direction:ltr;justify-content:flex-end}
 body.dark .site-footer{background:linear-gradient(115deg,rgba(27,32,55,.98),rgba(34,35,68,.96));border-color:#343653;color:#aab1ca}
@@ -29,4 +29,4 @@ body.dark .footer-brand-copy strong{color:#f1efff}
 body.dark .footer-brand-copy small,body.dark .footer-description p{color:#aab1ca}
 body.dark .footer-meta{color:#8992ad}
 @media(max-width:900px){.site-footer{margin:25px 14px 16px;align-items:flex-start;flex-direction:column;gap:16px}.footer-description{text-align:right;max-width:none}.footer-meta{justify-content:flex-start;direction:ltr}.site-footer-login{margin:28px 0 0}}
-@media(max-width:480px){.site-footer{padding:17px;border-radius:16px}.footer-logo-wrap{width:50px;height:50px}.footer-meta{flex-direction:column;gap:2px}.footer-brand-copy strong{font-size:12px}}
+@media(max-width:480px){.site-footer{padding:17px;border-radius:16px}.footer-logo-wrap{width:68px;height:68px}.footer-meta{flex-direction:column;gap:2px}.footer-brand-copy strong{font-size:12px}}
