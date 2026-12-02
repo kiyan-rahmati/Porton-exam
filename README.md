@@ -1,32 +1,30 @@
-# Proton Exam
+# Proton Exam V2
 
-A lightweight Persian RTL exam-management demo built with HTML, CSS and vanilla JavaScript.
+A Persian RTL learning and assessment management demo built with HTML, CSS and vanilla JavaScript.
 
 ## Run locally
-Because the app uses ES modules, run it through a local HTTP server (not `file://`).
-
 ```bash
 cd Proton-Exam
 python3 -m http.server 8000
 ```
-
 Open `http://localhost:8000`.
 
 ## Demo accounts
 - Teacher: `Teacher` / `Teacher`
 - Student: `Student` / `Student`
 
-## Features
-- Teacher and student dashboards
-- Course, student, question and exam management
-- Timed exams and automatic submission
-- Automatic grading on a 0–20 scale (pass mark: 10)
-- Results and leaderboard
-- LocalStorage persistence
-- Basic tab visibility warning
+## V2 highlights
+- Refined SaaS-style interface with responsive RTL layout and dark-mode support
+- Modular stylesheet layers: design tokens, layout, and component styles
+- Teacher workspace: students, courses, question bank, exam management and results
+- Student workspace: available exams, personal results and ranking
+- Learning intelligence dashboard: score distribution, average score and pass rate
+- Internal announcements: teachers can publish notices; students can read them
+- Artax Dev attribution footer across the application
+- Existing V1 exam flow and local data model preserved
 
-## Important limitations
-This is a front-end demo. Data is stored in the current browser only and does not sync across devices. Demo credentials and client-side anti-cheat are not secure. A real multi-user deployment requires a backend and database. Essay answers are saved but need teacher review; they are not included in automatic scoring.
+## Data and security notes
+This is still a front-end demonstration. Data is stored in the current browser using LocalStorage and is not synchronized between devices. Demo authentication and client-side monitoring are not production security controls. Analytics are calculated from local browser data, not live server telemetry. Essay answers require manual review. A production multi-institution service needs a backend, database, secure authentication, authorization and audit logging.
 
 ## Deploy
-The project is static and can be hosted on GitHub Pages. Keep `index.html` at the repository root.
+Static hosting such as GitHub Pages is supported. Keep `index.html` at the repository root.
