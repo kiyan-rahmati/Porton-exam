@@ -48,3 +48,21 @@ See `assets/README.md` for naming and format conventions. The folders are intent
 
 ## Artax Dev footer branding
 A shared responsive footer is mounted on the login view and the application dashboard. Add the approved logo at `assets/images/brand/artax-dev-logo.png`; the footer loads it automatically. Until the image is added, a branded fallback mark is shown.
+
+
+## Responsive Foundation
+
+Shared responsive rules are organized in `css/responsive/`. See `css/responsive/README.md` for breakpoints, conventions, and the viewport test checklist. The shared stylesheet is loaded after component styles.
+
+
+## V2.2 — Question Intelligence
+
+- Added question difficulty metadata (easy, medium, hard).
+- Added comma-separated topic tags for each question.
+- Added question-bank search across question text and tags.
+- Added course and difficulty filters.
+- Added a question intelligence overview with difficulty distribution and tag coverage.
+- Separated the question intelligence view into `js/modules/questions/` and its styles into `css/components/questions/`.
+- Existing questions remain compatible: questions without difficulty are treated as medium, and questions without tags remain untagged.
+
+All metrics are calculated from the current browser's LocalStorage data. Difficulty and topic tags are manually assigned by the teacher; this release does not claim AI-generated classification.
