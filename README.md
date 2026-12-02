@@ -1,83 +1,262 @@
-# Proton Exam V2.3 — Theme Studio
+\<div align="center">
 
-A Persian RTL learning and assessment management demo built with HTML, CSS and vanilla JavaScript.
+# ⚡ PROTON EXAM
 
-## Run locally
+### SMART ASSESSMENT · INTELLIGENT EDUCATION · MODERN EXPERIENCE
+
+**A modern examination and education management platform.**
+
+Built to transform the way educational assessments are created, managed, and experienced.
+
+\<br>
+
+
+
+\
+
+
+\<br>
+
+**Designed & Developed by Artax Dev**
+
+*Engineering the Future.*
+
+\</div>
+
+---
+
+## ✦ Overview
+
+**Proton Exam** is a modern, modular education and examination management platform designed to provide a structured and intuitive experience for administrators, teachers, and students.
+
+The project combines examination management, question intelligence, customizable workspaces, and responsive interface design in one unified environment.
+
+Our vision is to build an educational platform where functionality, flexibility, and user experience work together.
+
+## 🚀 Core Features
+
+### 🎓 Role-Based Experience
+
+- Dedicated administrator, teacher, and student demo environments.
+- Centralized administration dashboard.
+- User overview and account activation controls.
+- Role management interface.
+
+### 📝 Exam Studio
+
+- Create and configure examinations.
+- Set examination duration and passing thresholds.
+- Configure maximum attempts.
+- Schedule examination start times.
+- Randomize questions and answer options.
+- Duplicate existing examinations into new drafts.
+
+### 🧠 Question Intelligence
+
+- Organize questions by course.
+- Assign difficulty levels: Easy, Medium, and Hard.
+- Add topic tags to questions.
+- Search questions by content and tags.
+- Filter questions by course and difficulty.
+- View question-bank statistics and difficulty distribution.
+
+### 🎨 Theme Studio
+
+Personalize the application with 12 carefully designed visual themes:
+
+| Theme     | Visual Identity               |
+| --------- | ----------------------------- |
+| Midnight  | Deep navy and neon purple     |
+| Arctic    | Ice white and crystal blue    |
+| Aurora    | Emerald and turquoise         |
+| Sunset    | Warm orange and pink          |
+| Ocean     | Deep ocean blue               |
+| Cyberpunk | Neon purple and electric pink |
+| Forest    | Natural green and gold        |
+| Royal     | Imperial purple and gold      |
+| Rose      | Soft pink and violet          |
+| Dracula   | Charcoal and vibrant purple   |
+| Nord      | Cool Scandinavian colors      |
+| Solar     | Warm cream and amber          |
+
+- Live theme preview.
+- Instant theme switching.
+- Browser-based preference persistence.
+- Responsive theme selection interface.
+
+### 📊 Dashboard & Experience
+
+- Dashboard analytics and overview.
+- Examination workflow.
+- Notices and announcements.
+- Responsive layouts.
+- Persian RTL interface.
+- Shared Artax Dev branding.
+
+---
+
+## 🛠 Technology Stack
+
+| Technology         | Purpose                            |
+| ------------------ | ---------------------------------- |
+| HTML5              | Application structure              |
+| CSS3               | Styling and responsive layouts     |
+| Vanilla JavaScript | Application logic and interactions |
+| LocalStorage       | Browser-based data persistence     |
+| Git & GitHub       | Version control and collaboration  |
+
+**No frontend framework is required.** Proton Exam currently uses native web technologies and a modular project structure.
+
+---
+
+## 🏗 Project Architecture
+
+```text
+Proton-Exam/
+│
+├── assets/
+│   ├── fonts/
+│   └── images/
+│       ├── brand/
+│       ├── backgrounds/
+│       ├── illustrations/
+│       ├── avatars/
+│       ├── icons/
+│       ├── courses/
+│       ├── exams/
+│       ├── notices/
+│       └── ui/
+│
+├── css/
+│   ├── base/
+│   ├── components/
+│   ├── layout/
+│   └── responsive/
+│
+├── js/
+│   ├── components/
+│   ├── modules/
+│   │   ├── analytics/
+│   │   ├── notices/
+│   │   ├── questions/
+│   │   └── theme-studio/
+│   └── services/
+│
+├── index.html
+└── README.md
+```
+
+The project separates application modules, shared components, styles, and assets to make future development and maintenance easier.
+
+---
+
+## ⚡ Getting Started
+
+### Requirements
+
+- A modern web browser.
+- Python 3 or another local static HTTP server.
+
+### Installation
+
+Clone the repository:
+
 ```bash
-cd Proton-Exam
+git clone https://github.com/kiyan-rahmati/Porton-exam.git
+```
+
+Navigate to the project:
+
+```bash
+cd Porton-exam
+```
+
+Start a local server:
+
+```bash
 python3 -m http.server 8000
 ```
-Open `http://localhost:8000`.
 
-## Demo accounts
-- Admin: `Admin` / `Admin`
-- Teacher: `Teacher` / `Teacher`
-- Student: `Student` / `Student`
+Open your browser:
 
-## V2.1 highlights
-- Admin Center with user overview, role management and account activation controls
-- Three demo roles: administrator, teacher and student
-- Exam Studio with configurable duration, pass threshold, attempt limit, optional start time, question order and option randomization
-- Duplicate an existing exam into a new unpublished draft
-- Existing V2 dashboard, analytics, notices, exam flow and responsive RTL interface retained
-- Modular styles for the V2.1 admin and exam studio experience
+```text
+http://localhost:8000
+```
 
-## Important limitations
-This is still a front-end demonstration. Data is stored in the current browser using LocalStorage and is not synchronized between devices. Demo credentials and client-side role controls are not production security. A real multi-user platform needs backend authentication, server-side authorization, database persistence, audit logs and API validation. Scheduled start time, attempt limit, question order and option randomization are applied in the browser demo. These controls can be bypassed by editing browser data, so they are not secure enforcement. A production deployment must enforce all rules on the backend.
+---
 
-## Deploy
-Static hosting such as GitHub Pages is supported. Keep `index.html` at the repository root.
+## 🔐 Demo Accounts
 
+The current demonstration includes three predefined roles.
 
-## Assets structure
+| Role          | Username  | Password  |
+| ------------- | --------- | --------- |
+| Administrator | `Admin`   | `Admin`   |
+| Teacher       | `Teacher` | `Teacher` |
+| Student       | `Student` | `Student` |
 
-Project images and local visual resources are organized under `assets/`:
-- `assets/images/brand/` — product and developer logos
-- `assets/images/backgrounds/` — page backgrounds
-- `assets/images/illustrations/` — empty states and illustrations
-- `assets/images/avatars/` — profile images
-- `assets/images/icons/` — custom image icons
-- `assets/images/courses/` — course thumbnails
-- `assets/images/exams/` — exam-related images
-- `assets/images/notices/` — announcement images
-- `assets/images/ui/` — decorative UI graphics
-- `assets/fonts/` — optional local fonts
+These credentials are for demonstration purposes only.
 
-See `assets/README.md` for naming and format conventions. The folders are intentionally empty until approved assets are added.
+---
 
+## ⚠️ Current Development Status
 
-## Artax Dev footer branding
-A shared responsive footer is mounted on the login view and the application dashboard. The approved Artax Dev golden logo is included at `assets/images/brand/artax-dev-logo.png` and is loaded automatically in the shared footer on the login screen and dashboard. A fallback mark remains available if the image cannot load.
+Proton Exam is currently a **front-end demonstration**, not a production-ready multi-user platform.
 
+Current implementation details:
 
-## Responsive Foundation
+- Application data is stored in browser LocalStorage.
+- Data is not synchronized across devices.
+- Authentication and role controls are client-side demonstrations.
+- Examination scheduling, attempt limits, and randomization are enforced in the browser demo.
+- Question difficulty and topic tags are assigned manually.
 
-Shared responsive rules are organized in `css/responsive/`. See `css/responsive/README.md` for breakpoints, conventions, and the viewport test checklist. The shared stylesheet is loaded after component styles.
+### Production Requirements
 
+A production deployment will require:
 
-## V2.2 — Question Intelligence
+- Secure backend authentication.
+- Server-side role-based authorization.
+- Database persistence.
+- Server-side examination validation.
+- API security and input validation.
+- Audit logs and reliable data management.
 
-- Added question difficulty metadata (easy, medium, hard).
-- Added comma-separated topic tags for each question.
-- Added question-bank search across question text and tags.
-- Added course and difficulty filters.
-- Added a question intelligence overview with difficulty distribution and tag coverage.
-- Separated the question intelligence view into `js/modules/questions/` and its styles into `css/components/questions/`.
-- Existing questions remain compatible: questions without difficulty are treated as medium, and questions without tags remain untagged.
+We aim to evolve the current frontend foundation into a more complete educational management platform.
 
-All metrics are calculated from the current browser's LocalStorage data. Difficulty and topic tags are manually assigned by the teacher; this release does not claim AI-generated classification.
+---
 
+## 🗺 Development Roadmap
 
-## Theme Studio (V2.3)
+Our planned development direction:
 
-The Theme Studio adds 12 visual themes that users can preview and apply from the dashboard palette button. The selected theme is saved per browser using `localStorage` and is restored on the next visit. Themes update shared design tokens for surfaces, text, borders, primary actions, and navigation.
+- [x] V2.1 — Administration Center & Exam Studio
+- [x] V2.2 — Question Intelligence
+- [x] V2.3 — Theme Studio & Visual Customization
+- [ ] Advanced examination analytics
+- [ ] Persian and English language support
+- [ ] Backend architecture and database integration
+- [ ] Secure authentication and authorization
+- [ ] Multi-user data synchronization
 
-Available themes: Midnight, Arctic, Aurora, Sunset, Ocean, Cyberpunk, Forest, Royal, Rose, Dracula, Nord, and Solar.
+*Roadmap items represent development goals and are not yet implemented unless marked complete.*
 
-Theme implementation: `js/modules/theme-studio/theme-studio.js` and `css/components/theme-studio/theme-studio.css`. This is a client-side preference in the current demo; it is stored per browser, not synced across devices or accounts.
+---
 
+## 🏛 About Artax Dev
 
-## Artax Dev official logo
-- Included asset: `assets/images/brand/artax-dev-logo.png`.
-- Displayed in the shared footer across login and dashboard views.
-- Keep the filename and relative path unchanged when deploying so the footer can load the image.
+**Artax Dev** is the development identity behind Proton Exam.
+
+We focus on engineering thoughtful digital products, combining clean architecture, modern interfaces, and practical software solutions.
+
+\<div align="center">
+
+### ARTAX DEV
+
+**ENGINEERING THE FUTURE**
+
+*Built with ambition. Designed with purpose. Engineered for tomorrow.*
+
+© 2026 Artax Dev. All Rights Reserved.
+
+\</div>
