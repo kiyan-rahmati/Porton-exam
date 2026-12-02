@@ -1,4 +1,4 @@
-\<div align="center">
+
 
 # ⚡ PROTON EXAM
 
@@ -8,20 +8,19 @@
 
 Built to transform the way educational assessments are created, managed, and experienced.
 
-\<br>
 
 
 
-\
 
 
-\<br>
+
+
+  
 
 **Designed & Developed by Artax Dev**
 
 *Engineering the Future.*
 
-\</div>
 
 ---
 
@@ -249,7 +248,6 @@ Our planned development direction:
 
 We focus on engineering thoughtful digital products, combining clean architecture, modern interfaces, and practical software solutions.
 
-\<div align="center">
 
 ### ARTAX DEV
 
@@ -259,4 +257,3 @@ We focus on engineering thoughtful digital products, combining clean architectur
 
 © 2026 Artax Dev. All Rights Reserved.
 
-\</div>
