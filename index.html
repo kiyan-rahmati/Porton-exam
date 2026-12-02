@@ -5,7 +5,14 @@
   <meta name="theme-color" content="#0b1020"><title>Proton Exam | سامانه آزمون هوشمند</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/base/tokens.css"> <link rel="stylesheet" href="css/components/v2.css"><link rel="stylesheet" href="css/layout/footer.css"><link rel="stylesheet" href="css/components/analytics/analytics.css"> <link rel="stylesheet" href="css/components/notices/notices.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/components/v2.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/analytics/analytics.css">
+  <link rel="stylesheet" href="css/components/notices/notices.css">
+  <link rel="stylesheet" href="css/components/admin-studio.css">
+  <link rel="stylesheet" href="css/components/footer/footer.css">
 </head>
 <body>
   <div id="app">
@@ -25,7 +32,7 @@
           <button class="btn btn-primary btn-wide" type="submit">ورود به حساب <span>←</span></button>
           <p id="login-error" class="error-text"></p>
         </form>
-        <div class="demo-box"><strong>ورود آزمایشی</strong><div><span>استاد: <b>Teacher / Teacher</b></span><button data-fill="teacher">استفاده</button></div><div><span>دانشجو: <b>Student / Student</b></span><button data-fill="student">استفاده</button></div></div>
+        <div class="demo-box"><strong>ورود آزمایشی</strong><div><span>مدیر سامانه: <b>Admin / Admin</b></span><button data-fill="admin">استفاده</button></div><div><span>استاد: <b>Teacher / Teacher</b></span><button data-fill="teacher">استفاده</button></div><div><span>دانشجو: <b>Student / Student</b></span><button data-fill="student">استفاده</button></div></div>
         <p class="login-note">این نسخه صرفاً نمایشی است و اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
       </div>
     </section>
@@ -38,7 +45,8 @@
       </aside>
       <main class="main-area">
         <header class="topbar"><button id="mobile-menu" class="icon-btn">☰</button><div class="breadcrumb">فضای آموزشی <span>/</span> <b id="page-name">داشبورد</b></div><div class="top-actions"><button class="icon-btn" id="theme-btn" title="تغییر تم">☼</button><div class="user-chip"><div class="avatar" id="user-avatar">S</div><div><b id="user-name">دانشجو</b><small id="user-role">دانشجو</small></div></div></div></header>
-        <div id="page-content" class="page-content"></div> <footer class="site-footer"><div class="footer-brand"><span class="footer-mark">A</span><div class="footer-copy"><strong>ARTAX DEV</strong><small>Engineering the Future</small></div></div><div class="footer-copy">پروتون، حاصل تفکر مهندسی و تلاش برای ساخت تجربه‌ای هوشمندتر در مدیریت و ارزیابی آموزشی.<small>Designed &amp; Developed by Artax Dev · © 2026 Proton Exam. All Rights Reserved.</small></div></footer>
+        <div id="page-content" class="page-content"></div>
+
       </main>
     </section>
     <div id="modal-root"></div><div id="toast-root" class="toast-root"></div>
