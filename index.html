@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><title>Proton Exam | سامانه آزمون هوشمند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="login-view" class="login-shell">
+      <div class="login-art">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="brand brand-large"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="art-copy"><span class="eyebrow">LEARN · TEST · GROW</span><h1>مسیر پیشرفتت<br><em>از اینجا شروع می‌شه.</em></h1><p>یک تجربه ساده، سریع و مدرن برای یادگیری و سنجش دانش.</p></div>
+        <div class="art-foot"><span>نسخه نمایشی · ۲۰۲۶</span><span>01 / 04</span></div>
+      </div>
+      <div class="login-panel">
+        <div class="mobile-brand brand"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="login-heading"><span class="eyebrow">WELCOME BACK</span><h2>خوش برگشتی 👋</h2><p>برای ورود به پنل خودت، اطلاعاتت رو وارد کن.</p></div>
+        <form id="login-form" class="form-stack">
+          <label>نام کاربری<input id="username" autocomplete="username" placeholder="مثلاً Student" required></label>
+          <label>رمز عبور<div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button type="button" id="toggle-password" aria-label="نمایش رمز">◉</button></div></label>
+          <button class="btn btn-primary btn-wide" type="submit">ورود به حساب <span>←</span></button>
+          <p id="login-error" class="error-text"></p>
+        </form>
+        <div class="demo-box"><strong>ورود آزمایشی</strong><div><span>استاد: <b>Teacher / Teacher</b></span><button data-fill="teacher">استفاده</button></div><div><span>دانشجو: <b>Student / Student</b></span><button data-fill="student">استفاده</button></div></div>
+        <p class="login-note">این نسخه صرفاً نمایشی است و اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
+      </div>
+    </section>
+    <section id="dashboard-view" class="dashboard hidden">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="workspace"><span class="workspace-icon">✦</span><div><b>فضای آموزشی</b><small>نسخه آزمایشی</small></div><span class="chevron">⌄</span></div>
+        <div class="nav-label">منوی اصلی</div><nav id="sidebar-nav"></nav>
+        <div class="sidebar-bottom"><div class="help-card"><span>✧</span><b>قدم‌به‌قدم بهتر شو</b><small>هر آزمون، یک فرصت تازه‌ست.</small></div><button id="logout-btn" class="logout-btn">↪ خروج از حساب</button></div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar"><button id="mobile-menu" class="icon-btn">☰</button><div class="breadcrumb">فضای آموزشی <span>/</span> <b id="page-name">داشبورد</b></div><div class="top-actions"><button class="icon-btn" id="theme-btn" title="تغییر تم">☼</button><div class="user-chip"><div class="avatar" id="user-avatar">S</div><div><b id="user-name">دانشجو</b><small id="user-role">دانشجو</small></div></div></div></header>
+        <div id="page-content" class="page-content"></div>
+      </main>
+    </section>
+    <div id="modal-root"></div><div id="toast-root" class="toast-root"></div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body></html>
