@@ -1,0 +1,17 @@
+{
+  "name": "proton-exam",
+  "version": "2.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Proton Exam 2.5.1 Orbit Edition \u2014 redesigned assessment workspace",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "website:install": "cd website && bundle install",
+    "website:dev": "cd website && bundle exec jekyll serve",
+    "website:build": "cd website && bundle exec jekyll build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

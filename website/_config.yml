@@ -1,0 +1,19 @@
+title: Proton Exam
+description: Smart Assessment & Education Management Platform
+url: "https://kiyan-rahmati.github.io"
+baseurl: "/Porton-exam"
+lang: en
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+header_pages:
+  - docs/index.md
+  - docs/getting-started.md
+  - docs/architecture.md
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
