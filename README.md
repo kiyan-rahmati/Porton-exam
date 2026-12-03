@@ -96,3 +96,42 @@ Theme implementation: `js/modules/theme-studio/theme-studio.js` and `css/compone
 
 ### Profile storage note
 Profile photos are stored as data URLs in LocalStorage. The demo limits uploaded images to 1 MB. This is a browser-only convenience, not secure file storage. A production release should move profile metadata and image uploads to an authenticated backend with access controls.
+
+
+## Local Network Server (V2.4.1 foundation)
+
+The project now includes a lightweight Node.js server and JSON persistence layer.
+It serves the app and exposes starter authentication endpoints:
+
+- `GET /api/health`
+- `POST /api/register` — student registration (name, username, password, Iranian national code)
+- `POST /api/login`
+- `POST /api/logout`
+- `GET /api/me`
+
+### Run on Ubuntu
+
+1. Install Node.js 20 or newer.
+2. In the project directory, create a secret and start the server:
+
+```bash
+export PROTON_ID_SECRET="$(openssl rand -hex 32)"
+npm start
+```
+
+3. Open `http://localhost:8000`.
+4. To use it from another device on the same Wi-Fi/LAN, find the server computer's LAN IP with `hostname -I`, then open `http://LAN-IP:8000` on the other device. Allow TCP port 8000 in the host firewall only on the trusted private network.
+
+### JSON storage
+
+Runtime files are created automatically in `data/`: `users.json`, `exams.json`,
+`questions.json`, `results.json`, and `settings.json`. Back up this folder securely.
+Real data files are excluded from Git by `.gitignore`.
+
+### Important security notes
+
+- Iranian national codes are validated and stored only as an HMAC digest, not as plaintext. Keep `PROTON_ID_SECRET` private and back it up securely; changing or losing it prevents matching existing national-code records.
+- Passwords are stored as scrypt hashes. Session cookies are HttpOnly and SameSite=Strict.
+- The registration/login API is a backend foundation; the existing demo frontend login has not yet been migrated to these API endpoints. The current interface still contains demo accounts until the next integration step.
+- This starter server is intended for a trusted LAN test, not exposure to the public internet. It uses HTTP on the LAN, in-memory sessions, and JSON files; it is not yet a production-grade multi-user database. Do not use real student identity data until HTTPS, authorization, backups, audit logging, CSRF protections, and applicable privacy/legal requirements have been reviewed.
+- Do not commit `.env` or runtime JSON files to GitHub.
