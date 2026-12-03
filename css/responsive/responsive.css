@@ -1,0 +1,89 @@
+/*
+ * Proton Exam — Responsive Foundation
+ * Central responsive overrides and shared mobile/tablet utilities.
+ * Keep component-specific styling in component files; place cross-app
+ * breakpoints and layout corrections here.
+ */
+
+/* Fluid media and safe sizing */
+*, *::before, *::after { box-sizing: border-box; }
+img, svg, video, canvas { max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { max-width: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-width: 320px; overflow-x: hidden; }
+#app { min-height: 100vh; }
+
+/* Wide desktop: keep content readable instead of stretching indefinitely */
+@media (min-width: 1440px) {
+  .page-content { max-width: 1600px; margin-inline: auto; }
+}
+
+/* Laptop and compact desktop */
+@media (max-width: 1100px) {
+  .analytics-grid { grid-template-columns: 1fr; }
+  .content-grid { grid-template-columns: minmax(0, 1fr); }
+  .table-wrap, .table-responsive { max-width: 100%; overflow-x: auto; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .page-content { min-width: 0; }
+  .page-heading { flex-wrap: wrap; }
+  .page-heading > * { min-width: 0; }
+  .form-grid, .modal-form { grid-template-columns: minmax(0, 1fr); }
+  .modal-form .full { grid-column: auto; }
+  .site-footer { gap: 18px; }
+  .footer-brand, .footer-copy, .footer-meta { min-width: 0; }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .page-content { padding-inline: 14px; }
+  .panel, .stat-card, .question-box, .exam-top { min-width: 0; }
+  .panel { overflow-wrap: anywhere; }
+  .table-wrap, .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 560px; }
+  .analytics-bars { gap: 8px; overflow-x: auto; }
+  .site-footer {
+    margin: 22px 12px 12px;
+    padding: 22px 18px;
+    align-items: flex-start;
+  }
+  .site-footer .footer-brand {
+    width: 100%;
+    align-items: center;
+  }
+  .site-footer .footer-logo,
+  .site-footer .footer-logo img {
+    max-width: 150px;
+    max-height: 58px;
+    object-fit: contain;
+  }
+  .site-footer .footer-links { flex-wrap: wrap; }
+  .toast-root { left: 12px; right: 12px; bottom: 12px; }
+  .toast { max-width: 100%; }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .page-content { padding-inline: 11px; }
+  .page-heading { align-items: stretch; }
+  .page-heading .btn { white-space: normal; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { padding: 11px; }
+  .stat-value { font-size: clamp(18px, 6vw, 23px); }
+  .site-footer { padding: 18px 14px; }
+  .site-footer .footer-logo,
+  .site-footer .footer-logo img { max-width: 125px; max-height: 48px; }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "proton-exam",
+  "version": "2.4.2",
+  "private": true,
+  "type": "module",
+  "description": "Proton Exam account bootstrap and local-network foundation",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
