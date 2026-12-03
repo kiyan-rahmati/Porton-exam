@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#0b1020"><title>Proton Exam | سامانه آزمون هوشمند</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/images/brand/proton-icon.png">\n  <link rel="stylesheet" href="css/style.css">\n  <link rel="stylesheet" href="css/components/profile.css">
   <link rel="stylesheet" href="css/base/tokens.css">
   <link rel="stylesheet" href="css/components/v2.css">
   <link rel="stylesheet" href="css/layout/footer.css">
@@ -22,12 +22,12 @@
     <section id="login-view" class="login-shell">
       <div class="login-art">
         <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="brand brand-large"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="brand brand-large"><img class="proton-brand-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
         <div class="art-copy"><span class="eyebrow">LEARN · TEST · GROW</span><h1>مسیر پیشرفتت<br><em>از اینجا شروع می‌شه.</em></h1><p>یک تجربه ساده، سریع و مدرن برای یادگیری و سنجش دانش.</p></div>
         <div class="art-foot"><span>نسخه نمایشی · ۲۰۲۶</span><span>01 / 04</span></div>
       </div>
       <div class="login-panel">
-        <div class="mobile-brand brand"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="mobile-brand brand"><img class="proton-brand-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
         <div class="login-heading"><span class="eyebrow">WELCOME BACK</span><h2>خوش برگشتی 👋</h2><p>برای ورود به پنل خودت، اطلاعاتت رو وارد کن.</p></div>
         <form id="login-form" class="form-stack">
           <label>نام کاربری<input id="username" autocomplete="username" placeholder="مثلاً Student" required></label>
@@ -41,13 +41,13 @@
     </section>
     <section id="dashboard-view" class="dashboard hidden">
       <aside class="sidebar">
-        <div class="brand"><span class="brand-mark">P</span><span>proton<span class="brand-light">exam</span></span></div>
+        <div class="brand"><img class="proton-sidebar-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
         <div class="workspace"><span class="workspace-icon">✦</span><div><b>فضای آموزشی</b><small>نسخه آزمایشی</small></div><span class="chevron">⌄</span></div>
         <div class="nav-label">منوی اصلی</div><nav id="sidebar-nav"></nav>
         <div class="sidebar-bottom"><div class="help-card"><span>✧</span><b>قدم‌به‌قدم بهتر شو</b><small>هر آزمون، یک فرصت تازه‌ست.</small></div><button id="logout-btn" class="logout-btn">↪ خروج از حساب</button></div>
       </aside>
       <main class="main-area">
-        <header class="topbar"><button id="mobile-menu" class="icon-btn">☰</button><div class="breadcrumb">فضای آموزشی <span>/</span> <b id="page-name">داشبورد</b></div><div class="top-actions"><button class="icon-btn theme-studio-trigger" id="theme-studio-btn" title="شخصی‌سازی ظاهر" aria-label="شخصی‌سازی ظاهر">◈</button><div class="user-chip"><div class="avatar" id="user-avatar">S</div><div><b id="user-name">دانشجو</b><small id="user-role">دانشجو</small></div></div></div></header>
+        <header class="topbar"><button id="mobile-menu" class="icon-btn">☰</button><div class="breadcrumb"><img class="proton-topbar-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"><span>/</span> <b id="page-name">داشبورد</b></div><div class="top-actions"><button class="icon-btn theme-studio-trigger" id="theme-studio-btn" title="شخصی‌سازی ظاهر" aria-label="شخصی‌سازی ظاهر">◈</button><button class="user-chip user-chip-button" id="profile-shortcut" type="button" title="پروفایل من"><div class="avatar" id="user-avatar">S</div><div><b id="user-name">دانشجو</b><small id="user-role">دانشجو</small></div><span class="profile-edit-mark">⚙</span></button></div></header>
         <div id="page-content" class="page-content"></div>
 
       </main>
