@@ -1,0 +1,1 @@
+export const CONFIG = { appName: "Proton Exam", passMark: 10, maxScore: 20, demoUsers: [{username:"Admin",password:"Admin",role:"admin",name:"مدیر سامانه"},{username:"Teacher",password:"Teacher",role:"teacher",name:"مدیر آموزش"},{username:"Student",password:"Student",role:"student",name:"آرمان رضایی"}] };

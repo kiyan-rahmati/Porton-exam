@@ -1,0 +1,5 @@
+
+.main-area{min-height:100vh}.page-content{min-height:calc(100vh - 150px)}
+.site-footer{margin:38px 30px 22px;padding:18px 22px;border:1px solid var(--px-line);border-radius:18px;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--px-muted);font-size:11px}
+.site-footer strong{color:#293454;letter-spacing:1.5px}.site-footer .footer-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#25244f,#7764dc);color:#fff;font-weight:900;font-size:16px}
+.footer-brand{display:flex;align-items:center;gap:11px}.footer-copy{line-height:1.9}.footer-copy small{display:block;color:#9aa2b4}
