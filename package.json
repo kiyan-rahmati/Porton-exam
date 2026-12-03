@@ -1,0 +1,14 @@
+{
+  "name": "proton-exam",
+  "version": "2.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Proton Exam 2.5 Orbit Edition — redesigned assessment workspace",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
