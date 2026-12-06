@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser, type UserRole } from './services/auth'
 import {
   Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
   Check, ChevronDown, CircleHelp, ClipboardCheck,
@@ -12,14 +13,19 @@ type Language = 'en' | 'fa'
 type Page = 'overview' | 'exams' | 'courses' | 'people' | 'reports' | 'settings'
 
 const language = ref<Language>('en')
-const role = ref<Role>('admin')
+const role = ref<Role>('student')
+const currentUser = ref<AuthUser | null>(null)
+const authMode = ref<'login' | 'register'>('login')
+const fullName = ref('')
+const authError = ref('')
+const authBusy = ref(false)
 const page = ref<Page>('overview')
 const loggedIn = ref(false)
 const mobileOpen = ref(false)
 const dark = ref(true)
 const selectedTheme = ref('violet')
-const email = ref('demo@proton.exam')
-const password = ref('proton123')
+const email = ref('admin@proton.exam')
+const password = ref('ProtonAdmin123!')
 const showLogin = ref(false)
 const notice = ref('')
 
@@ -28,7 +34,7 @@ const copy = {
     product: 'Smart assessment, clearer progress.',
     navOverview: 'Overview', navExams: 'Examinations', navCourses: 'Courses',
     navPeople: 'People & roles', navReports: 'Reports & insights', navSettings: 'Settings',
-    signIn: 'Sign in to workspace', demo: 'Explore the live demo', getStarted: 'Get started',
+    signIn: 'Sign in to workspace', register: 'Create account', fullName: 'Full name', createAccount: 'Create student account', demoCredentials: 'Demo: admin@proton.exam / ProtonAdmin123!', registerNote: 'New accounts are created with the Student role.', demo: 'Explore the live demo', getStarted: 'Get started',
     learnMore: 'Explore the platform', role: 'Choose a demo role', email: 'Email address',
     password: 'Password', continue: 'Continue to workspace', demoNote: 'Demo only · No real account is created',
     welcome: 'Welcome back', overview: 'Workspace overview', today: 'Here is what is happening in your learning space.',
@@ -61,7 +67,7 @@ const copy = {
     product: 'ارزیابی هوشمند، مسیر یادگیری روشن‌تر.',
     navOverview: 'نمای کلی', navExams: 'آزمون‌ها', navCourses: 'دوره‌ها',
     navPeople: 'کاربران و نقش‌ها', navReports: 'گزارش‌ها و تحلیل', navSettings: 'تنظیمات',
-    signIn: 'ورود به فضای کاری', demo: 'مشاهده نسخه آزمایشی', getStarted: 'شروع کنید',
+    signIn: 'ورود به فضای کاری', register: 'ایجاد حساب', fullName: 'نام کامل', createAccount: 'ساخت حساب دانشجو', demoCredentials: 'حساب آزمایشی: admin@proton.exam / ProtonAdmin123!', registerNote: 'حساب‌های جدید با نقش دانشجو ساخته می‌شوند.', demo: 'مشاهده نسخه آزمایشی', getStarted: 'شروع کنید',
     learnMore: 'آشنایی با پلتفرم', role: 'انتخاب نقش آزمایشی', email: 'آدرس ایمیل',
     password: 'رمز عبور', continue: 'ورود به فضای کاری', demoNote: 'صرفاً نمایشی · حساب واقعی ساخته نمی‌شود',
     welcome: 'خوش برگشتی', overview: 'نمای کلی فضای کاری', today: 'وضعیت امروز محیط آموزشی شما.',
@@ -130,18 +136,46 @@ const exams = [
 ]
 const chartBars = [38, 55, 46, 70, 58, 84, 66, 92, 73, 62, 88, 76]
 const currentTheme = computed(() => selectedTheme.value)
-function enterDemo(nextRole: Role) {
-  role.value = nextRole
+function applyUser(user: AuthUser) {
+  currentUser.value = user
+  role.value = user.role
   loggedIn.value = true
   showLogin.value = false
   page.value = 'overview'
-  notice.value = ''
+  authError.value = ''
+}
+onMounted(async () => {
+  await initializeAuth()
+  const existingUser = getCurrentUser()
+  if (existingUser) applyUser(existingUser)
+})
+async function submitAuth() {
+  authBusy.value = true
+  authError.value = ''
+  try {
+    const user = authMode.value === 'login'
+      ? await signIn(email.value, password.value)
+      : await signUp(fullName.value, email.value, password.value)
+    applyUser(user)
+  } catch (error) {
+    authError.value = error instanceof Error ? error.message : 'Authentication failed. Please try again.'
+  } finally {
+    authBusy.value = false
+  }
+}
+function openAuth(mode: 'login' | 'register' = 'login') {
+  authMode.value = mode
+  authError.value = ''
+  showLogin.value = true
 }
 function signOut() {
+  clearAuthSession()
+  currentUser.value = null
   loggedIn.value = false
   showLogin.value = false
   page.value = 'overview'
   mobileOpen.value = false
+  password.value = ''
 }
 function changePage(nextPage: Page) {
   page.value = nextPage
@@ -167,19 +201,19 @@ function notifySaved() {
         <nav class="public-nav"><a href="#features">{{ t.featureOne }}</a><a href="#preview">{{ t.preview }}</a></nav>
         <div class="header-actions">
           <button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button>
-          <button class="button button-quiet" @click="showLogin = true">{{ t.signIn }}</button>
-          <button class="button button-primary" @click="showLogin = true">{{ t.getStarted }} <ArrowRight :size="16" /></button>
+          <button class="button button-quiet" @click="openAuth('login')">{{ t.signIn }}</button>
+          <button class="button button-primary" @click="openAuth('register')">{{ t.getStarted }} <ArrowRight :size="16" /></button>
         </div>
       </header>
 
       <main v-if="!showLogin" class="landing">
         <section class="landing-hero">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.roleBadge }} · V0.2.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.roleBadge }} · V0.3.0</div>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
             <div class="hero-buttons">
-              <button class="button button-primary button-large" @click="showLogin = true">{{ t.demo }} <ArrowRight :size="17" /></button>
+              <button class="button button-primary button-large" @click="openAuth('login')">{{ t.demo }} <ArrowRight :size="17" /></button>
               <a class="button button-outline button-large" href="#features">{{ t.learnMore }}</a>
             </div>
             <div class="trust-line"><ShieldCheck :size="15" /> {{ t.prototype }}</div>
@@ -201,23 +235,26 @@ function notifySaved() {
             <article class="feature-card"><span class="feature-icon blue"><Users :size="21" /></span><h3>{{ t.featureThree }}</h3><p>{{ t.featureThreeText }}</p><span class="feature-number">03</span></article>
           </div>
         </section>
-        <section id="preview" class="preview-band"><div><span class="section-kicker">A NEW LEARNING WORKSPACE</span><h2>{{ t.product }}</h2><p>{{ t.prototypeText }}</p></div><button class="button button-primary" @click="showLogin = true">{{ t.demo }} <ArrowRight :size="16" /></button></section>
+        <section id="preview" class="preview-band"><div><span class="section-kicker">A NEW LEARNING WORKSPACE</span><h2>{{ t.product }}</h2><p>{{ t.prototypeText }}</p></div><button class="button button-primary" @click="openAuth('login')">{{ t.demo }} <ArrowRight :size="16" /></button></section>
         <footer class="public-footer"><span>© 2026 Proton Exam</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
       <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.2.0</span><h1>{{ t.signIn }}</h1><p>{{ t.demoNote }}</p></section>
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.3.0</span><h1>{{ t.signIn }}</h1><p>{{ t.demoNote }}</p></section>
         <section class="login-panel">
-          <div class="login-panel-head"><span class="section-kicker">{{ t.role }}</span><div class="role-options">
-            <button :class="{ selected: role === 'admin' }" @click="role = 'admin'"><ShieldCheck :size="17" /><b>{{ t.admin }}</b><small>{{ t.adminDesc }}</small></button>
-            <button :class="{ selected: role === 'teacher' }" @click="role = 'teacher'"><BookOpen :size="17" /><b>{{ t.teacher }}</b><small>{{ t.teacherDesc }}</small></button>
-            <button :class="{ selected: role === 'student' }" @click="role = 'student'"><GraduationCap :size="17" /><b>{{ t.student }}</b><small>{{ t.studentDesc }}</small></button>
-          </div></div>
-          <form class="login-form" @submit.prevent="enterDemo(role)">
+          <div class="login-panel-head">
+            <div class="auth-mode-tabs">
+              <button type="button" :class="{ active: authMode === 'login' }" @click="openAuth('login')">{{ t.signIn }}</button>
+              <button type="button" :class="{ active: authMode === 'register' }" @click="openAuth('register')">{{ t.register }}</button>
+            </div>
+          </div>
+          <form class="login-form" @submit.prevent="submitAuth">
+            <label v-if="authMode === 'register'">{{ t.fullName }}<input v-model="fullName" type="text" autocomplete="name" minlength="2" required /></label>
             <label>{{ t.email }}<input v-model="email" type="email" autocomplete="username" required /></label>
-            <label>{{ t.password }}<input v-model="password" type="password" autocomplete="current-password" required /></label>
-            <button class="button button-primary button-full" type="submit">{{ t.continue }} <ArrowRight :size="16" /></button>
-            <p class="demo-hint"><ShieldCheck :size="14" /> {{ t.demoNote }}</p>
+            <label>{{ t.password }}<input v-model="password" type="password" :autocomplete="authMode === 'login' ? 'current-password' : 'new-password'" minlength="8" required /></label>
+            <p v-if="authError" class="auth-error" role="alert">{{ authError }}</p>
+            <button class="button button-primary button-full" type="submit" :disabled="authBusy">{{ authBusy ? 'Please wait…' : authMode === 'login' ? t.continue : t.createAccount }} <ArrowRight :size="16" /></button>
+            <p class="demo-hint"><ShieldCheck :size="14" /> {{ authMode === 'login' ? t.demoCredentials : t.registerNote }}</p>
           </form>
         </section>
       </main>
@@ -234,7 +271,7 @@ function notifySaved() {
         </nav>
         <div class="sidebar-bottom">
           <div class="help-card"><CircleHelp :size="18" /><b>{{ t.help }}</b><small>{{ t.prototypeText }}</small></div>
-          <div class="profile-row"><span class="profile-avatar">{{ role === 'admin' ? 'KR' : role === 'teacher' ? 'TS' : 'ST' }}</span><span><b>{{ roleLabel }}</b><small>{{ t.profile }}</small></span><button aria-label="Sign out" @click="signOut"><LogOut :size="16" /></button></div>
+          <div class="profile-row"><span class="profile-avatar">{{ (currentUser?.name || 'P').slice(0, 2).toUpperCase() }}</span><span><b>{{ currentUser?.name || roleLabel }}</b><small>{{ currentUser?.email || t.profile }} · {{ roleLabel }}</small></span><button aria-label="Sign out" @click="signOut"><LogOut :size="16" /></button></div>
         </div>
       </aside>
 
@@ -255,7 +292,7 @@ function notifySaved() {
           </template>
           <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
-          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.2.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
+          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.3.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
         </div>
       </main>
     </div>
