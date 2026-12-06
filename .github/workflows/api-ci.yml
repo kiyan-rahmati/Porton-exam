@@ -1,0 +1,29 @@
+name: API Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - ".github/workflows/api-ci.yml"
+  pull_request:
+    paths:
+      - "apps/api/**"
+      - ".github/workflows/api-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore apps/api/ProtonExam.Api/ProtonExam.Api.csproj
+      - name: Build
+        run: dotnet build apps/api/ProtonExam.Api/ProtonExam.Api.csproj --no-restore --configuration Release
