@@ -9,7 +9,7 @@ type Question = { id: string; subject: string; prompt: string; options: string[]
 type Exam = { id: string; title: string; duration: number; questionIds: string[]; published: boolean; createdAt: string }
 type Result = { id: string; examId: string; examTitle: string; score: number; correct: number; total: number; durationSeconds: number; submittedAt: string }
 
-const props = defineProps<{ language: Locale; role: Role }>()
+const props = defineProps<{ language: Locale; role: Role; userId?: string }>()
 const isFa = computed(() => props.language === 'fa')
 const canManage = computed(() => props.role !== 'student')
 const tab = ref<'bank' | 'builder' | 'attempts' | 'results'>('bank')
@@ -48,7 +48,7 @@ function loadData() {
     exams.value = JSON.parse(localStorage.getItem('proton:v0.9:exams') || 'null') || [
       { id: 'exam-demo-01', title: 'Core Knowledge Check', duration: 10, questionIds: seedQuestions.map(q => q.id), published: true, createdAt: new Date().toISOString() }
     ]
-    results.value = JSON.parse(localStorage.getItem('proton:v0.9:results') || '[]')
+    results.value = JSON.parse(localStorage.getItem('proton:v0.9:results:' + (props.userId || 'guest')) || '[]')
   } catch {
     questions.value = [...seedQuestions]
     exams.value = []
@@ -58,7 +58,7 @@ function loadData() {
 onMounted(loadData)
 watch(questions, value => localStorage.setItem('proton:v0.9:questions', JSON.stringify(value)), { deep: true })
 watch(exams, value => localStorage.setItem('proton:v0.9:exams', JSON.stringify(value)), { deep: true })
-watch(results, value => localStorage.setItem('proton:v0.9:results', JSON.stringify(value)), { deep: true })
+watch(results, value => localStorage.setItem('proton:v0.9:results:' + (props.userId || 'guest'), JSON.stringify(value)), { deep: true })
 onUnmounted(() => { if (timer) window.clearInterval(timer) })
 
 function addQuestion() {
@@ -150,7 +150,7 @@ function formatDate(value: string) {
     <template v-else>
       <div class="assessment-tabs">
         <button :class="{ active: tab === 'bank' }" @click="tab = 'bank'">{{ isFa ? 'بانک سؤال' : 'Question bank' }} <span>{{ questions.length }}</span></button>
-        <button :class="{ active: tab === 'builder' }" @click="tab = 'builder'">{{ isFa ? 'طراحی آزمون' : 'Exam builder' }} <span>{{ exams.length }}</span></button>
+        <button v-if="canManage" :class="{ active: tab === 'builder' }" @click="tab = 'builder'">{{ isFa ? 'طراحی آزمون' : 'Exam builder' }} <span>{{ exams.length }}</span></button>
         <button :class="{ active: tab === 'attempts' }" @click="tab = 'attempts'">{{ isFa ? 'آزمون‌ها' : 'Assessments' }}</button>
         <button :class="{ active: tab === 'results' }" @click="tab = 'results'">{{ isFa ? 'کارنامه‌ها' : 'Results' }} <span>{{ results.length }}</span></button>
       </div>
@@ -169,7 +169,7 @@ function formatDate(value: string) {
         </form>
         <div class="assessment-search"><input v-model="search" :placeholder="isFa ? 'جست‌وجو در سؤال‌ها و درس‌ها...' : 'Search questions and subjects...'" /></div>
         <div class="question-library">
-          <article v-for="(question, index) in visibleQuestions" :key="question.id" class="question-card"><div class="question-card-top"><span class="question-number">{{ String(index + 1).padStart(2, '0') }}</span><span class="difficulty-tag" :class="question.difficulty">{{ question.difficulty }}</span><span class="subject-tag">{{ question.subject }}</span><button v-if="canManage" class="icon-danger" @click="deleteQuestion(question.id)" :aria-label="isFa ? 'حذف سؤال' : 'Delete question'"><Trash2 :size="15" /></button></div><h4>{{ question.prompt }}</h4><div class="question-options"><span v-for="(option, optionIndex) in question.options" :key="optionIndex" :class="{ correct: optionIndex === question.answer }"><b>{{ String.fromCharCode(65 + optionIndex) }}</b>{{ option }}</span></div><p v-if="question.explanation" class="question-explanation">{{ question.explanation }}</p><small>{{ question.points }} {{ isFa ? 'امتیاز' : 'points' }}</small></article>
+          <article v-for="(question, index) in visibleQuestions" :key="question.id" class="question-card"><div class="question-card-top"><span class="question-number">{{ String(index + 1).padStart(2, '0') }}</span><span class="difficulty-tag" :class="question.difficulty">{{ question.difficulty }}</span><span class="subject-tag">{{ question.subject }}</span><button v-if="canManage" class="icon-danger" @click="deleteQuestion(question.id)" :aria-label="isFa ? 'حذف سؤال' : 'Delete question'"><Trash2 :size="15" /></button></div><h4>{{ question.prompt }}</h4><div class="question-options"><span v-for="(option, optionIndex) in question.options" :key="optionIndex" :class="{ correct: canManage && optionIndex === question.answer }"><b>{{ String.fromCharCode(65 + optionIndex) }}</b>{{ option }}</span></div><p v-if="question.explanation && canManage" class="question-explanation">{{ question.explanation }}</p><small>{{ question.points }} {{ isFa ? 'امتیاز' : 'points' }}</small></article>
           <div v-if="!visibleQuestions.length" class="empty-assessment">{{ isFa ? 'سؤالی پیدا نشد.' : 'No questions found.' }}</div>
         </div>
       </div>
