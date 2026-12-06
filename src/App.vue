@@ -8,6 +8,8 @@ import {
   Settings2, ShieldCheck, Sparkles, Sun, Users
 } from 'lucide-vue-next'
 
+const protonLogoUrl = `${import.meta.env.BASE_URL}assets/proton-logo.jpg`
+
 type Role = 'admin' | 'teacher' | 'student'
 type Language = 'en' | 'fa'
 type Page = 'overview' | 'exams' | 'courses' | 'people' | 'reports' | 'settings'
@@ -271,7 +273,7 @@ function notifySaved() {
     <template v-if="!loggedIn">
       <header class="public-header">
         <a class="brand" href="#" @click.prevent="showLogin = false; closeCatalog()">
-          <img class="brand-logo" src="/Porton-exam/assets/proton-logo.jpg" alt="Proton Exam" />
+          <img class="brand-logo" :src="protonLogoUrl" alt="Proton Exam" />
         </a>
         <nav class="public-nav"><button @click="closeCatalog">{{ isRtl ? "خانه" : "Home" }}</button><button class="catalog-nav-active" @click="openCatalog">{{ isRtl ? "کاتالوگ خدمات" : "Service catalog" }}</button><a href="#features" @click="closeCatalog">{{ t.featureOne }}</a></nav>
         <div class="header-actions">
@@ -383,7 +385,7 @@ function notifySaved() {
             <p>{{ isRtl ? 'همه مجموعه‌ها نیاز یکسانی ندارند. خدمات موردنیازت را انتخاب کن تا ترکیب مناسب مجموعه خودت را ببینی.' : 'Every institution has different needs. Select the services that matter to you and shape a Proton Exam experience around your organization.' }}</p>
             <div class="catalog-trust"><span><Check :size="14" /> {{ isRtl ? 'انتخاب منعطف خدمات' : 'Flexible service selection' }}</span><span><Check :size="14" /> {{ isRtl ? 'مناسب نیاز مجموعه شما' : 'Built around your needs' }}</span></div>
           </div>
-          <div class="catalog-logo-panel"><img src="/Porton-exam/assets/proton-logo.jpg" alt="Proton Exam atomic logo" /></div>
+          <div class="catalog-logo-panel"><img :src="protonLogoUrl" alt="Proton Exam atomic logo" /></div>
         </section>
 
         <section class="catalog-intro">
