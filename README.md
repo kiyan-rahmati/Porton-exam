@@ -1,14 +1,14 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.6.0` · Codename: **Service Catalog**
+Version: `0.7.0` · Codename: **Workspace Expansion**
 
-Proton Exam is an evolving education and assessment workspace. V0.6.0 introduces a bilingual service catalog where visitors can select the capabilities they need, describe their organization and copy a structured requirements summary.
+Proton Exam is an evolving education and assessment workspace. The public website has its own brand and service-catalog experience, while signed-in dashboards preserve a separate, focused workspace visual system for administrators, teachers and students.
 
 ## Stack
 - Vue 3 + TypeScript + Vite
-- SCSS design and motion system
+- SCSS design system and responsive layouts
 - Lucide Vue icons
-- Browser-based prototype authentication
+- Browser-based prototype authentication and local demo data
 - GitHub Pages + GitHub Actions
 
 ## Run locally
@@ -17,20 +17,19 @@ npm ci
 npm run dev
 ```
 
-## V0.6.0 highlights
-- Dedicated service catalog view
-- Eight selectable service categories
-- Live selection count and selected-services summary
-- Organization type and size fields
-- Optional custom requirements
-- Copyable bilingual request summary
-- Added supplied Proton Exam brand artwork
-- Responsive desktop, tablet and mobile layouts
+## V0.7.0 highlights
+- Public landing page and selectable bilingual service catalog retained
+- Workspace visual styling isolated from the public website theme
+- Expanded examination workspace with browser-local demo creation and removal
+- Course overview cards with learner counts and progress indicators
+- People directory with role and status information
+- Performance reports with key metrics and activity visualization
+- Workspace search filters the people and examination lists
+- Language, theme, appearance and demo examination data persist in browser storage
+- Responsive module layouts for desktop, tablet and mobile
 
-## Important product status
-The catalog is currently a product-discovery and requirements-selection experience. It does not submit data to a backend or create a real service order. The selection summary is copied to the visitor's clipboard so they can share it through their preferred channel.
-
-The rest of the platform remains a frontend prototype. Browser storage and client-side role checks are not production authentication or authorization. A production release requires a secured ASP.NET Core API, database, server-enforced roles, secure sessions and security testing.
+## Product status and limitations
+This is still a frontend prototype. Examination records and preferences are stored locally in the current browser and are not shared across users or devices. Course and people records are sample data. Authentication and role selection are not production security boundaries. A production service requires a secured ASP.NET Core API, database, server-enforced authorization, secure sessions, validation, backups and security testing.
 
 ## Roadmap
 See [docs/ROADMAP.md](docs/ROADMAP.md) for planned milestones.
