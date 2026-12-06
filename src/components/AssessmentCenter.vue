@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { BookOpen, CheckCircle2, Clock3, FilePlus2, Plus, Trash2, Trophy, XCircle } from 'lucide-vue-next'
+import { BookOpen, CheckCircle2, Clock3, FilePlus2, Plus, Trash2, Trophy } from 'lucide-vue-next'
 
 type Locale = 'fa' | 'en'
 type Role = 'admin' | 'teacher' | 'student'
@@ -36,7 +36,6 @@ const seedQuestions: Question[] = [
 ]
 const visibleQuestions = computed(() => questions.value.filter(q => [q.prompt, q.subject, q.difficulty].join(' ').toLowerCase().includes(search.value.toLowerCase())))
 const selectedExamQuestions = computed(() => questions.value.filter(q => examDraft.value.questionIds.includes(q.id)))
-const activeQuestion = computed(() => activeExam.value ? questions.value.find(q => q.id === activeExam.value?.questionIds.find(id => answers.value[id] === undefined)) || questions.value.find(q => q.id === activeExam.value?.questionIds[0]) : null)
 const formattedTime = computed(() => {
   const minutes = Math.floor(remainingSeconds.value / 60).toString().padStart(2, '0')
   const seconds = (remainingSeconds.value % 60).toString().padStart(2, '0')
