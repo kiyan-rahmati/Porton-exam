@@ -327,3 +327,42 @@ html,body,#app,.proton-app{width:100%;max-width:100%;overflow-x:clip}
  .public-header .brand-wordmark b{font-size:11px}
  .public-header .brand-wordmark small{font-size:7px;letter-spacing:3px}
 }
+
+
+/* V0.7 workspace modules — deliberately scoped so the public website theme never leaks into dashboards. */
+.workspace-shell{--workspace-bg:#0b0c14;--workspace-surface:#141521;--workspace-surface-2:#1b1c2b;--workspace-line:rgba(190,181,224,.12);--workspace-text:#f2efff;--workspace-muted:#9693aa;background:var(--workspace-bg);color:var(--workspace-text);font-family:Manrope,'Vazirmatn',sans-serif}
+.workspace-shell .sidebar{background:#0d0e17;border-color:var(--workspace-line)}
+.workspace-shell .workspace-topbar{background:rgba(11,12,20,.88);border-color:var(--workspace-line)}
+.workspace-shell .metric-card,.workspace-shell .panel{background:linear-gradient(145deg,#171827,#12131e);border-color:var(--workspace-line);color:var(--workspace-text);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.workspace-shell .metric-card>div,.workspace-shell .panel-heading p,.workspace-shell .course-card>p{color:var(--workspace-muted)}
+.workspace-shell .module-page{display:grid;gap:18px;animation:workspace-enter .35s ease both}
+.workspace-shell .module-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:2px}
+.workspace-shell .module-heading h1{margin:9px 0 6px;font-size:clamp(23px,3vw,30px);letter-spacing:-.7px}
+.workspace-shell .module-heading p{margin:0;color:var(--workspace-muted);font-size:11px;line-height:1.8}
+.workspace-shell .module-stats,.workspace-shell .people-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.workspace-shell .module-stats .metric-card,.workspace-shell .people-summary .metric-card{padding:18px}
+.workspace-shell .module-stats .metric-card strong,.workspace-shell .people-summary .metric-card strong{font-size:27px}
+.workspace-shell .exam-create-form{display:grid;gap:18px;border-color:rgba(167,139,250,.28);background:linear-gradient(145deg,rgba(100,75,160,.12),#141521)}
+.workspace-shell .form-inline-fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,1fr) auto;align-items:end;gap:12px}
+.workspace-shell .form-inline-fields label{display:grid;gap:8px;color:var(--workspace-muted);font-size:10px}
+.workspace-shell .form-inline-fields input{width:100%;min-height:40px;padding:10px 12px;border:1px solid var(--workspace-line);border-radius:8px;background:#0d0e18;color:var(--workspace-text);font-size:11px}
+.workspace-shell .table-action{width:28px;height:28px;border:1px solid rgba(242,125,146,.2);border-radius:7px;background:rgba(242,125,146,.07);color:#f29bb8;font-size:18px;cursor:pointer}
+.workspace-shell .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.workspace-shell .course-card{padding:20px;transition:transform .22s,border-color .22s}
+.workspace-shell .course-card:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.32)}
+.workspace-shell .course-card-top{display:flex;justify-content:space-between;align-items:center}
+.workspace-shell .course-symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:rgba(167,139,250,.12);color:#c4b5fd}
+.workspace-shell .course-symbol.cyan{background:rgba(103,217,232,.1);color:#77d4e0}.workspace-shell .course-symbol.blue{background:rgba(95,157,232,.1);color:#82b5f2}.workspace-shell .course-symbol.emerald{background:rgba(93,211,167,.1);color:#7bd9b2}
+.workspace-shell .course-card h3{margin:18px 0 7px;font-size:15px}
+.workspace-shell .course-card>p{margin:0;font-size:10px}
+.workspace-shell .course-meta{display:flex;justify-content:space-between;align-items:center;margin:20px 0 9px;color:var(--workspace-muted);font-size:10px}
+.workspace-shell .course-meta span{display:flex;align-items:center;gap:6px}.workspace-shell .course-meta b{color:#c4b5fd}
+.workspace-shell .course-progress{height:6px;overflow:hidden;border-radius:9px;background:#29283a}
+.workspace-shell .course-progress i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b5cf6,#67d6e5)}
+.workspace-shell .report-chart{height:155px}
+.workspace-shell .settings-panel{max-width:900px}
+.workspace-shell .workspace-footer{border-top:1px solid var(--workspace-line);margin-top:24px}
+@keyframes workspace-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.workspace-shell .form-inline-fields{grid-template-columns:1fr 1fr}.workspace-shell .form-inline-fields .button{grid-column:1/-1}}
+@media(max-width:650px){.workspace-shell .module-heading{align-items:flex-start;flex-direction:column}.workspace-shell .module-stats,.workspace-shell .people-summary{grid-template-columns:1fr 1fr}.workspace-shell .course-grid{grid-template-columns:1fr}.workspace-shell .form-inline-fields{grid-template-columns:1fr}.workspace-shell .form-inline-fields .button{grid-column:auto}.workspace-shell .module-heading .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.workspace-shell .module-page,.workspace-shell .course-card{animation:none;transition:none}}
