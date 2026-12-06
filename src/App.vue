@@ -57,11 +57,6 @@ const peopleRecords = [
 ]
 const filteredPeople = computed(() => peopleRecords.filter(person => [person.name, person.email, person.role, person.group].join(' ').toLowerCase().includes(searchQuery.value.toLowerCase())))
 const filteredExams = computed(() => examRecords.value.filter(exam => [exam.name, exam.code, exam.date, exam.status].join(' ').toLowerCase().includes(searchQuery.value.toLowerCase())))
-const reportMetrics = computed(() => [
-  { label: t.value.avgScore, value: role.value === 'student' ? '88.2%' : '84.6%', detail: isRtl.value ? 'میانگین عملکرد' : 'Average performance' },
-  { label: t.value.completion, value: '92.4%', detail: isRtl.value ? 'نرخ تکمیل فعالیت‌ها' : 'Activities completed' },
-  { label: t.value.examsDone, value: '1,296', detail: isRtl.value ? 'آزمون‌های ثبت‌شده' : 'Recorded assessments' }
-])
 const openFaq = ref(0)
 
 const copy = {
@@ -142,6 +137,12 @@ const copy = {
 }
 const t = computed(() => copy[language.value])
 const isRtl = computed(() => language.value === 'fa')
+const reportMetrics = computed(() => [
+  { label: t.value.avgScore, value: role.value === 'student' ? '88.2%' : '84.6%', detail: isRtl.value ? 'میانگین عملکرد' : 'Average performance' },
+  { label: t.value.completion, value: '92.4%', detail: isRtl.value ? 'نرخ تکمیل فعالیت‌ها' : 'Activities completed' },
+  { label: t.value.examsDone, value: '1,296', detail: isRtl.value ? 'آزمون‌های ثبت‌شده' : 'Recorded assessments' }
+])
+
 const roleLabel = computed(() => role.value === 'admin' ? t.value.admin : role.value === 'teacher' ? t.value.teacher : t.value.student)
 const navItems = computed(() => [
   { id: 'overview' as Page, label: t.value.navOverview, icon: LayoutDashboard },
