@@ -241,3 +241,40 @@ html,body,#app,.proton-app{width:100%;max-width:100%;overflow-x:clip}
 [dir=rtl] .audience-arrow{right:auto;left:25px;transform:scaleX(-1)}
 [dir=rtl] .audience-card:hover .audience-arrow{transform:scaleX(-1) translate(4px,-4px)}
 @media(prefers-reduced-motion:reduce){.audience-card,.feature-card,.journey-card{transition:none!important}.audience-card:hover,.feature-card:hover,.journey-card:hover{transform:none}}
+
+
+/* V0.5.0 — extended product story */
+.capabilities-section{padding:35px 0 105px}
+.capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.capability-card{position:relative;min-width:0;min-height:220px;padding:25px;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(26,25,46,.94),rgba(14,17,28,.92));transition:transform .3s,border-color .3s,box-shadow .3s}
+.capability-card:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.4);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.capability-icon{width:46px;height:46px;display:grid;place-items:center;margin-bottom:20px;border-radius:13px;background:rgba(167,139,250,.13);color:#c4b5fd}
+.capability-icon.cyan{background:rgba(103,217,232,.1);color:#7adbe6}.capability-icon.blue{background:rgba(95,157,232,.1);color:#82b5f2}
+.capability-card>small{position:absolute;top:31px;right:24px;color:#77758f;font:700 8px Manrope;letter-spacing:1.2px}
+.capability-card h3{margin:0 0 9px;font:750 16px Manrope,'Vazirmatn',sans-serif}
+.capability-card p{max-width:290px;margin:0;color:var(--muted);font-size:11px;line-height:1.95}
+.principles-band{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:center;margin:0 0 100px;padding:52px clamp(22px,5vw,65px);border:1px solid rgba(103,217,232,.16);border-radius:22px;background:radial-gradient(ellipse at 12% 50%,rgba(103,217,232,.09),transparent 50%),linear-gradient(120deg,rgba(18,25,40,.95),rgba(22,19,39,.9))}
+.principles-heading h2{margin:15px 0 12px;font:800 clamp(27px,3vw,38px)/1.2 Manrope,'Vazirmatn',sans-serif;letter-spacing:-1px}
+.principles-heading p{color:var(--muted);font-size:11px;line-height:1.9}
+.principles-list{display:grid;gap:0}
+.principles-list article{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}
+.principles-list article:last-child{border-bottom:0}
+.principles-list article>span{font:800 13px Manrope;color:#a78bfa}
+.principles-list h3{margin:0 0 4px;font-size:13px}.principles-list p{margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+.principles-list svg{color:#7adbe6}
+.faq-section{padding:0 0 105px}
+.faq-list{max-width:880px;margin:30px auto 0;display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,rgba(25,24,43,.88),rgba(15,18,30,.88));overflow:hidden;transition:border-color .25s}
+.faq-item[open]{border-color:rgba(167,139,250,.38)}
+.faq-item summary{display:grid;grid-template-columns:42px 1fr 24px;align-items:center;gap:12px;padding:20px 22px;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary>span{font:800 11px Manrope;color:#a78bfa}
+.faq-item summary>b{font-size:13px;line-height:1.7}
+.faq-item summary>i{font-style:normal;font-size:22px;color:#b9a7ee;transition:transform .25s}
+.faq-item[open] summary>i{transform:rotate(45deg)}
+.faq-item>p{margin:0;padding:0 58px 21px;color:var(--muted);font-size:11px;line-height:2}
+[dir=rtl] .capability-card>small{right:auto;left:24px}
+[dir=rtl] .principles-list article{direction:rtl}
+@media(max-width:850px){.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.principles-band{grid-template-columns:1fr;gap:20px;padding:38px 28px}}
+@media(max-width:600px){.capabilities-section{padding:15px 0 65px}.capability-grid{grid-template-columns:1fr;gap:11px}.capability-card{min-height:unset;padding:22px}.capability-card h3{font-size:15px}.capability-card p{font-size:10px}.principles-band{margin-bottom:65px;padding:28px 20px;border-radius:17px}.principles-heading h2{font-size:27px}.principles-list article{grid-template-columns:30px 1fr 18px;gap:9px;padding:14px 0}.principles-list p{font-size:9px}.faq-section{padding-bottom:65px}.faq-list{margin-top:22px;gap:8px}.faq-item summary{grid-template-columns:30px 1fr 20px;gap:8px;padding:16px 13px}.faq-item summary>b{font-size:11px}.faq-item>p{padding:0 50px 17px;font-size:10px;line-height:1.9}}
+@media(prefers-reduced-motion:reduce){.capability-card,.faq-item,.faq-item summary>i{transition:none!important}.capability-card:hover{transform:none}}
