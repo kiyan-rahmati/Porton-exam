@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import AssessmentCenter from './components/AssessmentCenter.vue'
 import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
@@ -12,7 +13,7 @@ const protonLogoUrl = `${import.meta.env.BASE_URL}assets/proton-logo.jpg`
 
 type Role = 'admin' | 'teacher' | 'student'
 type Language = 'en' | 'fa'
-type Page = 'overview' | 'exams' | 'courses' | 'people' | 'reports' | 'settings'
+type Page = 'overview' | 'exams' | 'assessment' | 'courses' | 'people' | 'reports' | 'settings'
 
 const language = ref<Language>('en')
 const role = ref<Role>('student')
@@ -147,6 +148,7 @@ const roleLabel = computed(() => role.value === 'admin' ? t.value.admin : role.v
 const navItems = computed(() => [
   { id: 'overview' as Page, label: t.value.navOverview, icon: LayoutDashboard },
   { id: 'exams' as Page, label: t.value.navExams, icon: ClipboardCheck },
+  { id: 'assessment' as Page, label: isRtl.value ? 'مرکز ارزیابی' : 'Assessment center', icon: BookOpen },
   { id: 'courses' as Page, label: t.value.navCourses, icon: BookOpen },
   { id: 'people' as Page, label: t.value.navPeople, icon: Users },
   { id: 'reports' as Page, label: t.value.navReports, icon: Activity },
@@ -340,7 +342,7 @@ function notifySaved() {
         <section class="landing-hero">
           <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.6.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.9.0</div>
             <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
@@ -426,7 +428,7 @@ function notifySaved() {
           </div>
         </section>
         <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam · V0.6.0</span><span>Built for better learning <i>✦</i></span></footer>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.9.0</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
 
@@ -470,11 +472,11 @@ function notifySaved() {
           </aside>
         </section>
         <section class="catalog-bottom-cta"><div><span class="section-kicker">PROTON EXAM</span><h2>{{ isRtl ? 'هنوز مطمئن نیستید چه چیزی نیاز دارید؟' : 'Not sure what your organization needs?' }}</h2><p>{{ isRtl ? 'با نسخه نمایشی آشنا شوید و تجربه نقش‌های مختلف را ببینید.' : 'Explore the interactive product preview and see how each role works.' }}</p></div><button class="button button-outline button-large" @click="openAuth('login')">{{ isRtl ? 'مشاهده نسخه نمایشی' : 'Explore the demo' }} <ArrowRight :size="17" /></button></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam · V0.6.0</span><span>Designed around your needs <i>✦</i></span></footer>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.9.0</span><span>Designed around your needs <i>✦</i></span></footer>
       </main>
 
       <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.6.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.9.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
             <div class="auth-mode-tabs">
@@ -530,6 +532,7 @@ function notifySaved() {
             <form v-if="showExamForm" class="panel exam-create-form" @submit.prevent="addExam"><div class="panel-heading"><div><h3>{{ isRtl ? 'ساخت آزمون جدید' : 'Create an examination' }}</h3><p>{{ isRtl ? 'اطلاعات اولیه را وارد کنید.' : 'Add the basic details to your assessment.' }}</p></div><button type="button" class="dots-button" @click="showExamForm = false">×</button></div><div class="form-inline-fields"><label>{{ isRtl ? 'عنوان آزمون' : 'Examination title' }}<input v-model="newExamTitle" required :placeholder="isRtl ? 'مثلاً آزمون میان‌ترم' : 'e.g. Midterm assessment'" /></label><label>{{ isRtl ? 'تاریخ برگزاری' : 'Schedule' }}<input v-model="newExamDate" type="datetime-local" /></label><button class="button button-primary" type="submit">{{ isRtl ? 'افزودن آزمون' : 'Add examination' }}</button></div></form>
             <article class="panel exam-panel"><div class="panel-heading"><div><h3>{{ isRtl ? 'فهرست آزمون‌ها' : 'Examination schedule' }}</h3><p>{{ isRtl ? 'فهرست آزمایشی قابل مدیریت در این مرورگر' : 'Demo records you can manage in this browser' }}</p></div><span class="panel-chip">{{ filteredExams.length }} RECORDS</span></div><div class="table-scroll"><table><thead><tr><th>{{ t.examination }}</th><th>{{ t.schedule }}</th><th>{{ t.participants }}</th><th>{{ t.progress }}</th><th>{{ t.status }}</th><th>{{ isRtl ? 'عملیات' : 'ACTION' }}</th></tr></thead><tbody><tr v-for="exam in filteredExams" :key="exam.code"><td><b>{{ exam.name }}</b><small>{{ exam.code }}</small></td><td>{{ exam.date }}</td><td>{{ exam.count }}</td><td><div class="progress-cell"><i><span :style="{width:exam.progress+'%'}"></span></i><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-'+exam.status">{{ exam.status === 'live' ? t.inProgress : exam.status === 'scheduled' ? t.scheduled : t.completed }}</span></td><td><button class="table-action" @click="removeExam(exam.code)" :aria-label="isRtl ? 'حذف آزمون' : 'Remove exam'">×</button></td></tr><tr v-if="!filteredExams.length"><td colspan="6">{{ isRtl ? 'موردی پیدا نشد.' : 'No matching examinations found.' }}</td></tr></tbody></table></div></article>
           </section>
+          <section v-else-if="page === 'assessment'" class="module-page"><AssessmentCenter :language="language" :role="role" /></section>
           <section v-else-if="page === 'courses'" class="module-page">
             <div class="module-heading"><div><span class="section-kicker">LEARNING MANAGEMENT · 02</span><h1>{{ t.navCourses }}</h1><p>{{ isRtl ? 'نمایی یکپارچه از دوره‌ها، مدرس‌ها و میزان پیشرفت.' : 'A connected view of courses, instructors and learner progress.' }}</p></div><span class="panel-chip">4 ACTIVE COURSES</span></div>
             <div class="course-grid"><article v-for="course in courseRecords" :key="course.code" class="panel course-card"><div class="course-card-top"><span class="course-symbol" :class="course.color"><BookOpen :size="19" /></span><span class="panel-chip">{{ course.code }}</span></div><h3>{{ course.title }}</h3><p>{{ isRtl ? 'مدرس:' : 'Instructor:' }} {{ course.instructor }}</p><div class="course-meta"><span><Users :size="14" /> {{ course.learners }} {{ isRtl ? 'فراگیر' : 'learners' }}</span><b>{{ course.progress }}%</b></div><div class="course-progress"><i :style="{width:course.progress+'%'}"></i></div></article></div>
@@ -546,7 +549,7 @@ function notifySaved() {
           </section>
           <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
-          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.6.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
+          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.9.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
         </div>
       </main>
     </div>
