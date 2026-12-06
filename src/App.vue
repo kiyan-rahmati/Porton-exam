@@ -27,6 +27,12 @@ const selectedTheme = ref('violet')
 const email = ref('admin@proton.exam')
 const password = ref('ProtonAdmin123!')
 const showLogin = ref(false)
+const showCatalog = ref(false)
+const selectedServices = ref<string[]>(['exam-builder', 'course-management'])
+const organizationType = ref('school')
+const organizationSize = ref('medium')
+const catalogNotes = ref('')
+const requestCopied = ref(false)
 const notice = ref('')
 const openFaq = ref(0)
 
@@ -186,7 +192,48 @@ async function submitAuth() {
     authBusy.value = false
   }
 }
+function openCatalog() {
+  showCatalog.value = true
+  showLogin.value = false
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function closeCatalog() {
+  showCatalog.value = false
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function toggleService(id: string) {
+  selectedServices.value = selectedServices.value.includes(id)
+    ? selectedServices.value.filter(item => item !== id)
+    : [...selectedServices.value, id]
+}
+const catalogServiceNames = computed(() => {
+  const names: Record<string, [string, string]> = {
+    'exam-builder': ['Exam builder & question bank', 'سازنده آزمون و بانک سؤال'],
+    'online-exams': ['Online exams & timed attempts', 'آزمون آنلاین و تلاش زمان‌دار'],
+    'course-management': ['Courses & learning spaces', 'مدیریت دوره‌ها و فضای یادگیری'],
+    'student-management': ['Student & class management', 'مدیریت دانشجو و کلاس'],
+    'grading': ['Automatic grading & results', 'تصحیح خودکار و نتایج'],
+    'analytics': ['Reports & learning analytics', 'گزارش‌ها و تحلیل آموزشی'],
+    'certificates': ['Certificates & achievements', 'گواهی‌ها و دستاوردها'],
+    'integrations': ['Integrations & custom workflows', 'اتصال سرویس‌ها و جریان سفارشی']
+  }
+  return selectedServices.value.map(id => names[id]?.[language.value === 'fa' ? 1 : 0] || id)
+})
+function sendCatalogRequest() {
+  const type = organizationType.value
+  const size = organizationSize.value
+  const subject = language.value === 'fa' ? 'درخواست مشاوره Proton Exam' : 'Proton Exam service enquiry'
+  const body = [
+    language.value === 'fa' ? 'سلام، این نیازهای من برای Proton Exam است:' : 'Hello, these are my requirements for Proton Exam:',
+    ...catalogServiceNames.value.map(name => '• ' + name),
+    (language.value === 'fa' ? 'نوع مجموعه: ' : 'Organization: ') + type,
+    (language.value === 'fa' ? 'اندازه مجموعه: ' : 'Organization size: ') + size,
+    (language.value === 'fa' ? 'توضیحات: ' : 'Notes: ') + catalogNotes.value
+  ].join('\\n')
+  window.location.href = 'mailto:hello@protonexam.example?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+}
 function openAuth(mode: 'login' | 'register' = 'login') {
+  showCatalog.value = false
   authMode.value = mode
   authError.value = ''
   showLogin.value = true
@@ -229,11 +276,11 @@ function notifySaved() {
         </div>
       </header>
 
-      <main v-if="!showLogin" class="landing">
+      <main v-if="!showLogin && !showCatalog" class="landing">
         <section class="landing-hero">
           <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.5.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.6.0</div>
             <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
@@ -319,11 +366,54 @@ function notifySaved() {
           </div>
         </section>
         <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam · V0.5.0</span><span>Built for better learning <i>✦</i></span></footer>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.6.0</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
-      <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.5.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
+
+      <main v-else-if="showCatalog" class="catalog-page">
+        <section class="catalog-hero">
+          <div class="catalog-hero-copy">
+            <span class="section-kicker">PROTON EXAM · SERVICE CATALOG</span>
+            <h1>{{ isRtl ? 'پلتفرم آموزشی خودت را بساز.' : 'Build the learning platform you need.' }}</h1>
+            <p>{{ isRtl ? 'همه مجموعه‌ها نیاز یکسانی ندارند. خدمات موردنیازت را انتخاب کن تا ترکیب مناسب مجموعه خودت را ببینی.' : 'Every institution has different needs. Select the services that matter to you and shape a Proton Exam experience around your organization.' }}</p>
+            <div class="catalog-trust"><span><Check :size="14" /> {{ isRtl ? 'انتخاب منعطف خدمات' : 'Flexible service selection' }}</span><span><Check :size="14" /> {{ isRtl ? 'مناسب نیاز مجموعه شما' : 'Built around your needs' }}</span></div>
+          </div>
+          <div class="catalog-logo-panel"><img src="/Porton-exam/assets/proton-logo.jpg" alt="Proton Exam atomic logo" /></div>
+        </section>
+
+        <section class="catalog-intro">
+          <div><span class="section-kicker">01 / CHOOSE YOUR TOOLKIT</span><h2>{{ isRtl ? 'به چه امکاناتی نیاز دارید؟' : 'What does your organization need?' }}</h2><p>{{ isRtl ? 'هر تعداد خدمت که لازم دارید انتخاب کنید؛ می‌توانید بعداً انتخابتان را تغییر دهید.' : 'Choose as many services as you need. You can change your selection at any time.' }}</p></div>
+          <div class="selection-count"><strong>{{ selectedServices.length.toString().padStart(2, '0') }}</strong><span>{{ isRtl ? 'خدمت انتخاب‌شده' : 'SERVICES SELECTED' }}</span></div>
+        </section>
+
+        <section class="catalog-service-grid">
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('exam-builder') }" @click="toggleService('exam-builder')"><span class="catalog-service-icon"><ClipboardCheck :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>01 / ASSESS</small><h3>{{ isRtl ? 'طراحی آزمون و بانک سؤال' : 'Exam builder & question bank' }}</h3><p>{{ isRtl ? 'ساخت آزمون‌های ساختاریافته، مدیریت سؤال‌ها و دسته‌بندی بانک پرسش.' : 'Create structured assessments, organize questions and build a reusable question bank.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدرس · مدیر' : 'TEACHER · ADMIN' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('online-exams') }" @click="toggleService('online-exams')"><span class="catalog-service-icon cyan"><Activity :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>02 / DELIVER</small><h3>{{ isRtl ? 'برگزاری آزمون آنلاین' : 'Online exams & timed attempts' }}</h3><p>{{ isRtl ? 'زمان‌بندی، محدودیت زمان، تلاش‌های مجاز و روند ارسال پاسخ‌ها.' : 'Schedule exams, set time limits and attempts, and manage submissions.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدرس · دانشجو' : 'TEACHER · STUDENT' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('course-management') }" @click="toggleService('course-management')"><span class="catalog-service-icon blue"><BookOpen :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>03 / ORGANIZE</small><h3>{{ isRtl ? 'مدیریت دوره و کلاس' : 'Courses & learning spaces' }}</h3><p>{{ isRtl ? 'ساخت دوره‌ها، سازمان‌دهی کلاس‌ها و اتصال محتوای آموزشی به ارزیابی.' : 'Create courses, organize classes and connect learning materials with assessments.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدیر · مدرس · دانشجو' : 'ALL ROLES' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('student-management') }" @click="toggleService('student-management')"><span class="catalog-service-icon"><Users :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>04 / CONNECT</small><h3>{{ isRtl ? 'مدیریت کاربران و نقش‌ها' : 'Student & class management' }}</h3><p>{{ isRtl ? 'مدیریت اعضا، گروه‌ها، سطح دسترسی و فضای اختصاصی هر نقش.' : 'Manage members, groups, permissions and role-specific workspaces.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدیر مجموعه' : 'ADMIN' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('grading') }" @click="toggleService('grading')"><span class="catalog-service-icon cyan"><Check :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>05 / EVALUATE</small><h3>{{ isRtl ? 'تصحیح و اعلام نتایج' : 'Automatic grading & results' }}</h3><p>{{ isRtl ? 'ارزیابی پاسخ‌ها، ثبت نمره و ارائه نتیجه به شرکت‌کنندگان.' : 'Evaluate responses, record scores and share results with participants.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدرس · دانشجو' : 'TEACHER · STUDENT' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('analytics') }" @click="toggleService('analytics')"><span class="catalog-service-icon blue"><Activity :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>06 / UNDERSTAND</small><h3>{{ isRtl ? 'گزارش و تحلیل عملکرد' : 'Reports & learning analytics' }}</h3><p>{{ isRtl ? 'مشاهده روند پیشرفت، تحلیل نتایج و شناسایی نقاط نیازمند توجه.' : 'Track progress, understand results and identify areas that need attention.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدیر · مدرس' : 'ADMIN · TEACHER' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('certificates') }" @click="toggleService('certificates')"><span class="catalog-service-icon"><GraduationCap :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>07 / RECOGNIZE</small><h3>{{ isRtl ? 'گواهی و دستاوردها' : 'Certificates & achievements' }}</h3><p>{{ isRtl ? 'نمایش دستاوردها و ارائه گواهی برای دوره‌ها یا ارزیابی‌های تکمیل‌شده.' : 'Recognize achievements and issue certificates for completed courses or assessments.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'مدیر · دانشجو' : 'ADMIN · STUDENT' }}</span></button>
+          <button type="button" class="catalog-service-card" :class="{ selected: selectedServices.includes('integrations') }" @click="toggleService('integrations')"><span class="catalog-service-icon cyan"><Settings2 :size="22" /></span><span class="catalog-service-check"><Check :size="15" /></span><small>08 / EXTEND</small><h3>{{ isRtl ? 'اتصال و سفارشی‌سازی' : 'Integrations & custom workflows' }}</h3><p>{{ isRtl ? 'بررسی اتصال به سرویس‌های دیگر و طراحی گردش‌کار متناسب با مجموعه.' : 'Explore integrations and workflows tailored to your organization.' }}</p><span class="catalog-service-tag">{{ isRtl ? 'نیازمند بررسی' : 'CUSTOM' }}</span></button>
+        </section>
+
+        <section class="catalog-config">
+          <div class="catalog-config-heading"><span class="section-kicker">02 / TELL US ABOUT YOU</span><h2>{{ isRtl ? 'کمی درباره مجموعه‌تان بگویید.' : 'Tell us about your organization.' }}</h2><p>{{ isRtl ? 'این اطلاعات کمک می‌کند پیشنهاد مناسب‌تری برایتان آماده شود.' : 'A little context helps us shape a more relevant proposal.' }}</p></div>
+          <div class="catalog-fields">
+            <label><span>{{ isRtl ? 'نوع مجموعه' : 'Organization type' }}</span><select v-model="organizationType"><option value="school">{{ isRtl ? 'مدرسه' : 'School' }}</option><option value="university">{{ isRtl ? 'دانشگاه' : 'University' }}</option><option value="institute">{{ isRtl ? 'آموزشگاه' : 'Training institute' }}</option><option value="company">{{ isRtl ? 'شرکت / سازمان' : 'Company / Organization' }}</option><option value="independent">{{ isRtl ? 'مدرس مستقل' : 'Independent educator' }}</option></select></label>
+            <label><span>{{ isRtl ? 'اندازه مجموعه' : 'Organization size' }}</span><select v-model="organizationSize"><option value="small">{{ isRtl ? 'کمتر از ۱۰۰ نفر' : 'Under 100 people' }}</option><option value="medium">{{ isRtl ? '۱۰۰ تا ۱۰۰۰ نفر' : '100–1,000 people' }}</option><option value="large">{{ isRtl ? 'بیش از ۱۰۰۰ نفر' : 'Over 1,000 people' }}</option></select></label>
+            <label class="catalog-notes"><span>{{ isRtl ? 'نیاز یا توضیح بیشتر (اختیاری)' : 'Additional requirements (optional)' }}</span><textarea v-model="catalogNotes" rows="3" :placeholder="isRtl ? 'مثلاً تعداد کاربران، نوع آزمون‌ها یا نیازهای خاص...' : 'For example: number of users, exam types or special requirements…'"></textarea></label>
+          </div>
+          <aside class="catalog-summary">
+            <div><span class="section-kicker">03 / YOUR SELECTION</span><h3>{{ isRtl ? 'خلاصه انتخاب شما' : 'Your selected toolkit' }}</h3><p>{{ isRtl ? 'موارد انتخاب‌شده را بررسی کنید.' : 'Review the services you selected.' }}</p><ul v-if="selectedServices.length"><li v-for="name in catalogServiceNames" :key="name"><Check :size="14" /> {{ name }}</li></ul><p v-else class="catalog-empty">{{ isRtl ? 'هنوز خدمتی انتخاب نکرده‌اید.' : 'No services selected yet.' }}</p></div>
+            <div class="catalog-summary-actions"><button class="button button-primary button-large" :disabled="!selectedServices.length" @click="sendCatalogRequest">{{ isRtl ? 'ارسال درخواست من' : 'Send my requirements' }} <ArrowUpRight :size="17" /></button><small>{{ isRtl ? 'درخواست در نرم‌افزار ایمیل شما آماده می‌شود.' : 'Your email app will open with your selection.' }}</small></div>
+          </aside>
+        </section>
+        <section class="catalog-bottom-cta"><div><span class="section-kicker">PROTON EXAM</span><h2>{{ isRtl ? 'هنوز مطمئن نیستید چه چیزی نیاز دارید؟' : 'Not sure what your organization needs?' }}</h2><p>{{ isRtl ? 'با نسخه نمایشی آشنا شوید و تجربه نقش‌های مختلف را ببینید.' : 'Explore the interactive product preview and see how each role works.' }}</p></div><button class="button button-outline button-large" @click="openAuth('login')">{{ isRtl ? 'مشاهده نسخه نمایشی' : 'Explore the demo' }} <ArrowRight :size="17" /></button></section>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.6.0</span><span>Designed around your needs <i>✦</i></span></footer>
+      </main>
+\n      <main v-else class="login-layout">
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.6.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
             <div class="auth-mode-tabs">
@@ -375,7 +465,7 @@ function notifySaved() {
           </template>
           <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
-          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.4.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
+          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.6.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
         </div>
       </main>
     </div>
