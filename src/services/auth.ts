@@ -21,6 +21,16 @@ const demoAccounts = [
   { name: 'Proton Student', email: 'student@proton.exam', password: 'ProtonStudent123!', role: 'student' as const },
 ]
 
+function toPublicUser(user: StoredUser): AuthUser {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+  }
+}
+
 function readUsers(): StoredUser[] {
   try {
     const value = localStorage.getItem(USERS_KEY)
@@ -65,8 +75,7 @@ export function getCurrentUser(): AuthUser | null {
     const { userId } = JSON.parse(session) as { userId: string }
     const user = readUsers().find(item => item.id === userId)
     if (!user) return null
-    const { passwordHash: _passwordHash, ...safeUser } = user
-    return safeUser
+    return toPublicUser(user)
   } catch {
     return null
   }
@@ -79,8 +88,7 @@ export async function signIn(email: string, password: string): Promise<AuthUser>
     throw new Error('The email or password is incorrect.')
   }
   localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id, createdAt: new Date().toISOString() }))
-  const { passwordHash: _passwordHash, ...safeUser } = user
-  return safeUser
+  return toPublicUser(user)
 }
 
 export async function signUp(name: string, email: string, password: string): Promise<AuthUser> {
