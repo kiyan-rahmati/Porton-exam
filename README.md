@@ -1,6 +1,6 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.3.0` · Codename: **Authentication Foundation**
+Version: `0.4.0` · Codename: **Immersive Landing Experience**
 
 Proton Exam is an evolving education and assessment workspace. V0.3.0 introduces a browser-local authentication foundation with sign-in, student registration, persistent demo sessions and role-aware workspace entry.
 
