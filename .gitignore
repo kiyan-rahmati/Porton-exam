@@ -1,0 +1,27 @@
+# Node / frontend builds
+node_modules/
+dist/
+frontend/node_modules/
+frontend/src/wasm/pkg/
+
+# Rust
+engine/target/
+
+# Ruby / Jekyll
+website/_site/
+website/.jekyll-cache/
+website/.sass-cache/
+website/.bundle/
+website/vendor/
+
+# Local secrets and runtime data
+.env
+.env.*
+!.env.example
+data/*.json
+!data/.gitkeep
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
