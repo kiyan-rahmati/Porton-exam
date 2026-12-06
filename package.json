@@ -1,22 +1,24 @@
 {
   "name": "proton-exam",
-  "version": "2.6.0",
   "private": true,
+  "version": "0.1.0",
   "type": "module",
-  "description": "Proton Exam V2.6 — multi-language architecture foundation",
   "scripts": {
-    "start": "node server/server.js",
-    "dev": "node --watch server/server.js",
-    "website:install": "cd website && bundle install",
-    "website:dev": "cd website && bundle exec jekyll serve",
-    "website:build": "cd website && bundle exec jekyll build",
-    "frontend:install": "npm --prefix frontend install",
-    "frontend:dev": "npm --prefix frontend run dev",
-    "frontend:typecheck": "npm --prefix frontend run typecheck",
-    "frontend:build": "npm --prefix frontend run build",
-    "engine:build": "wasm-pack build engine --target web --out-dir ../frontend/src/wasm/pkg"
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "type-check": "vue-tsc --noEmit"
   },
-  "engines": {
-    "node": ">=20"
+  "dependencies": {
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "sass": "^1.83.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.2.0"
   }
 }

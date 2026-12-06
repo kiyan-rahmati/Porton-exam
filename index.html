@@ -1,72 +1,14 @@
 <!doctype html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111020"><meta name="description" content="Proton Exam — a modern assessment and education management workspace."><title>Proton Exam 2.5.1 | Orbit Edition</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/images/brand/proton-icon.png">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/components/profile.css">
-  <link rel="stylesheet" href="css/base/tokens.css">
-  <link rel="stylesheet" href="css/components/v2.css">
-  <link rel="stylesheet" href="css/layout/footer.css">
-  <link rel="stylesheet" href="css/components/analytics/analytics.css">
-  <link rel="stylesheet" href="css/components/notices/notices.css">
-  <link rel="stylesheet" href="css/components/admin-studio.css">
-  <link rel="stylesheet" href="css/components/footer/footer.css">
-  <link rel="stylesheet" href="css/components/questions/questions.css">
-  <link rel="stylesheet" href="css/responsive/responsive.css">
-  <link rel="stylesheet" href="css/components/theme-studio/theme-studio.css">
-  <link rel="stylesheet" href="css/english-ltr.css">
-  <link rel="stylesheet" href="css/v2.5-redesign.css">
-  <link rel="stylesheet" href="css/v2.5.1-polish.css">
-</head>
-<body>
-  <div id="app">
-    <section id="login-view" class="login-shell">
-      <div class="login-art">
-        <div class="orb orb-one"></div><div class="orb orb-two"></div>
-        <div class="brand brand-large"><img class="proton-brand-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
-        <div class="art-copy"><span class="eyebrow">LEARN · TEST · GROW</span><h1>Your learning journey<br><em>starts here.</em></h1><p>A modern platform for learning, assessment, and measurable progress.</p></div>
-        <div class="art-foot"><span>ASSESSMENT PLATFORM · 2026</span><span>01 / 04</span></div>
-      </div>
-      <div class="login-panel">
-        <div class="mobile-brand brand"><img class="proton-brand-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
-        <div class="login-heading"><span class="eyebrow">WELCOME BACK</span><h2>Welcome back</h2><p>Sign in to continue to your workspace.</p></div>
-        <form id="login-form" class="form-stack">
-          <label>Username<input id="username" autocomplete="username" placeholder="Enter your username" required></label>
-          <label>Password<div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="toggle-password" aria-label="Show password">◉</button></div></label>
-          <button class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
-          <p id="login-error" class="error-text"></p>
-        </form>
-        <div class="auth-switch"><span>New to Proton Exam?</span> <button type="button" id="show-register">Create an account</button></div>
-        <form id="register-form" class="form-stack hidden">
-          <label>Full name<input name="name" id="register-name" autocomplete="name" required minlength="3" maxlength="70"></label>
-          <label>Username<input name="username" id="register-username" autocomplete="username" required minlength="3" maxlength="30"></label>
-          <label>National ID<input name="nationalCode" id="register-national" inputmode="numeric" autocomplete="off" required maxlength="10"></label>
-          <label>Password<input name="password" id="register-password" type="password" autocomplete="new-password" required minlength="10"></label>
-          <button class="btn btn-primary btn-wide" type="submit">Create account <span>→</span></button>
-          <p id="register-error" class="error-text"></p>
-        </form>
-        <p class="login-note">Your account is authenticated by the Proton Exam server. Some workspace features are still being migrated to shared storage.</p>
-      </div>
-    </section>
-    <section id="dashboard-view" class="dashboard hidden">
-      <button class="mobile-nav-backdrop" id="mobile-nav-backdrop" type="button" aria-label="Close navigation"></button>
-      <aside class="sidebar">
-        <div class="brand"><img class="proton-sidebar-logo" src="assets/images/brand/proton-logo.png" alt="Proton Exam"></div>
-        <div class="workspace"><span class="workspace-icon">✦</span><div><b>Learning Workspace</b><small>LOCAL NETWORK · V2.5</small></div><span class="chevron">⌄</span></div>
-        <div class="nav-label">MAIN MENU</div><nav id="sidebar-nav"></nav>
-        <div class="sidebar-bottom"><div class="help-card"><span>✧</span><b>Keep moving forward</b><small>Every assessment is an opportunity.</small></div><button id="logout-btn" class="logout-btn">↪ Sign out</button></div>
-      </aside>
-      <main class="main-area">
-        <header class="topbar"><button id="mobile-menu" class="icon-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><div class="breadcrumb"><img class="proton-topbar-logo" src="assets/images/brand/proton-icon.png" alt="Proton Exam"><span>/</span> <b id="page-name">Dashboard</b></div><div class="top-actions"><button class="icon-btn theme-studio-trigger" id="theme-studio-btn" title="Appearance settings" aria-label="Appearance settings">◈</button><button class="user-chip user-chip-button" id="profile-shortcut" type="button" title="My Profile"><div class="avatar" id="user-avatar">S</div><div><b id="user-name">User</b><small id="user-role">User</small></div><span class="profile-edit-mark">⚙</span></button></div></header>
-        <div id="page-content" class="page-content"></div>
-
-      </main>
-    </section>
-    <div id="modal-root"></div><div id="toast-root" class="toast-root"></div>
-  </div>
-  <script type="module" src="js/app.js"></script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a12" />
+    <meta name="description" content="Proton Exam — smart assessment and education management." />
+    <title>Proton Exam — Control Center</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
