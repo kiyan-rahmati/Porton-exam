@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
@@ -156,6 +156,20 @@ onMounted(async () => {
   await initializeAuth()
   const existingUser = getCurrentUser()
   if (existingUser) applyUser(existingUser)
+  await nextTick()
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          currentObserver.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' })
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element))
+  } else {
+    document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'))
+  }
 })
 async function submitAuth() {
   authBusy.value = true
