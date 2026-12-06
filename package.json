@@ -1,15 +1,20 @@
 {
   "name": "proton-exam",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "private": true,
   "type": "module",
-  "description": "Proton Exam 2.5.1 Orbit Edition \u2014 redesigned assessment workspace",
+  "description": "Proton Exam V2.6 — multi-language architecture foundation",
   "scripts": {
     "start": "node server/server.js",
     "dev": "node --watch server/server.js",
     "website:install": "cd website && bundle install",
     "website:dev": "cd website && bundle exec jekyll serve",
-    "website:build": "cd website && bundle exec jekyll build"
+    "website:build": "cd website && bundle exec jekyll build",
+    "frontend:install": "npm --prefix frontend install",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:typecheck": "npm --prefix frontend run typecheck",
+    "frontend:build": "npm --prefix frontend run build",
+    "engine:build": "wasm-pack build engine --target web --out-dir ../frontend/src/wasm/pkg"
   },
   "engines": {
     "node": ">=20"
