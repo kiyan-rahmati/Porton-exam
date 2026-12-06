@@ -307,3 +307,23 @@ html,body,#app,.proton-app{width:100%;max-width:100%;overflow-x:clip}
 @media(max-width:980px){.catalog-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-config{grid-template-columns:1fr}.catalog-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.brand-logo{width:135px;height:48px}.public-nav{gap:12px}.public-nav button,.public-nav a{font-size:9px}.catalog-page{padding:14px 17px 45px}.catalog-hero{grid-template-columns:1fr;gap:22px;padding:30px 22px;min-height:unset}.catalog-hero h1{font-size:34px}.catalog-hero-copy>p{font-size:11px}.catalog-logo-panel{min-height:180px}.catalog-logo-panel img{max-height:190px}.catalog-intro{margin:45px 0 20px;align-items:center}.catalog-intro h2{font-size:23px}.catalog-intro p{max-width:440px}.catalog-service-grid{gap:10px}.catalog-service-card{min-height:235px;padding:17px 15px}.catalog-service-card h3{font-size:12px}.catalog-service-card p{font-size:9px}.catalog-config{margin-top:48px;padding:23px 17px;gap:22px}.catalog-summary{grid-template-columns:1fr;padding:18px}.catalog-summary-actions{justify-items:stretch}.catalog-summary-actions .button{width:100%;justify-content:center}.catalog-bottom-cta{align-items:flex-start;flex-direction:column;padding:23px}.catalog-bottom-cta .button{width:100%;justify-content:center}}
 @media(max-width:420px){.public-header{padding-inline:13px}.brand-logo{width:105px;height:42px}.public-nav{gap:8px}.public-nav button,.public-nav a{font-size:8px}.header-actions .button-quiet{display:none}.catalog-service-grid{grid-template-columns:1fr}.catalog-service-card{min-height:unset}.catalog-intro{align-items:flex-start}.selection-count strong{font-size:24px}.catalog-fields{grid-template-columns:1fr}.catalog-notes{grid-column:auto}.catalog-trust{gap:10px}.catalog-trust span{font-size:8px}}
+
+
+/* V0.6.1 — visible Proton brand lockup */
+.public-header .brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.public-header .brand-mark{display:block;flex:0 0 48px;width:48px;height:48px;object-fit:cover;object-position:center 23%;border-radius:11px;filter:drop-shadow(0 0 10px rgba(139,92,246,.2))}
+.public-header .brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1}
+.public-header .brand-wordmark b{font:800 16px/1 Manrope,sans-serif;letter-spacing:1.6px;color:#f5f2ff}
+.public-header .brand-wordmark small{font:700 9px/1.2 Manrope,sans-serif;letter-spacing:4.5px;color:#a879ff;padding-left:2px}
+[dir=rtl] .public-header .brand-wordmark{align-items:flex-start}
+@media(max-width:700px){
+ .public-header .brand-lockup{gap:7px}
+ .public-header .brand-mark{flex-basis:42px;width:42px;height:42px}
+ .public-header .brand-wordmark b{font-size:13px}
+ .public-header .brand-wordmark small{font-size:8px;letter-spacing:3.5px}
+}
+@media(max-width:420px){
+ .public-header .brand-mark{flex-basis:36px;width:36px;height:36px}
+ .public-header .brand-wordmark b{font-size:11px}
+ .public-header .brand-wordmark small{font-size:7px;letter-spacing:3px}
+}
