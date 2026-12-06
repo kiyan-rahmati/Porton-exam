@@ -273,7 +273,7 @@ function notifySaved() {
     <template v-if="!loggedIn">
       <header class="public-header">
         <a class="brand" href="#" @click.prevent="showLogin = false; closeCatalog()">
-          <img class="brand-logo" :src="protonLogoUrl" alt="Proton Exam" />
+          <span class="brand-lockup"><img class="brand-mark" :src="protonLogoUrl" alt="" /><span class="brand-wordmark"><b>PROTON</b><small>EXAM</small></span></span>
         </a>
         <nav class="public-nav"><button @click="closeCatalog">{{ isRtl ? "خانه" : "Home" }}</button><button class="catalog-nav-active" @click="openCatalog">{{ isRtl ? "کاتالوگ خدمات" : "Service catalog" }}</button><a href="#features" @click="closeCatalog">{{ t.featureOne }}</a></nav>
         <div class="header-actions">
