@@ -27,7 +27,7 @@ public sealed class ProtonDbContext(DbContextOptions<ProtonDbContext> options) :
             entity.HasKey(item => item.Id);
             entity.Property(item => item.Subject).HasMaxLength(100).IsRequired();
             entity.Property(item => item.Prompt).HasMaxLength(4000).IsRequired();
-            entity.Property(item => item.Options).HasColumnType("jsonb");
+            entity.Property(item => item.Options).HasColumnType("text[]");
             entity.Property(item => item.Difficulty).HasMaxLength(12).IsRequired();
         });
 
