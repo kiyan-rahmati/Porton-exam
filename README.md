@@ -1,35 +1,52 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.7.0` · Codename: **Workspace Expansion**
+Version: `0.9.0` · Codename: **Learning Engine**
 
-Proton Exam is an evolving education and assessment workspace. The public website has its own brand and service-catalog experience, while signed-in dashboards preserve a separate, focused workspace visual system for administrators, teachers and students.
+Proton Exam combines a branded public product site with a separate workspace for administrators, teachers and students. The public experience and internal dashboard design systems remain visually isolated.
 
-## Stack
-- Vue 3 + TypeScript + Vite
-- SCSS design system and responsive layouts
-- Lucide Vue icons
-- Browser-based prototype authentication and local demo data
-- GitHub Pages + GitHub Actions
+## Technology
+- Frontend: Vue 3, TypeScript, Vite, SCSS and Lucide
+- API foundation: ASP.NET Core 10 Minimal API
+- Database: PostgreSQL with Entity Framework Core 10
+- Hosting: GitHub Pages for the public frontend; API deployment is a separate step
+- Browser prototype data: LocalStorage, namespaced by feature and signed-in demo user where appropriate
 
-## Run locally
+## Run the frontend
 ```bash
 npm ci
 npm run dev
 ```
 
-## V0.7.0 highlights
-- Public landing page and selectable bilingual service catalog retained
-- Workspace visual styling isolated from the public website theme
-- Expanded examination workspace with browser-local demo creation and removal
-- Course overview cards with learner counts and progress indicators
-- People directory with role and status information
-- Performance reports with key metrics and activity visualization
-- Workspace search filters the people and examination lists
-- Language, theme, appearance and demo examination data persist in browser storage
-- Responsive module layouts for desktop, tablet and mobile
+Optional API URL:
+```bash
+VITE_API_BASE_URL=http://localhost:5000 npm run dev
+``
 
-## Product status and limitations
-This is still a frontend prototype. Examination records and preferences are stored locally in the current browser and are not shared across users or devices. Course and people records are sample data. Authentication and role selection are not production security boundaries. A production service requires a secured ASP.NET Core API, database, server-enforced authorization, secure sessions, validation, backups and security testing.
+The frontend currently continues to use its browser demo data. The typed API client in `src/services/api.ts` is ready for integration when the API is deployed and configured.
+
+## Run the API
+See [apps/api/README.md](apps/api/README.md) for .NET 10, PostgreSQL, environment configuration and EF Core migration steps.
+
+## V0.8.0 — Platform Core
+- ASP.NET Core 10 API project and PostgreSQL EF Core data model
+- Course, question, exam and attempt endpoints
+- Server-side grading endpoint foundation
+- Typed TypeScript API client
+- Separate GitHub Actions API build workflow
+- Environment-based database and CORS configuration
+
+## V0.9.0 — Learning & Assessment Engine
+- Question library with subject, difficulty, points and explanations
+- Multiple-choice question creation and deletion for teachers/admins
+- Exam builder with selected questions and configurable duration
+- Timed exam attempts, countdown and answer selection
+- Automatic prototype grading and result history
+- Result history scoped to the current demo user
+- Responsive assessment workspace in Persian and English
+- Correct-answer indicators and explanations hidden from student question-bank view
+
+## Important product limitations
+This is a development release, not a production-ready learning management system. The deployed GitHub Pages frontend still stores assessment content and results in the current browser. The API project is a foundation and is not deployed or connected to the public frontend yet. API endpoints do not yet enforce authentication or role-based authorization; do not expose them publicly with real student data until server-side identity, authorization policies, rate limiting, audit logs, backups and security review are implemented. The current browser demo authentication is not a production security boundary.
 
 ## Roadmap
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned milestones.
+See [docs/ROADMAP.md](docs/ROADMAP.md).
