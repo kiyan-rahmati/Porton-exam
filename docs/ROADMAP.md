@@ -1,54 +1,49 @@
-# Proton Exam roadmap
+# Proton Exam — Product Roadmap
 
-## Version 0.1 — Foundation
-- [x] Replace the previous repository tree with a clean application foundation
-- [x] Establish Vue 3 + TypeScript + Vite + SCSS
-- [x] Create the first responsive control-center prototype
-- [x] Add project architecture and version policy
+## Current release: V0.2.0 — Product Prototype
 
-## Version 0.2 — Product prototype (current)
-- [x] Public product landing page
-- [x] Login and role-aware demo entry (simulation only)
-- [x] Administrator, teacher and student workspace concepts
-- [x] Navigation between prototype screens
-- [x] Persian/English localization and RTL/LTR switching
-- [x] Theme studio foundation (four accent themes, light/dark mode)
-- [ ] Browser and accessibility QA on real devices
+- [x] Public landing page and product identity
+- [x] Simulated entry for Administrator, Teacher and Student roles
+- [x] Role-aware dashboard metrics and workspace navigation
+- [x] Persian and English interface with RTL/LTR switching
+- [x] Dark/light appearance modes
+- [x] Four accent themes
+- [x] Responsive desktop, tablet and mobile layouts
+- [x] Static deployment workflow for GitHub Pages
 
-## Version 0.3 — Identity and API foundation
-- [ ] ASP.NET Core API
-- [ ] PostgreSQL schema and migrations
+## V0.3 — Quality and interaction
+
+- [ ] Complete real-device responsive testing
+- [ ] Accessibility and keyboard-navigation review
+- [ ] Finish meaningful interactions for every dashboard section
+- [ ] Add reliable local demo-state persistence where appropriate
+
+## V0.4 — Backend foundation
+
+- [ ] ASP.NET Core Web API
+- [ ] Database schema and migrations
 - [ ] Secure authentication and server-side authorization
-- [ ] Environment-based configuration and secret handling
+- [ ] Environment configuration and secret management
 
-## Version 0.4 — Learning core
-- [ ] Users, classes, courses and enrollments
-- [ ] Teacher course management
-- [ ] Student course view
+## V0.5 — Learning management
 
-## Version 0.5 — Examination engine
-- [ ] Question bank
+- [ ] User, class and course management
+- [ ] Teacher course tools
+- [ ] Student course workspace
+
+## V0.6 — Examination engine
+
+- [ ] Question bank and question types
 - [ ] Exam builder and scheduling
-- [ ] Attempt workflow and timer
-- [ ] Server-side grading
+- [ ] Timed attempts and submission workflow
+- [ ] Server-side grading and result records
 
-## Version 0.6 — Reporting
-- [ ] Results and transcripts
-- [ ] Analytics and exports
-- [ ] Audit events
+## V0.7 — Reporting and administration
 
-## Version 0.7 — Administration and commerce
-- [ ] Platform administration
-- [ ] Subscription plans and order records
-- [ ] Payment-provider integration after legal/business review
+- [ ] Results, analytics and exports
+- [ ] Platform administration and audit history
+- [ ] Subscription and payment integration after business review
 
-## Version 0.8 — Release candidate
-- [ ] Automated tests
-- [ ] Security review
-- [ ] Accessibility and responsive QA
-- [ ] Backups, monitoring and deployment pipeline
+## V1.0 — Stable release
 
-## Version 1.0 — Stable web release
-A production release only after security, privacy, operational and acceptance checks pass.
-
-Android, iOS and desktop remain separate release tracks after the web product has a stable API and responsive experience.
+Production readiness requires automated tests, security and privacy review, accessibility checks, backups, monitoring and acceptance testing. The current GitHub Pages prototype is not a production examination system.
