@@ -38,7 +38,7 @@ app.MapGet("/api/health", () => Results.Ok(new
 app.MapGet("/api/courses", async (ProtonDbContext db, CancellationToken cancellationToken) =>
     Results.Ok(await db.Courses.AsNoTracking().OrderBy(course => course.Title).ToListAsync(cancellationToken)));
 
-app.MapPost("/api/courses", async (CreateCourseRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
+app.MapPost("/api/courses", async Task<IResult> (CreateCourseRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
 {
     if (string.IsNullOrWhiteSpace(request.Title) || request.Title.Length > 140)
         return Results.ValidationProblem(new Dictionary<string, string[]> { ["title"] = ["A title between 1 and 140 characters is required."] });
@@ -67,7 +67,7 @@ app.MapGet("/api/questions", async (string? subject, ProtonDbContext db, Cancell
         question.Points, question.Explanation, question.CreatedAt)));
 });
 
-app.MapPost("/api/questions", async (CreateQuestionRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
+app.MapPost("/api/questions", async Task<IResult> (CreateQuestionRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
 {
     var errors = new Dictionary<string, string[]>();
     if (string.IsNullOrWhiteSpace(request.Subject)) errors["subject"] = ["Subject is required."];
@@ -102,7 +102,7 @@ app.MapGet("/api/exams", async (ProtonDbContext db, CancellationToken cancellati
     Results.Ok(await db.Exams.AsNoTracking().Include(exam => exam.ExamQuestions)
         .OrderByDescending(exam => exam.CreatedAt).ToListAsync(cancellationToken)));
 
-app.MapPost("/api/exams", async (CreateExamRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
+app.MapPost("/api/exams", async Task<IResult> (CreateExamRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
 {
     if (string.IsNullOrWhiteSpace(request.Title) || request.DurationMinutes is < 1 or > 240 || request.QuestionIds.Count == 0)
         return Results.ValidationProblem(new Dictionary<string, string[]> { ["exam"] = ["Provide a title, 1–240 minutes and at least one question."] });
@@ -129,7 +129,7 @@ app.MapPost("/api/exams", async (CreateExamRequest request, ProtonDbContext db, 
     return Results.Created($"/api/exams/{exam.Id}", exam);
 });
 
-app.MapPost("/api/exams/{examId:guid}/attempts", async (
+app.MapPost("/api/exams/{examId:guid}/attempts", async Task<IResult> (
     Guid examId, SubmitAttemptRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
 {
     var exam = await db.Exams.Include(item => item.ExamQuestions)
