@@ -99,8 +99,15 @@ app.MapPost("/api/questions", async Task<IResult> (CreateQuestionRequest request
 });
 
 app.MapGet("/api/exams", async (ProtonDbContext db, CancellationToken cancellationToken) =>
-    Results.Ok(await db.Exams.AsNoTracking().Include(exam => exam.ExamQuestions)
-        .OrderByDescending(exam => exam.CreatedAt).ToListAsync(cancellationToken)));
+{
+    var exams = await db.Exams.AsNoTracking().Include(exam => exam.ExamQuestions)
+        .OrderByDescending(exam => exam.CreatedAt).ToListAsync(cancellationToken);
+    return Results.Ok(exams.Select(exam => new
+    {
+        exam.Id, exam.Title, exam.DurationMinutes, exam.IsPublished, exam.CreatedAt,
+        QuestionIds = exam.ExamQuestions.OrderBy(item => item.Position).Select(item => item.QuestionId)
+    }));
+});
 
 app.MapPost("/api/exams", async Task<IResult> (CreateExamRequest request, ProtonDbContext db, CancellationToken cancellationToken) =>
 {
