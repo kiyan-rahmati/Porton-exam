@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
@@ -36,6 +36,32 @@ const organizationSize = ref('medium')
 const catalogNotes = ref('')
 const requestCopied = ref(false)
 const notice = ref('')
+const searchQuery = ref('')
+const showExamForm = ref(false)
+const newExamTitle = ref('')
+const newExamDate = ref('')
+type ExamItem = { name: string; code: string; date: string; count: string; progress: number; status: 'live' | 'scheduled' | 'done' }
+const examRecords = ref<ExamItem[]>([])
+const courseRecords = [
+  { title: 'Advanced Mathematics', code: 'MAT-204', instructor: 'Dr. Morgan', learners: 128, progress: 82, color: 'violet' },
+  { title: 'Computer Architecture', code: 'CSE-210', instructor: 'Prof. Chen', learners: 96, progress: 64, color: 'cyan' },
+  { title: 'Physics II', code: 'PHY-202', instructor: 'Dr. Wilson', learners: 84, progress: 91, color: 'blue' },
+  { title: 'Algorithms & Design', code: 'CSE-230', instructor: 'Dr. Patel', learners: 112, progress: 48, color: 'emerald' }
+]
+const peopleRecords = [
+  { name: 'Alex Morgan', email: 'alex.morgan@proton.demo', role: 'Teacher', group: 'Mathematics', status: 'Active' },
+  { name: 'Sara Chen', email: 'sara.chen@proton.demo', role: 'Teacher', group: 'Computer Science', status: 'Active' },
+  { name: 'Noah Wilson', email: 'noah.wilson@proton.demo', role: 'Student', group: 'Physics II', status: 'Active' },
+  { name: 'Mia Patel', email: 'mia.patel@proton.demo', role: 'Student', group: 'Algorithms', status: 'Pending' },
+  { name: 'Ethan Brooks', email: 'ethan.brooks@proton.demo', role: 'Student', group: 'Mathematics', status: 'Active' }
+]
+const filteredPeople = computed(() => peopleRecords.filter(person => [person.name, person.email, person.role, person.group].join(' ').toLowerCase().includes(searchQuery.value.toLowerCase())))
+const filteredExams = computed(() => examRecords.value.filter(exam => [exam.name, exam.code, exam.date, exam.status].join(' ').toLowerCase().includes(searchQuery.value.toLowerCase())))
+const reportMetrics = computed(() => [
+  { label: t.value.avgScore, value: role.value === 'student' ? '88.2%' : '84.6%', detail: isRtl.value ? 'میانگین عملکرد' : 'Average performance' },
+  { label: t.value.completion, value: '92.4%', detail: isRtl.value ? 'نرخ تکمیل فعالیت‌ها' : 'Activities completed' },
+  { label: t.value.examsDone, value: '1,296', detail: isRtl.value ? 'آزمون‌های ثبت‌شده' : 'Recorded assessments' }
+])
 const openFaq = ref(0)
 
 const copy = {
@@ -165,6 +191,16 @@ onMounted(async () => {
   await initializeAuth()
   const existingUser = getCurrentUser()
   if (existingUser) applyUser(existingUser)
+  try {
+    const savedExams = localStorage.getItem('proton-exam-records')
+    examRecords.value = savedExams ? JSON.parse(savedExams) as ExamItem[] : [...exams]
+    const prefs = JSON.parse(localStorage.getItem('proton-workspace-preferences') || '{}')
+    if (prefs.language === 'fa' || prefs.language === 'en') language.value = prefs.language
+    if (typeof prefs.dark === 'boolean') dark.value = prefs.dark
+    if (typeof prefs.theme === 'string') selectedTheme.value = prefs.theme
+  } catch {
+    examRecords.value = [...exams]
+  }
   await nextTick()
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, currentObserver) => {
@@ -180,6 +216,22 @@ onMounted(async () => {
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'))
   }
 })
+watch([examRecords], () => localStorage.setItem('proton-exam-records', JSON.stringify(examRecords.value)), { deep: true })
+watch([language, dark, selectedTheme], () => localStorage.setItem('proton-workspace-preferences', JSON.stringify({ language: language.value, dark: dark.value, theme: selectedTheme.value })))
+function addExam() {
+  const title = newExamTitle.value.trim()
+  if (!title) return
+  const next = examRecords.value.length + 1
+  examRecords.value.unshift({ name: title, code: 'NEW-' + String(next).padStart(3, '0'), date: newExamDate.value || (isRtl.value ? 'زمان‌بندی نشده' : 'Not scheduled'), count: '0 / 0', progress: 0, status: 'scheduled' })
+  newExamTitle.value = ''
+  newExamDate.value = ''
+  showExamForm.value = false
+  notifySaved()
+}
+function removeExam(index: number) {
+  examRecords.value.splice(index, 1)
+  notifySaved()
+}
 async function submitAuth() {
   authBusy.value = true
   authError.value = ''
@@ -460,17 +512,37 @@ function notifySaved() {
         <header class="workspace-topbar">
           <button class="mobile-menu" aria-label="Open menu" @click="mobileOpen = true"><Menu :size="20" /></button>
           <div class="breadcrumbs"><span>{{ t.workspace }}</span><b>/</b><strong>{{ pageTitle }}</strong></div>
-          <div class="topbar-actions"><label class="search-box"><Search :size="16" /><input :placeholder="t.search" /></label><button class="top-icon" :aria-label="t.notifications"><Bell :size="18" /><i></i></button><button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button><button class="theme-toggle" @click="dark = !dark" :aria-label="dark ? t.lightMode : t.darkMode"><Sun v-if="dark" :size="17" /><Moon v-else :size="17" /></button><button class="avatar-button" @click="signOut">KR</button></div>
+          <div class="topbar-actions"><label class="search-box"><Search :size="16" /><input v-model="searchQuery" :placeholder="t.search" /></label><button class="top-icon" :aria-label="t.notifications"><Bell :size="18" /><i></i></button><button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button><button class="theme-toggle" @click="dark = !dark" :aria-label="dark ? t.lightMode : t.darkMode"><Sun v-if="dark" :size="17" /><Moon v-else :size="17" /></button><button class="avatar-button" @click="signOut">KR</button></div>
         </header>
         <div class="workspace-content">
           <template v-if="page === 'overview'">
-            <section class="welcome-row"><div><span class="section-kicker"><i></i> {{ t.roleBadge }} · {{ roleLabel }}</span><h1>{{ t.welcome }}, Kiyan <span>✦</span></h1><p>{{ t.today }}</p></div><button class="button button-primary" @click="changePage('exams')"><Plus :size="16" /> {{ t.create }}</button></section>
+            <section class="welcome-row"><div><span class="section-kicker"><i></i> {{ t.roleBadge }} · {{ roleLabel }}</span><h1>{{ t.welcome }}, {{ currentUser?.name || roleLabel }} <span>✦</span></h1><p>{{ t.today }}</p></div><button class="button button-primary" @click="changePage('exams')"><Plus :size="16" /> {{ t.create }}</button></section>
             <section class="dashboard-hero"><div><span class="section-kicker"><Sparkles :size="14" /> PROTON INTELLIGENCE · COMING SOON</span><h2>{{ t.product }}</h2><p>{{ t.previewText }}</p><button class="hero-link" @click="changePage('reports')">{{ t.learnMore }} <ArrowRight :size="15" /></button></div><div class="hero-atom"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div><i class="electron electron-one"></i><i class="electron electron-two"></i></div></section>
             <section class="metric-grid"><article v-for="metric in metrics" :key="metric.label" class="metric-card"><div><span>{{ metric.label }}</span><i><component :is="metric.icon" :size="17" /></i></div><strong>{{ metric.value }}</strong><small><ArrowUpRight :size="13" /> {{ metric.delta }} <em>vs. last month</em></small></article></section>
             <section class="dashboard-grid"><article class="panel activity-panel"><div class="panel-heading"><div><h3>{{ t.activity }}</h3><p>{{ t.activitySub }}</p></div><span class="panel-chip">12 WEEKS</span></div><div class="chart-summary"><b>18,492</b><span><ArrowUpRight :size="14" /> 14.6%</span></div><div class="chart-area"><div class="chart-y"><span>2.5k</span><span>1.8k</span><span>1.2k</span><span>0.6k</span><span>0</span></div><div class="chart-plot"><i v-for="n in 5" :key="n"></i><div class="chart-bars"><div v-for="(bar, index) in chartBars" :key="index" class="bar-wrap"><span class="bar" :style="{ height: bar + '%' }"></span><small v-if="index % 2 === 0">W{{ index + 1 }}</small></div></div></div></div></article>
               <article class="panel performance-panel"><div class="panel-heading"><div><h3>{{ t.performance }}</h3><p>{{ t.performanceSub }}</p></div><button class="dots-button">···</button></div><div class="donut-wrap"><div class="donut"><div><b>84.6<small>%</small></b><span>{{ t.avgScore }}</span></div></div></div><div class="subject-list"><span><i class="purple-dot"></i> Mathematics <b>91%</b></span><span><i class="blue-dot"></i> Computer science <b>86%</b></span><span><i class="cyan-dot"></i> Physics <b>78%</b></span></div></article></section>
             <section class="panel exam-panel"><div class="panel-heading"><div><h3>{{ t.examOverview }}</h3><p>{{ t.examSub }}</p></div><button class="inline-link" @click="changePage('exams')">{{ t.viewAll }} <ArrowRight :size="14" /></button></div><div class="table-scroll"><table><thead><tr><th>{{ t.examination }}</th><th>{{ t.schedule }}</th><th>{{ t.participants }}</th><th>{{ t.progress }}</th><th>{{ t.status }}</th></tr></thead><tbody><tr v-for="exam in exams" :key="exam.name"><td><b>{{ exam.name }}</b><small>{{ exam.code }}</small></td><td>{{ exam.date }}</td><td>{{ exam.count }}</td><td><div class="progress-cell"><i><span :style="{ width: exam.progress + '%' }"></span></i><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-' + exam.status">{{ exam.status === 'live' ? t.inProgress : exam.status === 'scheduled' ? t.scheduled : t.completed }}</span></td></tr></tbody></table></div></section>
           </template>
+          <section v-else-if="page === 'exams'" class="module-page">
+            <div class="module-heading"><div><span class="section-kicker">ASSESSMENT CENTER · 01</span><h1>{{ t.navExams }}</h1><p>{{ isRtl ? 'آزمون‌ها را برنامه‌ریزی، مدیریت و پیگیری کنید.' : 'Create, schedule and monitor every assessment from one place.' }}</p></div><button class="button button-primary" @click="showExamForm = !showExamForm"><Plus :size="16" /> {{ isRtl ? 'آزمون جدید' : 'New examination' }}</button></div>
+            <div class="module-stats"><article class="metric-card"><div>{{ isRtl ? 'کل آزمون‌ها' : 'Total examinations' }}</div><strong>{{ examRecords.length }}</strong><small>{{ isRtl ? 'در فضای کاری' : 'In this workspace' }}</small></article><article class="metric-card"><div>{{ t.inProgress }}</div><strong>{{ examRecords.filter(e => e.status === 'live').length }}</strong><small>{{ isRtl ? 'در حال اجرا' : 'Currently running' }}</small></article><article class="metric-card"><div>{{ t.scheduled }}</div><strong>{{ examRecords.filter(e => e.status === 'scheduled').length }}</strong><small>{{ isRtl ? 'آماده برگزاری' : 'Ready to launch' }}</small></article></div>
+            <form v-if="showExamForm" class="panel exam-create-form" @submit.prevent="addExam"><div class="panel-heading"><div><h3>{{ isRtl ? 'ساخت آزمون جدید' : 'Create an examination' }}</h3><p>{{ isRtl ? 'اطلاعات اولیه را وارد کنید.' : 'Add the basic details to your assessment.' }}</p></div><button type="button" class="dots-button" @click="showExamForm = false">×</button></div><div class="form-inline-fields"><label>{{ isRtl ? 'عنوان آزمون' : 'Examination title' }}<input v-model="newExamTitle" required :placeholder="isRtl ? 'مثلاً آزمون میان‌ترم' : 'e.g. Midterm assessment'" /></label><label>{{ isRtl ? 'تاریخ برگزاری' : 'Schedule' }}<input v-model="newExamDate" type="datetime-local" /></label><button class="button button-primary" type="submit">{{ isRtl ? 'افزودن آزمون' : 'Add examination' }}</button></div></form>
+            <article class="panel exam-panel"><div class="panel-heading"><div><h3>{{ isRtl ? 'فهرست آزمون‌ها' : 'Examination schedule' }}</h3><p>{{ isRtl ? 'فهرست آزمایشی قابل مدیریت در این مرورگر' : 'Demo records you can manage in this browser' }}</p></div><span class="panel-chip">{{ filteredExams.length }} RECORDS</span></div><div class="table-scroll"><table><thead><tr><th>{{ t.examination }}</th><th>{{ t.schedule }}</th><th>{{ t.participants }}</th><th>{{ t.progress }}</th><th>{{ t.status }}</th><th>{{ isRtl ? 'عملیات' : 'ACTION' }}</th></tr></thead><tbody><tr v-for="(exam,index) in filteredExams" :key="exam.code"><td><b>{{ exam.name }}</b><small>{{ exam.code }}</small></td><td>{{ exam.date }}</td><td>{{ exam.count }}</td><td><div class="progress-cell"><i><span :style="{width:exam.progress+'%'}"></span></i><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-'+exam.status">{{ exam.status === 'live' ? t.inProgress : exam.status === 'scheduled' ? t.scheduled : t.completed }}</span></td><td><button class="table-action" @click="removeExam(index)" :aria-label="isRtl ? 'حذف آزمون' : 'Remove exam'">×</button></td></tr><tr v-if="!filteredExams.length"><td colspan="6">{{ isRtl ? 'موردی پیدا نشد.' : 'No matching examinations found.' }}</td></tr></tbody></table></div></article>
+          </section>
+          <section v-else-if="page === 'courses'" class="module-page">
+            <div class="module-heading"><div><span class="section-kicker">LEARNING MANAGEMENT · 02</span><h1>{{ t.navCourses }}</h1><p>{{ isRtl ? 'نمایی یکپارچه از دوره‌ها، مدرس‌ها و میزان پیشرفت.' : 'A connected view of courses, instructors and learner progress.' }}</p></div><span class="panel-chip">4 ACTIVE COURSES</span></div>
+            <div class="course-grid"><article v-for="course in courseRecords" :key="course.code" class="panel course-card"><div class="course-card-top"><span class="course-symbol" :class="course.color"><BookOpen :size="19" /></span><span class="panel-chip">{{ course.code }}</span></div><h3>{{ course.title }}</h3><p>{{ isRtl ? 'مدرس:' : 'Instructor:' }} {{ course.instructor }}</p><div class="course-meta"><span><Users :size="14" /> {{ course.learners }} {{ isRtl ? 'فراگیر' : 'learners' }}</span><b>{{ course.progress }}%</b></div><div class="course-progress"><i :style="{width:course.progress+'%'}"></i></div></article></div>
+          </section>
+          <section v-else-if="page === 'people'" class="module-page">
+            <div class="module-heading"><div><span class="section-kicker">PEOPLE & PERMISSIONS · 03</span><h1>{{ t.navPeople }}</h1><p>{{ isRtl ? 'نمایش اعضا، نقش‌ها و وضعیت دسترسی در مجموعه.' : 'Review members, workspace roles and access status.' }}</p></div><span class="panel-chip">{{ peopleRecords.length }} MEMBERS</span></div>
+            <div class="people-summary"><article class="metric-card"><div>{{ t.admin }}</div><strong>01</strong><small>{{ isRtl ? 'مدیریت مجموعه' : 'Workspace management' }}</small></article><article class="metric-card"><div>{{ t.teacher }}</div><strong>02</strong><small>{{ isRtl ? 'مدیریت آموزش' : 'Teaching team' }}</small></article><article class="metric-card"><div>{{ t.student }}</div><strong>24</strong><small>{{ isRtl ? 'فراگیران' : 'Learners' }}</small></article></div>
+            <article class="panel exam-panel"><div class="panel-heading"><div><h3>{{ isRtl ? 'اعضای مجموعه' : 'Workspace members' }}</h3><p>{{ isRtl ? 'اطلاعات نمونه برای پیش‌نمایش مدیریت کاربران' : 'Sample records for the member-management preview' }}</p></div><span class="panel-chip">DIRECTORY</span></div><div class="table-scroll"><table><thead><tr><th>{{ isRtl ? 'نام' : 'NAME' }}</th><th>{{ t.email }}</th><th>{{ isRtl ? 'نقش' : 'ROLE' }}</th><th>{{ isRtl ? 'گروه' : 'GROUP' }}</th><th>{{ t.status }}</th></tr></thead><tbody><tr v-for="person in filteredPeople" :key="person.email"><td><b>{{ person.name }}</b></td><td>{{ person.email }}</td><td>{{ person.role }}</td><td>{{ person.group }}</td><td><span class="status-pill" :class="person.status === 'Active' ? 'status-live' : 'status-scheduled'">{{ person.status }}</span></td></tr></tbody></table></div></article>
+          </section>
+          <section v-else-if="page === 'reports'" class="module-page">
+            <div class="module-heading"><div><span class="section-kicker">PERFORMANCE INTELLIGENCE · 04</span><h1>{{ t.navReports }}</h1><p>{{ isRtl ? 'شاخص‌های کلیدی برای درک بهتر عملکرد آموزشی.' : 'Key signals that help you understand learning performance.' }}</p></div><span class="panel-chip">DEMO ANALYTICS</span></div>
+            <div class="module-stats"><article v-for="item in reportMetrics" :key="item.label" class="metric-card"><div>{{ item.label }}</div><strong>{{ item.value }}</strong><small>{{ item.detail }}</small></article></div>
+            <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>{{ t.activity }}</h3><p>{{ t.activitySub }}</p></div><span class="panel-chip">12 WEEKS</span></div><div class="chart-summary"><b>18,492</b><span><ArrowUpRight :size="14" /> 14.6%</span></div><div class="chart-area report-chart"><div class="chart-y"><span>2.5k</span><span>1.8k</span><span>1.2k</span><span>0.6k</span><span>0</span></div><div class="chart-plot"><i v-for="n in 5" :key="n"></i><div class="chart-bars"><div v-for="(bar,index) in chartBars" :key="index" class="bar-wrap"><span class="bar" :style="{height:bar+'%'}"></span><small v-if="index%2===0">W{{ index+1 }}</small></div></div></div></div></article><article class="panel"><div class="panel-heading"><div><h3>{{ t.performance }}</h3><p>{{ t.performanceSub }}</p></div></div><div class="donut-wrap"><div class="donut"><div><b>84.6<small>%</small></b><span>{{ t.avgScore }}</span></div></div></div><div class="subject-list"><span><i class="purple-dot"></i> Mathematics <b>91%</b></span><span><i class="blue-dot"></i> Computer science <b>86%</b></span><span><i class="cyan-dot"></i> Physics <b>78%</b></span></div></article></div>
+          </section>
           <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
           <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.6.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
