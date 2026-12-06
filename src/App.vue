@@ -240,7 +240,7 @@ function notifySaved() {
       </main>
 
       <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.3.0</span><h1>{{ t.signIn }}</h1><p>{{ t.demoNote }}</p></section>
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.3.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
             <div class="auth-mode-tabs">
