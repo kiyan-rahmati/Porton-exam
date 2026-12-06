@@ -1,49 +1,45 @@
 # Proton Exam — Product Roadmap
 
-## Current release: V0.2.0 — Product Prototype
+## Current release: V0.3.0 — Authentication Foundation
+- [x] Sign-in and sign-out flows
+- [x] Student self-registration
+- [x] Browser-local session persistence
+- [x] Demo identities for Administrator, Teacher and Student
+- [x] Password digesting through Web Crypto (prototype only)
+- [x] Role-aware workspace identity
+- [x] Authentication documentation and security boundary
 
-- [x] Public landing page and product identity
-- [x] Simulated entry for Administrator, Teacher and Student roles
-- [x] Role-aware dashboard metrics and workspace navigation
-- [x] Persian and English interface with RTL/LTR switching
-- [x] Dark/light appearance modes
-- [x] Four accent themes
-- [x] Responsive desktop, tablet and mobile layouts
-- [x] Static deployment workflow for GitHub Pages
-
-## V0.3 — Quality and interaction
-
-- [ ] Complete real-device responsive testing
-- [ ] Accessibility and keyboard-navigation review
-- [ ] Finish meaningful interactions for every dashboard section
-- [ ] Add reliable local demo-state persistence where appropriate
-
-## V0.4 — Backend foundation
-
+## V0.4.0 — Backend Foundation
 - [ ] ASP.NET Core Web API
 - [ ] Database schema and migrations
-- [ ] Secure authentication and server-side authorization
+- [ ] Production authentication and server-side authorization
+- [ ] Secure session strategy, validation and rate limiting
 - [ ] Environment configuration and secret management
 
-## V0.5 — Learning management
-
+## V0.5.0 — Learning Management
 - [ ] User, class and course management
 - [ ] Teacher course tools
 - [ ] Student course workspace
+- [ ] Enrollment and membership workflows
 
-## V0.6 — Examination engine
-
+## V0.6.0 — Examination Engine
 - [ ] Question bank and question types
 - [ ] Exam builder and scheduling
 - [ ] Timed attempts and submission workflow
 - [ ] Server-side grading and result records
 
-## V0.7 — Reporting and administration
-
+## V0.7.0 — Reporting and Administration
 - [ ] Results, analytics and exports
 - [ ] Platform administration and audit history
 - [ ] Subscription and payment integration after business review
 
-## V1.0 — Stable release
+## V0.8.0 — Quality and Release Candidate
+- [ ] Automated unit and integration tests
+- [ ] Accessibility and keyboard-navigation review
+- [ ] Real-device responsive testing
+- [ ] Security and privacy review
+- [ ] Backups, monitoring and operational readiness
 
-Production readiness requires automated tests, security and privacy review, accessibility checks, backups, monitoring and acceptance testing. The current GitHub Pages prototype is not a production examination system.
+## V1.0.0 — Stable Release
+
+Production readiness requires a secured backend, automated tests, security and privacy review, accessibility checks, backups, monitoring and acceptance testing. The current GitHub Pages prototype is not a production examination system.
