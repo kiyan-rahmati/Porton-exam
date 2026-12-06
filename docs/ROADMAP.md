@@ -1,14 +1,16 @@
 # Proton Exam — Product Roadmap
 
-## Current release: V0.6.0 — Service Catalog
-- [x] Dedicated bilingual service catalog
-- [x] Eight selectable service categories
-- [x] Organization profile and custom requirements
-- [x] Live selection summary and clipboard export
-- [x] Proton Exam logo asset
-- [x] Responsive catalog layouts
+## Current release: V0.7.0 — Workspace Expansion
+- [x] Preserve the new public brand, landing page and service catalog
+- [x] Keep the legacy dashboard visual language isolated from public styles
+- [x] Expand examination list with local demo create/remove actions
+- [x] Add course overview and progress cards
+- [x] Add people directory with role/status information
+- [x] Add reporting metrics and activity visualization
+- [x] Persist demo exams and workspace preferences in browser storage
+- [x] Responsive dashboard modules
 
-## V0.7.0 — Backend Foundation
+## V0.8.0 — Backend Foundation
 - [ ] ASP.NET Core Web API
 - [ ] Database schema and migrations
 - [ ] Production authentication and server-side authorization
@@ -16,29 +18,22 @@
 - [ ] Real service enquiry submission and lead management
 - [ ] Environment configuration and secret management
 
-## V0.8.0 — Learning Management
-- [ ] User, class and course management
-- [ ] Teacher course tools
-- [ ] Student course workspace
-- [ ] Enrollment and membership workflows
+## V0.9.0 — Learning & Assessment Engine
+- [ ] Persistent user, class and course management
+- [ ] Teacher course tools and student enrollment
+- [ ] Question bank and exam builder
+- [ ] Timed exam attempts and submission workflow
+- [ ] Server-side grading and result publication
 
-## V0.9.0 — Examination Engine
-- [ ] Question bank and question types
-- [ ] Exam builder and scheduling
-- [ ] Timed attempts and submission workflow
-- [ ] Server-side grading and result records
-
-## V0.9.5 — Reporting and Administration
-- [ ] Results, analytics and exports
-- [ ] Platform administration and audit history
-
-## V0.9.8 — Quality and Release Candidate
-- [ ] Automated unit and integration tests
-- [ ] Accessibility and keyboard-navigation review
-- [ ] Real-device responsive testing
-- [ ] Security and privacy review
-- [ ] Backups, monitoring and operational readiness
+## V0.10.0 — Operations & Insights
+- [ ] Role-aware operational dashboards
+- [ ] Advanced reporting and export
+- [ ] Notifications and audit history
+- [ ] Accessibility and cross-browser QA
+- [ ] Performance and security review
 
 ## V1.0.0 — Stable Release
-
-GitHub Pages currently serves a static prototype. Production readiness requires a secured backend, real enquiry handling, automated tests, security and privacy review, accessibility checks, backups, monitoring and acceptance testing.
+- [ ] Production deployment and monitoring
+- [ ] Backup and recovery plan
+- [ ] Documentation and onboarding
+- [ ] Release candidate validation
