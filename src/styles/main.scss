@@ -366,3 +366,29 @@ html,body,#app,.proton-app{width:100%;max-width:100%;overflow-x:clip}
 @media(max-width:900px){.workspace-shell .form-inline-fields{grid-template-columns:1fr 1fr}.workspace-shell .form-inline-fields .button{grid-column:1/-1}}
 @media(max-width:650px){.workspace-shell .module-heading{align-items:flex-start;flex-direction:column}.workspace-shell .module-stats,.workspace-shell .people-summary{grid-template-columns:1fr 1fr}.workspace-shell .course-grid{grid-template-columns:1fr}.workspace-shell .form-inline-fields{grid-template-columns:1fr}.workspace-shell .form-inline-fields .button{grid-column:auto}.workspace-shell .module-heading .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.workspace-shell .module-page,.workspace-shell .course-card{animation:none;transition:none}}
+
+/* V0.10 Theme Studio — applies only to the internal workspace accent system. */
+.theme-amber{--accent:#f2bd67;--accent2:#c58b36}
+.theme-crimson{--accent:#f17c8e;--accent2:#bd405c}
+.theme-sapphire{--accent:#78a9f5;--accent2:#477acb}
+.theme-mint{--accent:#72d9c0;--accent2:#35a88c}
+.theme-sunset{--accent:#f59b72;--accent2:#d36b51}
+.theme-graphite{--accent:#aeb8c7;--accent2:#707d90}
+.theme-lavender{--accent:#d1a8f4;--accent2:#9d6acb}
+.theme-cyber{--accent:#6fe6ef;--accent2:#7e6bf2}
+.theme-amber .swatch.amber{background:linear-gradient(135deg,#f2bd67,#c58b36)}
+.theme-crimson .swatch.crimson{background:linear-gradient(135deg,#f17c8e,#bd405c)}
+.theme-sapphire .swatch.sapphire{background:linear-gradient(135deg,#78a9f5,#477acb)}
+.theme-mint .swatch.mint{background:linear-gradient(135deg,#72d9c0,#35a88c)}
+.theme-sunset .swatch.sunset{background:linear-gradient(135deg,#f59b72,#d36b51)}
+.theme-graphite .swatch.graphite{background:linear-gradient(135deg,#aeb8c7,#707d90)}
+.theme-lavender .swatch.lavender{background:linear-gradient(135deg,#d1a8f4,#9d6acb)}
+.theme-cyber .swatch.cyber{background:linear-gradient(135deg,#6fe6ef,#7e6bf2)}
+.swatch.amber{background:linear-gradient(135deg,#f2bd67,#c58b36)}
+.swatch.crimson{background:linear-gradient(135deg,#f17c8e,#bd405c)}
+.swatch.sapphire{background:linear-gradient(135deg,#78a9f5,#477acb)}
+.swatch.mint{background:linear-gradient(135deg,#72d9c0,#35a88c)}
+.swatch.sunset{background:linear-gradient(135deg,#f59b72,#d36b51)}
+.swatch.graphite{background:linear-gradient(135deg,#aeb8c7,#707d90)}
+.swatch.lavender{background:linear-gradient(135deg,#d1a8f4,#9d6acb)}
+.swatch.cyber{background:linear-gradient(135deg,#6fe6ef,#7e6bf2)}

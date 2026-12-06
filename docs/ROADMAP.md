@@ -1,49 +1,42 @@
 # Proton Exam — Product Roadmap
 
 ## V0.7.0 — Workspace Expansion
-- [x] Preserve the public brand, landing page and service catalog
-- [x] Isolate internal workspace styling from the public website
-- [x] Expand exam, course, people and report modules
-- [x] Persist demo exams and workspace preferences
+- [x] Public brand and internal dashboard design isolation
+- [x] Administrator, teacher and student workspace foundations
+- [x] Exam, course, people and report modules
 
 ## V0.8.0 — Platform Core
-- [x] ASP.NET Core 10 Minimal API project
-- [x] PostgreSQL / EF Core domain model for courses, questions, exams and attempts
-- [x] Course and question list/create endpoints
-- [x] Exam creation and listing endpoints
-- [x] API-side grading endpoint foundation
-- [x] Typed frontend API client
-- [x] Separate API build workflow
-- [ ] Production authentication and server-side authorization
-- [ ] Secure session strategy, rate limiting and audit logs
-- [ ] Database migrations committed and tested against PostgreSQL
-- [ ] Deploy API and connect the public frontend
-- [ ] Real service-enquiry submission and lead management
+- [x] ASP.NET Core 10 Minimal API and PostgreSQL EF Core domain model
+- [x] Course, question, exam and attempt API foundations
+- [x] Typed TypeScript API client and API CI workflow
+- [ ] Production identity, role policies and deployment
+- [ ] Committed and tested PostgreSQL migrations
 
 ## V0.9.0 — Learning & Assessment Engine
-- [x] Browser-based question bank with subject and difficulty
-- [x] Multiple-choice question authoring and answer explanations
-- [x] Exam builder with duration and question selection
-- [x] Timed exam attempt with countdown
-- [x] Automatic demo grading and result history
-- [x] Per-demo-user result history
-- [ ] Persist learning content and attempts through the API
-- [ ] Teacher course tools and student enrollment
-- [ ] Randomized question and option delivery
-- [ ] Server-side result publication after authentication is complete
+- [x] Browser question bank, question authoring and difficulty
+- [x] Exam builder, timed attempt and demo grading
+- [x] Result history scoped by demo user
+- [ ] Persist learning content and attempts through deployed API
+- [ ] Randomized server-side question delivery and result publication
 
 ## V0.10.0 — Operations & Insights
-- [ ] Role-aware operational dashboards backed by real data
-- [ ] Advanced reporting and export
-- [ ] Notifications and audit history
-- [ ] Accessibility and cross-browser QA
-- [ ] Performance and security review
+- [x] Role-aware Operations Center
+- [x] Course directory and local course authoring
+- [x] Administrator member directory and invitation-state controls
+- [x] Audience-targeted announcements
+- [x] Workspace activity history
+- [x] CSV member export and JSON workspace backup
+- [x] Twelve accent themes
+- [ ] Replace local demo operations with authenticated API persistence
+- [ ] Automated browser, accessibility and security tests
 
 ## V1.0.0 — Stable Release
-- [ ] Production deployment and monitoring
-- [ ] Backup and recovery plan
-- [ ] Documentation and onboarding
-- [ ] Release candidate validation
+- [ ] Production authentication and authorization
+- [ ] Real PostgreSQL persistence and migrations
+- [ ] Deployed API with monitoring, rate limits and audit trail
+- [ ] Backup and recovery validation
+- [ ] Cross-browser, accessibility and performance QA
+- [ ] Production onboarding and release-candidate validation
 
-## Platform roadmap after V0.8
-Native Android, iOS and desktop clients will be tracked as separate platform releases after the core web/API milestones.
+## Later platform releases
+Android, iOS and desktop clients remain separate platform releases after the stable web/API core.

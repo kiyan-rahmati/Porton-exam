@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import AssessmentCenter from './components/AssessmentCenter.vue'
+import OperationsCenter from './components/OperationsCenter.vue'
 import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
   Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
@@ -13,7 +14,7 @@ const protonLogoUrl = `${import.meta.env.BASE_URL}assets/proton-logo.jpg`
 
 type Role = 'admin' | 'teacher' | 'student'
 type Language = 'en' | 'fa'
-type Page = 'overview' | 'exams' | 'assessment' | 'courses' | 'people' | 'reports' | 'settings'
+type Page = 'overview' | 'exams' | 'assessment' | 'operations' | 'courses' | 'people' | 'reports' | 'settings'
 
 const language = ref<Language>('en')
 const role = ref<Role>('student')
@@ -27,6 +28,7 @@ const loggedIn = ref(false)
 const mobileOpen = ref(false)
 const dark = ref(true)
 const selectedTheme = ref('violet')
+const themeOptions = [["violet","Violet"],["ocean","Ocean"],["emerald","Emerald"],["rose","Rose"],["amber","Amber"],["crimson","Crimson"],["sapphire","Sapphire"],["mint","Mint"],["sunset","Sunset"],["graphite","Graphite"],["lavender","Lavender"],["cyber","Cyber"]]
 const email = ref('admin@proton.exam')
 const password = ref('ProtonAdmin123!')
 const showLogin = ref(false)
@@ -149,6 +151,7 @@ const navItems = computed(() => [
   { id: 'overview' as Page, label: t.value.navOverview, icon: LayoutDashboard },
   { id: 'exams' as Page, label: t.value.navExams, icon: ClipboardCheck },
   { id: 'assessment' as Page, label: isRtl.value ? 'مرکز ارزیابی' : 'Assessment center', icon: BookOpen },
+  { id: 'operations' as Page, label: isRtl.value ? 'مرکز عملیات' : 'Operations center', icon: ShieldCheck },
   { id: 'courses' as Page, label: t.value.navCourses, icon: BookOpen },
   { id: 'people' as Page, label: t.value.navPeople, icon: Users },
   { id: 'reports' as Page, label: t.value.navReports, icon: Activity },
@@ -342,7 +345,7 @@ function notifySaved() {
         <section class="landing-hero">
           <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.9.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.10.0</div>
             <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
@@ -428,7 +431,7 @@ function notifySaved() {
           </div>
         </section>
         <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam · V0.9.0</span><span>Built for better learning <i>✦</i></span></footer>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.10.0</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
 
@@ -533,6 +536,7 @@ function notifySaved() {
             <article class="panel exam-panel"><div class="panel-heading"><div><h3>{{ isRtl ? 'فهرست آزمون‌ها' : 'Examination schedule' }}</h3><p>{{ isRtl ? 'فهرست آزمایشی قابل مدیریت در این مرورگر' : 'Demo records you can manage in this browser' }}</p></div><span class="panel-chip">{{ filteredExams.length }} RECORDS</span></div><div class="table-scroll"><table><thead><tr><th>{{ t.examination }}</th><th>{{ t.schedule }}</th><th>{{ t.participants }}</th><th>{{ t.progress }}</th><th>{{ t.status }}</th><th>{{ isRtl ? 'عملیات' : 'ACTION' }}</th></tr></thead><tbody><tr v-for="exam in filteredExams" :key="exam.code"><td><b>{{ exam.name }}</b><small>{{ exam.code }}</small></td><td>{{ exam.date }}</td><td>{{ exam.count }}</td><td><div class="progress-cell"><i><span :style="{width:exam.progress+'%'}"></span></i><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-'+exam.status">{{ exam.status === 'live' ? t.inProgress : exam.status === 'scheduled' ? t.scheduled : t.completed }}</span></td><td><button class="table-action" @click="removeExam(exam.code)" :aria-label="isRtl ? 'حذف آزمون' : 'Remove exam'">×</button></td></tr><tr v-if="!filteredExams.length"><td colspan="6">{{ isRtl ? 'موردی پیدا نشد.' : 'No matching examinations found.' }}</td></tr></tbody></table></div></article>
           </section>
           <section v-else-if="page === 'assessment'" class="module-page"><AssessmentCenter :language="language" :role="role" :user-id="currentUser?.id || 'guest'" /></section>
+          <section v-else-if="page === 'operations'" class="module-page"><OperationsCenter :language="language" :role="role" :user-id="currentUser?.id || 'guest'" /></section>
           <section v-else-if="page === 'courses'" class="module-page">
             <div class="module-heading"><div><span class="section-kicker">LEARNING MANAGEMENT · 02</span><h1>{{ t.navCourses }}</h1><p>{{ isRtl ? 'نمایی یکپارچه از دوره‌ها، مدرس‌ها و میزان پیشرفت.' : 'A connected view of courses, instructors and learner progress.' }}</p></div><span class="panel-chip">4 ACTIVE COURSES</span></div>
             <div class="course-grid"><article v-for="course in courseRecords" :key="course.code" class="panel course-card"><div class="course-card-top"><span class="course-symbol" :class="course.color"><BookOpen :size="19" /></span><span class="panel-chip">{{ course.code }}</span></div><h3>{{ course.title }}</h3><p>{{ isRtl ? 'مدرس:' : 'Instructor:' }} {{ course.instructor }}</p><div class="course-meta"><span><Users :size="14" /> {{ course.learners }} {{ isRtl ? 'فراگیر' : 'learners' }}</span><b>{{ course.progress }}%</b></div><div class="course-progress"><i :style="{width:course.progress+'%'}"></i></div></article></div>
@@ -547,7 +551,7 @@ function notifySaved() {
             <div class="module-stats"><article v-for="item in reportMetrics" :key="item.label" class="metric-card"><div>{{ item.label }}</div><strong>{{ item.value }}</strong><small>{{ item.detail }}</small></article></div>
             <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>{{ t.activity }}</h3><p>{{ t.activitySub }}</p></div><span class="panel-chip">12 WEEKS</span></div><div class="chart-summary"><b>18,492</b><span><ArrowUpRight :size="14" /> 14.6%</span></div><div class="chart-area report-chart"><div class="chart-y"><span>2.5k</span><span>1.8k</span><span>1.2k</span><span>0.6k</span><span>0</span></div><div class="chart-plot"><i v-for="n in 5" :key="n"></i><div class="chart-bars"><div v-for="(bar,index) in chartBars" :key="index" class="bar-wrap"><span class="bar" :style="{height:bar+'%'}"></span><small v-if="index%2===0">W{{ index+1 }}</small></div></div></div></div></article><article class="panel"><div class="panel-heading"><div><h3>{{ t.performance }}</h3><p>{{ t.performanceSub }}</p></div></div><div class="donut-wrap"><div class="donut"><div><b>84.6<small>%</small></b><span>{{ t.avgScore }}</span></div></div></div><div class="subject-list"><span><i class="purple-dot"></i> Mathematics <b>91%</b></span><span><i class="blue-dot"></i> Computer science <b>86%</b></span><span><i class="cyan-dot"></i> Physics <b>78%</b></span></div></article></div>
           </section>
-          <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
+          <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in themeOptions" :key="theme" :class="['swatch', theme[0], { chosen: selectedTheme === theme[0] }] :aria-label="theme[1]" :title="theme[1]" @click="selectedTheme = theme[0]; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
           <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.9.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
         </div>
