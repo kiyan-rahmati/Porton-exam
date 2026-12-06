@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
-  Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
+  Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
   Check, ChevronDown, CircleHelp, ClipboardCheck,
   GraduationCap, LayoutDashboard, LogOut, Menu, Moon, Plus, Search,
   Settings2, ShieldCheck, Sparkles, Sun, Users
@@ -51,17 +51,21 @@ const copy = {
     adminDesc: 'Manage your institution and learning operations.',
     teacherDesc: 'Create assessments and follow your classes.',
     studentDesc: 'See your courses, exams and learning progress.',
-    welcomeTitle: 'A better way to measure learning.',
-    welcomeText: 'One connected space for assessments, teaching and meaningful progress. Built to make every learning outcome visible.',
-    featureOne: 'Assessment management', featureTwo: 'Learning analytics', featureThree: 'Role-based workspaces',
-    featureOneText: 'Plan and organize assessments in one place.',
-    featureTwoText: 'Understand progress with clear, useful insights.',
-    featureThreeText: 'Give every learner and educator the right tools.',
-    preview: 'A clearer view of learning', previewText: 'Bring exams, courses and people together in one calm workspace.',
-    prototype: 'Prototype preview', prototypeText: 'All accounts and data in this release are simulated locally in your browser.',
+    welcomeTitle: 'Turn every exam into a moment of progress.',
+    welcomeText: 'Meet the next-generation learning workspace. Create assessments, connect people and turn performance into a clear path forward.',
+    featureOne: 'Assessments without friction', featureTwo: 'Insights that move you forward', featureThree: 'One space. Every role.',
+    featureOneText: 'Build a clearer assessment journey, from planning to progress.',
+    featureTwoText: 'Turn performance signals into meaningful next steps.',
+    featureThreeText: 'A focused workspace for educators, learners and administrators.',
+    preview: 'Everything learning needs. One intelligent space.', previewText: 'Less scattered work. More meaningful learning. One connected experience for every role.',
+    prototype: 'Interactive product preview', prototypeText: 'Explore the Proton Exam experience. This release is a browser-based prototype.',
     search: 'Search workspace...', noData: 'This section is part of the next prototype milestone.',
     back: 'Back to overview', notifications: 'Notifications', profile: 'Workspace owner',
-    saved: 'Preference saved', roleBadge: 'DEMO WORKSPACE'
+    saved: 'Preference saved', roleBadge: 'PRODUCT PREVIEW',
+    heroKicker: 'THE FUTURE OF LEARNING, IN FOCUS', heroTag: 'A smarter rhythm for education', heroMetricOne: 'ONE CONNECTED WORKSPACE', heroMetricTwo: 'THREE CORE EXPERIENCES', heroMetricThree: 'BUILT AROUND PROGRESS',
+    storyKicker: 'MORE THAN AN EXAM TOOL', storyTitle: 'A better learning experience is built one insight at a time.', storyText: 'Proton Exam brings the essential pieces of assessment into one focused experience — so educators can spend less time managing tools and more time shaping outcomes.',
+    stepTitle: 'From preparation to progress.', stepText: 'A simple flow that keeps the learning journey moving.', stepOne: 'Design', stepOneText: 'Shape assessments around the outcomes that matter.', stepTwo: 'Connect', stepTwoText: 'Bring educators, learners and learning spaces together.', stepThree: 'Understand', stepThreeText: 'See the signals, recognize progress and plan what comes next.',
+    closingTitle: 'Make every learning moment count.', closingText: 'Your next chapter in smarter assessment starts here.', closingButton: 'Explore Proton Exam',
   },
   fa: {
     product: 'ارزیابی هوشمند، مسیر یادگیری روشن‌تر.',
@@ -94,7 +98,11 @@ const copy = {
     prototype: 'پیش‌نمایش نمونه اولیه', prototypeText: 'تمام حساب‌ها و داده‌های این نسخه به‌صورت آزمایشی در مرورگر شبیه‌سازی شده‌اند.',
     search: 'جست‌وجو در فضای کاری...', noData: 'این بخش در مرحله بعدی نمونه اولیه تکمیل می‌شود.',
     back: 'بازگشت به نمای کلی', notifications: 'اعلان‌ها', profile: 'مالک فضای کاری',
-    saved: 'تنظیمات ذخیره شد', roleBadge: 'محیط آزمایشی'
+    saved: 'تنظیمات ذخیره شد', roleBadge: 'پیش‌نمایش محصول',
+    heroKicker: 'آینده یادگیری، شفاف‌تر از همیشه', heroTag: 'ریتمی هوشمندتر برای آموزش', heroMetricOne: 'یک فضای کاری یکپارچه', heroMetricTwo: 'سه تجربه اصلی', heroMetricThree: 'با محوریت پیشرفت',
+    storyKicker: 'فراتر از یک ابزار آزمون', storyTitle: 'تجربه بهتر یادگیری، قدم‌به‌قدم و با هر بینش ساخته می‌شود.', storyText: 'پروتون اجزای مهم ارزیابی آموزشی را در تجربه‌ای متمرکز کنار هم می‌آورد؛ تا مدرس‌ها زمان کمتری صرف مدیریت ابزارها و زمان بیشتری صرف ساختن نتیجه کنند.',
+    stepTitle: 'از آمادگی تا پیشرفت.', stepText: 'یک مسیر ساده برای اینکه جریان یادگیری متوقف نشود.', stepOne: 'طراحی', stepOneText: 'آزمون‌ها را بر اساس هدف‌های واقعی یادگیری بسازید.', stepTwo: 'ارتباط', stepTwoText: 'مدرس‌ها، دانشجویان و فضای آموزشی را کنار هم بیاورید.', stepThree: 'درک و تحلیل', stepThreeText: 'نشانه‌ها را ببینید، پیشرفت را بشناسید و قدم بعدی را برنامه‌ریزی کنید.',
+    closingTitle: 'هر لحظه یادگیری را ارزشمند کن.', closingText: 'فصل تازه ارزیابی هوشمند از همین‌جا شروع می‌شود.', closingButton: 'ورود به دنیای پروتون',
   }
 }
 const t = computed(() => copy[language.value])
@@ -208,35 +216,57 @@ function notifySaved() {
 
       <main v-if="!showLogin" class="landing">
         <section class="landing-hero">
+          <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.roleBadge }} · V0.3.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.4.0</div>
+            <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
             <div class="hero-buttons">
               <button class="button button-primary button-large" @click="openAuth('login')">{{ t.demo }} <ArrowRight :size="17" /></button>
-              <a class="button button-outline button-large" href="#features">{{ t.learnMore }}</a>
+              <a class="button button-outline button-large" href="#features">{{ t.learnMore }} <ArrowDown :size="16" /></a>
             </div>
             <div class="trust-line"><ShieldCheck :size="15" /> {{ t.prototype }}</div>
           </div>
           <div class="hero-visual" aria-hidden="true">
-            <div class="visual-glow"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+            <div class="visual-glow"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-orbit orbit-three"></div>
             <div class="visual-core"><span>p⁺</span></div><i class="electron electron-one"></i><i class="electron electron-two"></i><i class="electron electron-three"></i>
-            <div class="floating-card card-score"><small>AVERAGE SCORE</small><strong>84.6%</strong><span><ArrowUpRight :size="13" /> +8.2% this term</span></div>
-            <div class="floating-card card-exam"><span class="mini-icon"><ClipboardCheck :size="16" /></span><div><b>Assessment ready</b><small>Mathematics · 24 questions</small></div><Check :size="16" /></div>
+            <div class="floating-card card-score"><small>LEARNING MOMENTUM</small><strong>+∞</strong><span><Sparkles :size="13" /> Built for what comes next</span></div>
+            <div class="floating-card card-exam"><span class="mini-icon"><ClipboardCheck :size="16" /></span><div><b>Assessment studio</b><small>Plan · Assess · Understand</small></div><Check :size="16" /></div>
+            <div class="orbit-label label-top">KNOWLEDGE</div><div class="orbit-label label-bottom">PROGRESS</div>
           </div>
-          <div class="hero-bottom"><span>01 <i></i> 03</span><span>DESIGNED FOR BETTER LEARNING</span></div>
+          <div class="hero-bottom"><span>SCROLL TO EXPLORE <i></i> ↓</span><span>DESIGNED FOR BETTER LEARNING</span></div>
+        </section>
+
+        <section class="proof-strip" aria-label="Platform principles">
+          <div><b>01</b><span>{{ t.heroMetricOne }}</span></div><i></i><div><b>02</b><span>{{ t.heroMetricTwo }}</span></div><i></i><div><b>03</b><span>{{ t.heroMetricThree }}</span></div>
         </section>
 
         <section id="features" class="feature-section">
-          <div class="section-heading"><span class="section-kicker">THE PROTON APPROACH</span><h2>{{ t.preview }}</h2><p>{{ t.previewText }}</p></div>
+          <div class="section-heading reveal"><span class="section-kicker">✦ THE PROTON APPROACH</span><h2>{{ t.preview }}</h2><p>{{ t.previewText }}</p></div>
           <div class="feature-grid">
-            <article class="feature-card"><span class="feature-icon"><ClipboardCheck :size="21" /></span><h3>{{ t.featureOne }}</h3><p>{{ t.featureOneText }}</p><span class="feature-number">01</span></article>
-            <article class="feature-card"><span class="feature-icon cyan"><Activity :size="21" /></span><h3>{{ t.featureTwo }}</h3><p>{{ t.featureTwoText }}</p><span class="feature-number">02</span></article>
-            <article class="feature-card"><span class="feature-icon blue"><Users :size="21" /></span><h3>{{ t.featureThree }}</h3><p>{{ t.featureThreeText }}</p><span class="feature-number">03</span></article>
+            <article class="feature-card reveal"><span class="feature-icon"><ClipboardCheck :size="21" /></span><h3>{{ t.featureOne }}</h3><p>{{ t.featureOneText }}</p><span class="feature-number">01</span><span class="feature-orb"></span></article>
+            <article class="feature-card reveal reveal-delay"><span class="feature-icon cyan"><Activity :size="21" /></span><h3>{{ t.featureTwo }}</h3><p>{{ t.featureTwoText }}</p><span class="feature-number">02</span><span class="feature-orb"></span></article>
+            <article class="feature-card reveal reveal-delay-two"><span class="feature-icon blue"><Users :size="21" /></span><h3>{{ t.featureThree }}</h3><p>{{ t.featureThreeText }}</p><span class="feature-number">03</span><span class="feature-orb"></span></article>
           </div>
         </section>
-        <section id="preview" class="preview-band"><div><span class="section-kicker">A NEW LEARNING WORKSPACE</span><h2>{{ t.product }}</h2><p>{{ t.prototypeText }}</p></div><button class="button button-primary" @click="openAuth('login')">{{ t.demo }} <ArrowRight :size="16" /></button></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam</span><span>Built for better learning <i>✦</i></span></footer>
+
+        <section class="story-section reveal">
+          <div class="story-art" aria-hidden="true"><div class="story-ring ring-a"></div><div class="story-ring ring-b"></div><div class="story-ring ring-c"></div><div class="story-center"><span>p⁺</span><small>PROTON</small></div><i class="story-node node-a"></i><i class="story-node node-b"></i><i class="story-node node-c"></i><span class="story-caption caption-a">FOCUS</span><span class="story-caption caption-b">CLARITY</span></div>
+          <div class="story-copy"><span class="section-kicker">{{ t.storyKicker }}</span><h2>{{ t.storyTitle }}</h2><p>{{ t.storyText }}</p><div class="story-signature"><span>✦</span> PROTON EXAM <i>—</i> LEARN WITH INTENTION</div></div>
+        </section>
+
+        <section class="journey-section">
+          <div class="section-heading reveal"><span class="section-kicker">A CLEARER WAY FORWARD</span><h2>{{ t.stepTitle }}</h2><p>{{ t.stepText }}</p></div>
+          <div class="journey-grid">
+            <article class="journey-card reveal"><span class="journey-index">01 / 03</span><div class="journey-icon"><ClipboardCheck :size="23" /></div><h3>{{ t.stepOne }}</h3><p>{{ t.stepOneText }}</p><i class="journey-line"></i></article>
+            <article class="journey-card reveal reveal-delay"><span class="journey-index">02 / 03</span><div class="journey-icon cyan"><Users :size="23" /></div><h3>{{ t.stepTwo }}</h3><p>{{ t.stepTwoText }}</p><i class="journey-line"></i></article>
+            <article class="journey-card reveal reveal-delay-two"><span class="journey-index">03 / 03</span><div class="journey-icon blue"><Activity :size="23" /></div><h3>{{ t.stepThree }}</h3><p>{{ t.stepThreeText }}</p><i class="journey-line"></i></article>
+          </div>
+        </section>
+
+        <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.4.0</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
       <main v-else class="login-layout">
