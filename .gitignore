@@ -8,3 +8,7 @@ dist/
 .vscode/
 .idea/
 coverage/
+
+# .NET build outputs
+**/bin/
+**/obj/
