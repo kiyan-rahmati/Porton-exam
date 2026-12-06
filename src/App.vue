@@ -2,9 +2,9 @@
 import { computed, ref } from 'vue'
 import {
   Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
-  CalendarDays, Check, ChevronDown, CircleHelp, ClipboardCheck,
+  Check, ChevronDown, CircleHelp, ClipboardCheck,
   GraduationCap, LayoutDashboard, LogOut, Menu, Moon, Plus, Search,
-  Settings2, ShieldCheck, Sparkles, Sun, Users, X
+  Settings2, ShieldCheck, Sparkles, Sun, Users
 } from 'lucide-vue-next'
 
 type Role = 'admin' | 'teacher' | 'student'
