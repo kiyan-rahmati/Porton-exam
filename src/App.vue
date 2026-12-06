@@ -88,14 +88,14 @@ const copy = {
     adminDesc: 'مدیریت مجموعه و عملیات آموزشی.',
     teacherDesc: 'ساخت آزمون و پیگیری کلاس‌ها.',
     studentDesc: 'مشاهده دوره‌ها، آزمون‌ها و روند یادگیری.',
-    welcomeTitle: 'راهی روشن‌تر برای سنجش یادگیری.',
-    welcomeText: 'فضایی یکپارچه برای آزمون، آموزش و پیشرفت معنادار؛ برای اینکه نتیجه هر تلاش آموزشی دیده شود.',
-    featureOne: 'مدیریت ارزیابی', featureTwo: 'تحلیل یادگیری', featureThree: 'فضای کاری نقش‌محور',
-    featureOneText: 'آزمون‌ها را در یک محیط یکپارچه برنامه‌ریزی کنید.',
-    featureTwoText: 'روند پیشرفت را با گزارش‌های روشن بررسی کنید.',
-    featureThreeText: 'ابزار مناسب را در اختیار هر دانشجو و مدرس قرار دهید.',
-    preview: 'تصویری روشن از یادگیری', previewText: 'آزمون‌ها، دوره‌ها و کاربران را در یک فضای آرام کنار هم قرار دهید.',
-    prototype: 'پیش‌نمایش نمونه اولیه', prototypeText: 'تمام حساب‌ها و داده‌های این نسخه به‌صورت آزمایشی در مرورگر شبیه‌سازی شده‌اند.',
+    welcomeTitle: 'هر آزمون را به فرصتی برای پیشرفت تبدیل کن.',
+    welcomeText: 'با نسل تازه فضای آموزشی آشنا شو؛ آزمون بساز، افراد را به هم متصل کن و عملکرد را به مسیری روشن برای پیشرفت تبدیل کن.',
+    featureOne: 'ارزیابی بدون پیچیدگی', featureTwo: 'بینش‌هایی برای پیشرفت', featureThree: 'یک فضا برای همه نقش‌ها',
+    featureOneText: 'مسیر ارزیابی را از برنامه‌ریزی تا مشاهده پیشرفت، شفاف‌تر بسازید.',
+    featureTwoText: 'نشانه‌های عملکرد را به قدم‌های معنادار بعدی تبدیل کنید.',
+    featureThreeText: 'فضایی متمرکز برای مدرس‌ها، دانشجویان و مدیران.',
+    preview: 'تمام نیازهای یادگیری، در یک فضای هوشمند.', previewText: 'کارهای پراکنده کمتر؛ یادگیری معنادارتر. تجربه‌ای یکپارچه برای تمام نقش‌ها.',
+    prototype: 'پیش‌نمایش تعاملی محصول', prototypeText: 'تجربه Proton Exam را کشف کن؛ این نسخه یک نمونه اولیه مبتنی بر مرورگر است.',
     search: 'جست‌وجو در فضای کاری...', noData: 'این بخش در مرحله بعدی نمونه اولیه تکمیل می‌شود.',
     back: 'بازگشت به نمای کلی', notifications: 'اعلان‌ها', profile: 'مالک فضای کاری',
     saved: 'تنظیمات ذخیره شد', roleBadge: 'پیش‌نمایش محصول',
@@ -284,7 +284,7 @@ function notifySaved() {
       </main>
 
       <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.3.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.4.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
             <div class="auth-mode-tabs">
@@ -336,7 +336,7 @@ function notifySaved() {
           </template>
           <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
           <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
-          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.3.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
+          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.4.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
         </div>
       </main>
     </div>
