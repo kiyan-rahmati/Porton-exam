@@ -270,11 +270,10 @@ function notifySaved() {
   <div class="proton-app" :class="['theme-' + currentTheme, { 'is-light': !dark }]" :dir="isRtl ? 'rtl' : 'ltr'">
     <template v-if="!loggedIn">
       <header class="public-header">
-        <a class="brand" href="#" @click.prevent="showLogin = false">
-          <span class="brand-symbol"><i></i><b></b><em></em><strong>p⁺</strong></span>
-          <span class="brand-name"><b>PROTON</b><small>EXAM PLATFORM</small></span>
+        <a class="brand" href="#" @click.prevent="showLogin = false; closeCatalog()">
+          <img class="brand-logo" src="/Porton-exam/assets/proton-logo.jpg" alt="Proton Exam" />
         </a>
-        <nav class="public-nav"><a href="#features">{{ t.featureOne }}</a><a href="#capabilities">{{ isRtl ? "امکانات" : "Capabilities" }}</a><a href="#faq">{{ isRtl ? "پرسش‌ها" : "FAQ" }}</a></nav>
+        <nav class="public-nav"><button @click="closeCatalog">{{ isRtl ? "خانه" : "Home" }}</button><button class="catalog-nav-active" @click="openCatalog">{{ isRtl ? "کاتالوگ خدمات" : "Service catalog" }}</button><a href="#features" @click="closeCatalog">{{ t.featureOne }}</a></nav>
         <div class="header-actions">
           <button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button>
           <button class="button button-quiet" @click="openAuth('login')">{{ t.signIn }}</button>
