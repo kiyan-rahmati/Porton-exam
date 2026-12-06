@@ -1,15 +1,15 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.4.0` · Codename: **Immersive Landing Experience**
+Version: `0.4.1` · Codename: **Responsive Landing Expansion**
 
-Proton Exam is an evolving education and assessment workspace. V0.3.0 introduces a browser-local authentication foundation with sign-in, student registration, persistent demo sessions and role-aware workspace entry.
+Proton Exam is an evolving education and assessment workspace. V0.4.1 expands the immersive bilingual landing page with role-focused storytelling and a refined responsive system for desktop, tablet and mobile.
 
 ## Stack
 - Vue 3 + TypeScript + Vite
-- SCSS design system
+- SCSS design and motion system
 - Lucide Vue icons
-- Web Crypto API for local password hashing
-- GitHub Pages for static preview and GitHub Actions deployment
+- Web Crypto API for local prototype authentication
+- GitHub Pages + GitHub Actions
 
 ## Run locally
 ```bash
@@ -17,17 +17,20 @@ npm ci
 npm run dev
 ```
 
-## V0.3.0 features
-- Sign in and sign out
-- Student self-registration (new accounts cannot assign themselves privileged roles)
-- Persistent browser session across refreshes
-- Local demo accounts for Administrator, Teacher and Student
-- Password hashing with the browser Web Crypto API
-- Role-aware dashboard entry and account identity in the workspace
-- English / Persian language toggle with RTL / LTR layout
-- Responsive layout and appearance preferences
+## V0.4.1 highlights
+- Expanded landing page with dedicated Administrator, Teacher and Student audience cards
+- Refined responsive header and navigation for narrow screens
+- Responsive hero layout and scaled orbital illustration
+- Adaptive feature, story, journey and audience grids
+- Single-column mobile layouts with readable typography and touch-friendly actions
+- Persian RTL refinements
+- Reduced-motion support retained
+- Existing sign-in and registration flows retained
 
-## Demo accounts
+## Prototype authentication
+This remains a frontend-only demonstration. Local accounts and sessions live in browser storage and can be changed by the visitor. Do not enter real credentials or real student information.
+
+Demo accounts:
 | Role | Email | Password |
 |---|---|---|
 | Administrator | `admin@proton.exam` | `ProtonAdmin123!` |
@@ -36,11 +39,8 @@ npm run dev
 
 New registrations are assigned the Student role.
 
-## Important security boundary
-This is a **frontend-only demonstration**, not production authentication. User records and sessions live in the visitor's browser storage and can be modified by that visitor. A client-side role check is not authorization. The Web Crypto password hash is not a substitute for server-side password storage and authentication. Never use real credentials or real student information here.
+## Security boundary
+Browser storage and client-side role checks are not production authentication or authorization. A production release requires a secured ASP.NET Core API, database, server-enforced roles, dedicated password hashing, secure sessions, rate limiting, account recovery and security testing.
 
-Production authentication and authorization must move to an ASP.NET Core API with a database, secure cookies or tokens, server-enforced roles, rate limiting, password reset and email verification flows, audit logging and security testing.
-
-## Version policy
-- V0.x: product prototype and architecture milestones
-- V1.0: stable release after backend integration, security review and acceptance testing
+## Roadmap
+See [docs/ROADMAP.md](docs/ROADMAP.md) for planned milestones.
