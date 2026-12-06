@@ -28,6 +28,7 @@ const email = ref('admin@proton.exam')
 const password = ref('ProtonAdmin123!')
 const showLogin = ref(false)
 const notice = ref('')
+const openFaq = ref(0)
 
 const copy = {
   en: {
@@ -220,7 +221,7 @@ function notifySaved() {
           <span class="brand-symbol"><i></i><b></b><em></em><strong>p⁺</strong></span>
           <span class="brand-name"><b>PROTON</b><small>EXAM PLATFORM</small></span>
         </a>
-        <nav class="public-nav"><a href="#features">{{ t.featureOne }}</a><a href="#preview">{{ t.preview }}</a></nav>
+        <nav class="public-nav"><a href="#features">{{ t.featureOne }}</a><a href="#capabilities">{{ isRtl ? "امکانات" : "Capabilities" }}</a><a href="#faq">{{ isRtl ? "پرسش‌ها" : "FAQ" }}</a></nav>
         <div class="header-actions">
           <button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button>
           <button class="button button-quiet" @click="openAuth('login')">{{ t.signIn }}</button>
@@ -232,7 +233,7 @@ function notifySaved() {
         <section class="landing-hero">
           <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.4.1</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.5.0</div>
             <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
@@ -289,12 +290,40 @@ function notifySaved() {
           <div class="audience-note reveal"><Sparkles :size="17" /><span>{{ t.audienceNote }}</span></div>
         </section>
 
+        
+        <section id="capabilities" class="capabilities-section">
+          <div class="section-heading reveal"><span class="section-kicker">THE PLATFORM TOOLKIT</span><h2>{{ isRtl ? 'ابزارهایی یکپارچه برای تمام چرخه ارزیابی.' : 'A connected toolkit for the entire assessment cycle.' }}</h2><p>{{ isRtl ? 'بخش‌های اصلی ارزیابی را در یک جریان کاری روشن و هماهنگ کنار هم قرار بده.' : 'Bring the essential parts of assessment into one clear, coordinated workflow.' }}</p></div>
+          <div class="capability-grid">
+            <article class="capability-card reveal"><span class="capability-icon"><ClipboardCheck :size="21" /></span><small>01 / PLAN</small><h3>{{ isRtl ? 'ساخت آزمون' : 'Exam creation' }}</h3><p>{{ isRtl ? 'ارزیابی‌های ساختاریافته با هدف‌های روشن و پرسش‌های منظم.' : 'Prepare structured assessments with clear goals and organized questions.' }}</p></article>
+            <article class="capability-card reveal reveal-delay"><span class="capability-icon cyan"><Activity :size="21" /></span><small>02 / SCHEDULE</small><h3>{{ isRtl ? 'زمان‌بندی منعطف' : 'Flexible scheduling' }}</h3><p>{{ isRtl ? 'هماهنگی بازه‌های برگزاری و نمایش تاریخ‌های مهم.' : 'Coordinate exam windows and keep important dates visible.' }}</p></article>
+            <article class="capability-card reveal reveal-delay-two"><span class="capability-icon blue"><BookOpen :size="21" /></span><small>03 / LEARN</small><h3>{{ isRtl ? 'فضای دوره‌ها' : 'Course spaces' }}</h3><p>{{ isRtl ? 'اتصال محتوای آموزشی، کلاس‌ها و آزمون‌ها.' : 'Keep learning materials, classes and assessments connected.' }}</p></article>
+            <article class="capability-card reveal"><span class="capability-icon"><ShieldCheck :size="21" /></span><small>04 / ACCESS</small><h3>{{ isRtl ? 'دسترسی بر اساس نقش' : 'Role-based access' }}</h3><p>{{ isRtl ? 'فضای کاری متناسب با مسئولیت هر شرکت‌کننده.' : 'Give each participant a workspace shaped around their responsibilities.' }}</p></article>
+            <article class="capability-card reveal reveal-delay"><span class="capability-icon cyan"><Activity :size="21" /></span><small>05 / INSIGHT</small><h3>{{ isRtl ? 'بینش‌های پیشرفت' : 'Progress insights' }}</h3><p>{{ isRtl ? 'تبدیل نتایج به نشانه‌هایی کاربردی برای تصمیم‌گیری بهتر.' : 'Turn results into useful signals that help guide the next step.' }}</p></article>
+            <article class="capability-card reveal reveal-delay-two"><span class="capability-icon blue"><Sparkles :size="21" /></span><small>06 / EVOLVE</small><h3>{{ isRtl ? 'پلتفرمی در حال رشد' : 'A growing platform' }}</h3><p>{{ isRtl ? 'ساختاری ماژولار برای توسعه در نسخه‌های آینده.' : 'A modular foundation designed to expand with future releases.' }}</p></article>
+          </div>
+        </section>
+        <section class="principles-band reveal">
+          <div class="principles-heading"><span class="section-kicker">THE PROTON STANDARD</span><h2>{{ isRtl ? 'شفافیت، در تمام مراحل طراحی.' : 'Built with clarity at every step.' }}</h2><p>{{ isRtl ? 'یک تجربه محصول سنجیده باید کارهای پیچیده را ساده‌تر کند.' : 'A thoughtful product experience should make complex work feel easier.' }}</p></div>
+          <div class="principles-list">
+            <article><span>01</span><div><h3>{{ isRtl ? 'اولویت با وضوح' : 'Clarity first' }}</h3><p>{{ isRtl ? 'اطلاعات کاربردی، سلسله‌مراتب روشن و حواس‌پرتی کمتر.' : 'Useful information, clear hierarchy and fewer distractions.' }}</p></div><Check :size="18" /></article>
+            <article><span>02</span><div><h3>{{ isRtl ? 'جریانی یکپارچه' : 'One connected flow' }}</h3><p>{{ isRtl ? 'مسیر منسجم از آماده‌سازی تا بررسی نتیجه.' : 'A consistent journey from preparation to review.' }}</p></div><Check :size="18" /></article>
+            <article><span>03</span><div><h3>{{ isRtl ? 'آماده برای تحول' : 'Room to evolve' }}</h3><p>{{ isRtl ? 'پایه‌ای که همراه با نیازهای واقعی آموزش رشد می‌کند.' : 'A foundation that can grow with real educational needs.' }}</p></div><Check :size="18" /></article>
+          </div>
+        </section>
+        <section id="faq" class="faq-section">
+          <div class="section-heading reveal"><span class="section-kicker">GOOD TO KNOW</span><h2>{{ isRtl ? 'چند نکته که بهتر است بدانید.' : 'A few things worth knowing.' }}</h2><p>{{ isRtl ? 'نگاهی کوتاه به وضعیت امروز پروتون و مسیری که پیش رو دارد.' : 'A quick introduction to what Proton Exam is today and where it is heading.' }}</p></div>
+          <div class="faq-list">
+            <details v-for="(item, index) in (isRtl ? [{q:'Proton Exam چیست؟',a:'پروتون اگزَم یک نمونه اولیه در حال توسعه برای یادگیری و ارزیابی است که فرایند آزمون، فضای آموزشی و بینش‌های پیشرفت را در یک تجربه جمع می‌کند.'},{q:'آیا این سرویس آماده استفاده عملیاتی است؟',a:'هنوز نه. نسخه فعلی پیش‌نمایش محصول است. بخشی از تجربه‌ها از داده آزمایشی و ذخیره‌سازی مرورگر استفاده می‌کنند؛ انتشار عملیاتی به بک‌اند امن و زیرساخت واقعی نیاز دارد.'},{q:'این پلتفرم برای چه کسانی طراحی شده؟',a:'تجربه برای سه نقش اصلی در حال شکل‌گیری است: مدیران، استادان و دانشجویان؛ هرکدام با فضای کاری متناسب با نیازهایشان.'},{q:'در نسخه‌های بعدی چه چیزهایی اضافه می‌شود؟',a:'مراحل برنامه‌ریزی‌شده شامل زیرساخت بک‌اند، مدیریت کامل‌تر دوره‌ها، موتور آزمون، گزارش‌گیری و انتشار نسخه پایدار است.'}] : [{q:'What is Proton Exam?',a:'Proton Exam is an evolving learning and assessment platform prototype that brings exam workflows, learning spaces and progress insights into one experience.'},{q:'Is this a production-ready service?',a:'Not yet. The current release is a product preview. Some experiences use demo data and browser-based storage; production deployment requires a secure backend and operational infrastructure.'},{q:'Who is the platform designed for?',a:'The experience is being shaped for administrators, teachers and students, each with a workspace suited to their needs.'},{q:'What is coming next?',a:'Planned milestones include a backend foundation, richer course management, a full examination engine, reporting and a stable release.'}])" :key="index" class="faq-item reveal" :open="openFaq === index" @toggle="openFaq = ($event.target as HTMLDetailsElement).open ? index : -1">
+              <summary><span>0{{ index + 1 }}</span><b>{{ item.q }}</b><i>+</i></summary><p>{{ item.a }}</p>
+            </details>
+          </div>
+        </section>
         <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
-        <footer class="public-footer"><span>© 2026 Proton Exam · V0.4.0</span><span>Built for better learning <i>✦</i></span></footer>
+        <footer class="public-footer"><span>© 2026 Proton Exam · V0.5.0</span><span>Built for better learning <i>✦</i></span></footer>
       </main>
 
       <main v-else class="login-layout">
-        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.4.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.5.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
             <div class="auth-mode-tabs">
