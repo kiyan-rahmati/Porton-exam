@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   Activity, Archive, BookOpen, Download, Megaphone, Plus, Search,
-  ShieldCheck, Trash2, Users, X
+  ShieldCheck, Trash2, Users
 } from 'lucide-vue-next'
 
 type Role = 'admin' | 'teacher' | 'student'
