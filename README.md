@@ -1,8 +1,8 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.4.1` · Codename: **Responsive Landing Expansion**
+Version: `0.5.0` · Codename: **Product Story Expansion**
 
-Proton Exam is an evolving education and assessment workspace. V0.4.1 expands the immersive bilingual landing page with role-focused storytelling and a refined responsive system for desktop, tablet and mobile.
+Proton Exam is an evolving education and assessment workspace. V0.5.0 expands the bilingual product landing page with a capability catalogue, product principles and an interactive FAQ, while refining responsive layouts across desktop, tablet and mobile.
 
 ## Stack
 - Vue 3 + TypeScript + Vite
@@ -17,14 +17,13 @@ npm ci
 npm run dev
 ```
 
-## V0.4.1 highlights
-- Expanded landing page with dedicated Administrator, Teacher and Student audience cards
-- Refined responsive header and navigation for narrow screens
-- Responsive hero layout and scaled orbital illustration
-- Adaptive feature, story, journey and audience grids
-- Single-column mobile layouts with readable typography and touch-friendly actions
-- Persian RTL refinements
-- Reduced-motion support retained
+## V0.5.0 highlights
+- Six capability cards covering exam creation, scheduling, courses, role access, insights and platform growth
+- Product principles section explaining the design direction
+- Interactive four-question FAQ in Persian and English
+- Navigation shortcuts to capabilities and FAQ
+- Responsive three-column, two-column and single-column layouts
+- RTL refinements and reduced-motion support
 - Existing sign-in and registration flows retained
 
 ## Prototype authentication
