@@ -1,20 +1,19 @@
 # Proton Exam roadmap
 
-## Version 0.1 — Foundation (current)
+## Version 0.1 — Foundation
 - [x] Replace the previous repository tree with a clean application foundation
 - [x] Establish Vue 3 + TypeScript + Vite + SCSS
 - [x] Create the first responsive control-center prototype
 - [x] Add project architecture and version policy
-- [ ] Run dependency install and production build locally
-- [ ] Review layout on desktop, tablet and mobile
 
-## Version 0.2 — Product prototype
-- [ ] Public product landing page
-- [ ] Login and role-aware demo entry (simulation only)
-- [ ] Student, teacher and administrator dashboard concepts
-- [ ] Navigation between prototype screens
-- [ ] Persian/English localization and RTL/LTR switching
-- [ ] Theme studio foundation
+## Version 0.2 — Product prototype (current)
+- [x] Public product landing page
+- [x] Login and role-aware demo entry (simulation only)
+- [x] Administrator, teacher and student workspace concepts
+- [x] Navigation between prototype screens
+- [x] Persian/English localization and RTL/LTR switching
+- [x] Theme studio foundation (four accent themes, light/dark mode)
+- [ ] Browser and accessibility QA on real devices
 
 ## Version 0.3 — Identity and API foundation
 - [ ] ASP.NET Core API
@@ -52,5 +51,4 @@
 ## Version 1.0 — Stable web release
 A production release only after security, privacy, operational and acceptance checks pass.
 
-## Separate platform tracks
-Android, iOS and desktop are planned as separate release tracks after the web product has a stable API and responsive experience.
+Android, iOS and desktop remain separate release tracks after the web product has a stable API and responsive experience.

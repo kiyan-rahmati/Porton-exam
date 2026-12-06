@@ -1,15 +1,14 @@
 # PROTON EXAM
 **Smart Assessment & Education Management Platform**  
-Version: `0.1.0` · Codename: **Foundation**
+Version: `0.2.0` · Codename: **Product Prototype**
 
-A clean rebuild of Proton Exam. This repository now contains the new V0.1 foundation; previous application files are intentionally replaced.
+Proton Exam is an evolving assessment and education workspace prototype. This release adds a public landing page, simulated role-based entry, a multi-section workspace, language direction switching and initial appearance preferences.
 
 ## Stack
 - Vue 3 + TypeScript + Vite
-- SCSS design tokens
-- ASP.NET Core API (introduced in a later foundation milestone)
-- PostgreSQL (introduced with the first persistent-data milestone)
-- Docker deployment (planned after the local prototype is validated)
+- SCSS design system
+- Lucide icons
+- GitHub Pages for static preview
 
 ## Run locally
 ```bash
@@ -17,18 +16,21 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+## V0.2.0 features
+- Product landing page and demo entry flow
+- Simulated Administrator, Teacher and Student roles
+- Role-aware dashboard metrics and workspace navigation
+- English / Persian language toggle with RTL / LTR layout
+- Dark / light appearance toggle
+- Four accent themes: Violet, Ocean, Emerald and Rose
+- Responsive desktop, tablet and mobile layouts
 
-## V0.1 scope
-- New repository structure and visual identity
-- Responsive application shell and overview dashboard
-- Design tokens and reusable UI foundations
-- Demo-only metrics and exam activity (no real authentication or persistence yet)
+## Demo
+Choose any role on the sign-in screen and continue. The form is a local simulation; no real authentication, account creation or server-side authorization exists.
+
+## Important limitations
+All figures, courses, examinations and accounts are demonstration data. GitHub Pages hosts only the static frontend. Do not enter real student information or credentials. A production release requires an ASP.NET Core API, database, secure authentication and authorization, privacy controls, tests and operational hardening.
 
 ## Version policy
-- V0.x: prototype and foundation milestones
-- V1.0: first stable web release
-- Android, iOS and desktop releases use their own platform version tracks.
-
-## Important
-This is a front-end prototype. Do not use demo data for real student records. Authentication, authorization, API, database, audit logging and deployment hardening are required before production.
+- V0.x: prototype milestones
+- V1.0: stable web release after security and acceptance checks

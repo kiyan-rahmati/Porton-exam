@@ -1,129 +1,263 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, CalendarDays,
-  ChevronDown, CircleHelp, ClipboardCheck, GraduationCap,
-  LayoutDashboard, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles,
-  Users
+  Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
+  CalendarDays, Check, ChevronDown, CircleHelp, ClipboardCheck,
+  GraduationCap, LayoutDashboard, LogOut, Menu, Moon, Plus, Search,
+  Settings2, ShieldCheck, Sparkles, Sun, Users, X
 } from 'lucide-vue-next'
-const activeNav = ref('Overview')
-const mobileOpen = ref(false)
-const greeting = computed(() => {
-  const hour = new Date().getHours()
-  return hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
-})
 
-const navigation = [
-  { label: 'Overview', icon: LayoutDashboard },
-  { label: 'Examinations', icon: ClipboardCheck, badge: '8' },
-  { label: 'Courses', icon: BookOpen },
-  { label: 'Students', icon: Users },
-  { label: 'Calendar', icon: CalendarDays },
-]
-const metrics = [
-  { label: 'Active students', value: '2,840', delta: '+12.8%', positive: true, icon: Users, note: 'vs. last month' },
-  { label: 'Exams completed', value: '1,296', delta: '+8.4%', positive: true, icon: ClipboardCheck, note: 'vs. last month' },
-  { label: 'Average score', value: '84.6%', delta: '+2.1%', positive: true, icon: Activity, note: 'vs. last month' },
-  { label: 'Completion rate', value: '92.4%', delta: '-1.3%', positive: false, icon: GraduationCap, note: 'vs. last month' },
-]
+type Role = 'admin' | 'teacher' | 'student'
+type Language = 'en' | 'fa'
+type Page = 'overview' | 'exams' | 'courses' | 'people' | 'reports' | 'settings'
+
+const language = ref<Language>('en')
+const role = ref<Role>('admin')
+const page = ref<Page>('overview')
+const loggedIn = ref(false)
+const mobileOpen = ref(false)
+const dark = ref(true)
+const selectedTheme = ref('violet')
+const email = ref('demo@proton.exam')
+const password = ref('proton123')
+const showLogin = ref(false)
+const notice = ref('')
+
+const copy = {
+  en: {
+    product: 'Smart assessment, clearer progress.',
+    navOverview: 'Overview', navExams: 'Examinations', navCourses: 'Courses',
+    navPeople: 'People & roles', navReports: 'Reports & insights', navSettings: 'Settings',
+    signIn: 'Sign in to workspace', demo: 'Explore the live demo', getStarted: 'Get started',
+    learnMore: 'Explore the platform', role: 'Choose a demo role', email: 'Email address',
+    password: 'Password', continue: 'Continue to workspace', demoNote: 'Demo only · No real account is created',
+    welcome: 'Welcome back', overview: 'Workspace overview', today: 'Here is what is happening in your learning space.',
+    create: 'Create examination', activeStudents: 'Active students', examsDone: 'Exams completed',
+    avgScore: 'Average score', completion: 'Completion rate', activity: 'Learning activity',
+    activitySub: 'Assessment engagement over the last 12 weeks', performance: 'Performance snapshot',
+    performanceSub: 'Average score by subject', examOverview: 'Examination overview',
+    examSub: 'Keep track of what is happening in your workspace.', viewAll: 'View all',
+    examination: 'Examination', schedule: 'Schedule', participants: 'Participants',
+    progress: 'Progress', status: 'Status', inProgress: 'In progress', scheduled: 'Scheduled',
+    completed: 'Completed', workspace: 'Workspace', help: 'Help center', logout: 'Sign out',
+    theme: 'Appearance', language: 'Language', darkMode: 'Dark mode', lightMode: 'Light mode',
+    admin: 'Administrator', teacher: 'Teacher', student: 'Student',
+    adminDesc: 'Manage your institution and learning operations.',
+    teacherDesc: 'Create assessments and follow your classes.',
+    studentDesc: 'See your courses, exams and learning progress.',
+    welcomeTitle: 'A better way to measure learning.',
+    welcomeText: 'One connected space for assessments, teaching and meaningful progress. Built to make every learning outcome visible.',
+    featureOne: 'Assessment management', featureTwo: 'Learning analytics', featureThree: 'Role-based workspaces',
+    featureOneText: 'Plan and organize assessments in one place.',
+    featureTwoText: 'Understand progress with clear, useful insights.',
+    featureThreeText: 'Give every learner and educator the right tools.',
+    preview: 'A clearer view of learning', previewText: 'Bring exams, courses and people together in one calm workspace.',
+    prototype: 'Prototype preview', prototypeText: 'All accounts and data in this release are simulated locally in your browser.',
+    search: 'Search workspace...', noData: 'This section is part of the next prototype milestone.',
+    back: 'Back to overview', notifications: 'Notifications', profile: 'Workspace owner',
+    saved: 'Preference saved', roleBadge: 'DEMO WORKSPACE'
+  },
+  fa: {
+    product: 'ارزیابی هوشمند، مسیر یادگیری روشن‌تر.',
+    navOverview: 'نمای کلی', navExams: 'آزمون‌ها', navCourses: 'دوره‌ها',
+    navPeople: 'کاربران و نقش‌ها', navReports: 'گزارش‌ها و تحلیل', navSettings: 'تنظیمات',
+    signIn: 'ورود به فضای کاری', demo: 'مشاهده نسخه آزمایشی', getStarted: 'شروع کنید',
+    learnMore: 'آشنایی با پلتفرم', role: 'انتخاب نقش آزمایشی', email: 'آدرس ایمیل',
+    password: 'رمز عبور', continue: 'ورود به فضای کاری', demoNote: 'صرفاً نمایشی · حساب واقعی ساخته نمی‌شود',
+    welcome: 'خوش برگشتی', overview: 'نمای کلی فضای کاری', today: 'وضعیت امروز محیط آموزشی شما.',
+    create: 'ساخت آزمون', activeStudents: 'دانشجویان فعال', examsDone: 'آزمون‌های انجام‌شده',
+    avgScore: 'میانگین نمره', completion: 'نرخ تکمیل', activity: 'فعالیت آموزشی',
+    activitySub: 'میزان مشارکت در ارزیابی طی ۱۲ هفته اخیر', performance: 'نمای عملکرد',
+    performanceSub: 'میانگین نمره بر اساس درس', examOverview: 'وضعیت آزمون‌ها',
+    examSub: 'پیگیری رویدادهای فضای آموزشی.', viewAll: 'مشاهده همه',
+    examination: 'آزمون', schedule: 'زمان‌بندی', participants: 'شرکت‌کنندگان',
+    progress: 'پیشرفت', status: 'وضعیت', inProgress: 'در حال برگزاری', scheduled: 'برنامه‌ریزی‌شده',
+    completed: 'تکمیل‌شده', workspace: 'فضای کاری', help: 'مرکز راهنما', logout: 'خروج',
+    theme: 'ظاهر برنامه', language: 'زبان', darkMode: 'حالت تاریک', lightMode: 'حالت روشن',
+    admin: 'مدیر', teacher: 'استاد', student: 'دانشجو',
+    adminDesc: 'مدیریت مجموعه و عملیات آموزشی.',
+    teacherDesc: 'ساخت آزمون و پیگیری کلاس‌ها.',
+    studentDesc: 'مشاهده دوره‌ها، آزمون‌ها و روند یادگیری.',
+    welcomeTitle: 'راهی روشن‌تر برای سنجش یادگیری.',
+    welcomeText: 'فضایی یکپارچه برای آزمون، آموزش و پیشرفت معنادار؛ برای اینکه نتیجه هر تلاش آموزشی دیده شود.',
+    featureOne: 'مدیریت ارزیابی', featureTwo: 'تحلیل یادگیری', featureThree: 'فضای کاری نقش‌محور',
+    featureOneText: 'آزمون‌ها را در یک محیط یکپارچه برنامه‌ریزی کنید.',
+    featureTwoText: 'روند پیشرفت را با گزارش‌های روشن بررسی کنید.',
+    featureThreeText: 'ابزار مناسب را در اختیار هر دانشجو و مدرس قرار دهید.',
+    preview: 'تصویری روشن از یادگیری', previewText: 'آزمون‌ها، دوره‌ها و کاربران را در یک فضای آرام کنار هم قرار دهید.',
+    prototype: 'پیش‌نمایش نمونه اولیه', prototypeText: 'تمام حساب‌ها و داده‌های این نسخه به‌صورت آزمایشی در مرورگر شبیه‌سازی شده‌اند.',
+    search: 'جست‌وجو در فضای کاری...', noData: 'این بخش در مرحله بعدی نمونه اولیه تکمیل می‌شود.',
+    back: 'بازگشت به نمای کلی', notifications: 'اعلان‌ها', profile: 'مالک فضای کاری',
+    saved: 'تنظیمات ذخیره شد', roleBadge: 'محیط آزمایشی'
+  }
+}
+const t = computed(() => copy[language.value])
+const isRtl = computed(() => language.value === 'fa')
+const roleLabel = computed(() => role.value === 'admin' ? t.value.admin : role.value === 'teacher' ? t.value.teacher : t.value.student)
+const navItems = computed(() => [
+  { id: 'overview' as Page, label: t.value.navOverview, icon: LayoutDashboard },
+  { id: 'exams' as Page, label: t.value.navExams, icon: ClipboardCheck },
+  { id: 'courses' as Page, label: t.value.navCourses, icon: BookOpen },
+  { id: 'people' as Page, label: t.value.navPeople, icon: Users },
+  { id: 'reports' as Page, label: t.value.navReports, icon: Activity },
+  { id: 'settings' as Page, label: t.value.navSettings, icon: Settings2 }
+])
+const pageTitle = computed(() => navItems.value.find(item => item.id === page.value)?.label || t.value.overview)
+const metrics = computed(() => {
+  if (role.value === 'student') return [
+    { label: t.value.navCourses, value: '06', delta: '+1', icon: BookOpen },
+    { label: t.value.navExams, value: '12', delta: '+2', icon: ClipboardCheck },
+    { label: t.value.avgScore, value: '88.2%', delta: '+4.2%', icon: Activity },
+    { label: t.value.completion, value: '94%', delta: '+3.1%', icon: GraduationCap }
+  ]
+  if (role.value === 'teacher') return [
+    { label: t.value.navCourses, value: '08', delta: '+2', icon: BookOpen },
+    { label: t.value.navExams, value: '24', delta: '+8', icon: ClipboardCheck },
+    { label: t.value.activeStudents, value: '312', delta: '+9.4%', icon: Users },
+    { label: t.value.avgScore, value: '84.6%', delta: '+2.1%', icon: Activity }
+  ]
+  return [
+    { label: t.value.activeStudents, value: '2,840', delta: '+12.8%', icon: Users },
+    { label: t.value.examsDone, value: '1,296', delta: '+8.4%', icon: ClipboardCheck },
+    { label: t.value.avgScore, value: '84.6%', delta: '+2.1%', icon: Activity },
+    { label: t.value.completion, value: '92.4%', delta: '+1.3%', icon: GraduationCap }
+  ]
+})
 const exams = [
-  { name: 'Advanced Mathematics', course: 'MAT-204 · Final assessment', date: 'Today, 10:30 AM', participants: '128 / 150', progress: 85, status: 'In progress', tone: 'live' },
-  { name: 'Computer Architecture', course: 'CSE-210 · Midterm', date: 'Today, 01:00 PM', participants: '0 / 96', progress: 0, status: 'Scheduled', tone: 'scheduled' },
-  { name: 'Physics II', course: 'PHY-202 · Weekly quiz', date: 'Yesterday, 03:00 PM', participants: '84 / 84', progress: 100, status: 'Completed', tone: 'done' },
+  { name: 'Advanced Mathematics', code: 'MAT-204 · Final assessment', date: 'Today, 10:30', count: '128 / 150', progress: 85, status: 'live' },
+  { name: 'Computer Architecture', code: 'CSE-210 · Midterm', date: 'Today, 13:00', count: '0 / 96', progress: 0, status: 'scheduled' },
+  { name: 'Physics II', code: 'PHY-202 · Weekly quiz', date: 'Yesterday, 15:00', count: '84 / 84', progress: 100, status: 'done' }
 ]
 const chartBars = [38, 55, 46, 70, 58, 84, 66, 92, 73, 62, 88, 76]
+const currentTheme = computed(() => selectedTheme.value)
+function enterDemo(nextRole: Role) {
+  role.value = nextRole
+  loggedIn.value = true
+  showLogin.value = false
+  page.value = 'overview'
+  notice.value = ''
+}
+function signOut() {
+  loggedIn.value = false
+  showLogin.value = false
+  page.value = 'overview'
+  mobileOpen.value = false
+}
+function changePage(nextPage: Page) {
+  page.value = nextPage
+  mobileOpen.value = false
+}
+function toggleLanguage() {
+  language.value = language.value === 'en' ? 'fa' : 'en'
+}
+function notifySaved() {
+  notice.value = t.value.saved
+  window.setTimeout(() => { notice.value = '' }, 2200)
+}
 </script>
 
 <template>
-  <div class="app-shell">
-    <div v-if="mobileOpen" class="mobile-scrim" @click="mobileOpen = false"></div>
-    <aside class="sidebar" :class="{ 'sidebar--open': mobileOpen }">
-      <a class="brand" href="#" aria-label="Proton Exam home">
-        <span class="brand-mark"><span></span><i></i></span>
-        <span class="brand-copy"><strong>PROTON</strong><small>EXAM PLATFORM</small></span>
-      </a>
-
-      <div class="workspace-switch">
-        <div class="workspace-avatar">N</div>
-        <div class="workspace-copy"><strong>Northstar Academy</strong><small>Education workspace</small></div>
-        <ChevronDown :size="16" />
-      </div>
-
-      <div class="nav-label">WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button v-for="item in navigation" :key="item.label" class="nav-item" :class="{ active: activeNav === item.label }" @click="activeNav = item.label; mobileOpen = false">
-          <component :is="item.icon" :size="18" :stroke-width="1.8" />
-          <span>{{ item.label }}</span><em v-if="item.badge">{{ item.badge }}</em>
-        </button>
-      </nav>
-
-      <div class="nav-label nav-label--space">MANAGEMENT</div>
-      <nav class="main-nav">
-        <button class="nav-item" @click="activeNav = 'People'"><Users :size="18" /><span>People & roles</span></button>
-        <button class="nav-item" @click="activeNav = 'Reports'"><Activity :size="18" /><span>Reports & insights</span></button>
-        <button class="nav-item" @click="activeNav = 'Settings'"><Settings2 :size="18" /><span>Workspace settings</span></button>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="help-card"><span class="help-icon"><CircleHelp :size="17" /></span><strong>Need a hand?</strong><p>Explore the getting started guide.</p><a href="#getting-started">Open guide <span>↗</span></a></div>
-        <div class="profile-row"><div class="profile-avatar">KR</div><div class="profile-copy"><strong>Kiyan Rahmati</strong><small>Workspace owner</small></div><button aria-label="Profile menu"><ChevronDown :size="16" /></button></div>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="icon-button mobile-menu" aria-label="Open menu" @click="mobileOpen = true"><Menu :size="20" /></button>
-        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong>{{ activeNav }}</strong></div>
-        <div class="topbar-actions">
-          <button class="search-trigger"><Search :size="16" /><span>Search anything...</span><kbd>⌘ K</kbd></button>
-          <button class="icon-button notification-button" aria-label="Notifications"><Bell :size="18" /><i></i></button>
-          <div class="topbar-divider"></div>
-          <button class="help-link"><CircleHelp :size="17" /><span>Help center</span></button>
+  <div class="proton-app" :class="['theme-' + currentTheme, { 'is-light': !dark }]" :dir="isRtl ? 'rtl' : 'ltr'">
+    <template v-if="!loggedIn">
+      <header class="public-header">
+        <a class="brand" href="#" @click.prevent="showLogin = false">
+          <span class="brand-symbol"><i></i><b></b><em></em><strong>p⁺</strong></span>
+          <span class="brand-name"><b>PROTON</b><small>EXAM PLATFORM</small></span>
+        </a>
+        <nav class="public-nav"><a href="#features">{{ t.featureOne }}</a><a href="#preview">{{ t.preview }}</a></nav>
+        <div class="header-actions">
+          <button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button>
+          <button class="button button-quiet" @click="showLogin = true">{{ t.signIn }}</button>
+          <button class="button button-primary" @click="showLogin = true">{{ t.getStarted }} <ArrowRight :size="16" /></button>
         </div>
       </header>
 
-      <div class="content-wrap">
-        <section class="welcome-row">
-          <div><div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS AT A GLANCE</div><h1>{{ greeting }}, Kiyan <span class="wave">✦</span></h1><p>Here’s what’s happening across your learning space today.</p></div>
-          <button class="primary-button"><Plus :size="17" /> Create examination</button>
+      <main v-if="!showLogin" class="landing">
+        <section class="landing-hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.roleBadge }} · V0.2.0</div>
+            <h1>{{ t.welcomeTitle }}</h1>
+            <p>{{ t.welcomeText }}</p>
+            <div class="hero-buttons">
+              <button class="button button-primary button-large" @click="showLogin = true">{{ t.demo }} <ArrowRight :size="17" /></button>
+              <a class="button button-outline button-large" href="#features">{{ t.learnMore }}</a>
+            </div>
+            <div class="trust-line"><ShieldCheck :size="15" /> {{ t.prototype }}</div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-glow"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+            <div class="visual-core"><span>p⁺</span></div><i class="electron electron-one"></i><i class="electron electron-two"></i><i class="electron electron-three"></i>
+            <div class="floating-card card-score"><small>AVERAGE SCORE</small><strong>84.6%</strong><span><ArrowUpRight :size="13" /> +8.2% this term</span></div>
+            <div class="floating-card card-exam"><span class="mini-icon"><ClipboardCheck :size="16" /></span><div><b>Assessment ready</b><small>Mathematics · 24 questions</small></div><Check :size="16" /></div>
+          </div>
+          <div class="hero-bottom"><span>01 <i></i> 03</span><span>DESIGNED FOR BETTER LEARNING</span></div>
         </section>
 
-        <section class="hero-strip">
-          <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-          <div class="hero-content"><div class="hero-kicker"><Sparkles :size="14" /> PROTON INTELLIGENCE <span>COMING SOON</span></div><h2>Make every assessment<br /><em>count for more.</em></h2><p>A clearer view of progress. A smarter way to move learning forward.</p><a href="#roadmap">Explore the vision <span>→</span></a></div>
-          <div class="hero-graphic"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>p⁺</span></div><i class="particle particle-a"></i><i class="particle particle-b"></i><i class="particle particle-c"></i></div>
-          <div class="hero-index">01 <span>/</span> 04</div>
+        <section id="features" class="feature-section">
+          <div class="section-heading"><span class="section-kicker">THE PROTON APPROACH</span><h2>{{ t.preview }}</h2><p>{{ t.previewText }}</p></div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon"><ClipboardCheck :size="21" /></span><h3>{{ t.featureOne }}</h3><p>{{ t.featureOneText }}</p><span class="feature-number">01</span></article>
+            <article class="feature-card"><span class="feature-icon cyan"><Activity :size="21" /></span><h3>{{ t.featureTwo }}</h3><p>{{ t.featureTwoText }}</p><span class="feature-number">02</span></article>
+            <article class="feature-card"><span class="feature-icon blue"><Users :size="21" /></span><h3>{{ t.featureThree }}</h3><p>{{ t.featureThreeText }}</p><span class="feature-number">03</span></article>
+          </div>
         </section>
+        <section id="preview" class="preview-band"><div><span class="section-kicker">A NEW LEARNING WORKSPACE</span><h2>{{ t.product }}</h2><p>{{ t.prototypeText }}</p></div><button class="button button-primary" @click="showLogin = true">{{ t.demo }} <ArrowRight :size="16" /></button></section>
+        <footer class="public-footer"><span>© 2026 Proton Exam</span><span>Built for better learning <i>✦</i></span></footer>
+      </main>
 
-        <section class="metrics-grid">
-          <article v-for="metric in metrics" :key="metric.label" class="metric-card">
-            <div class="metric-top"><span>{{ metric.label }}</span><span class="metric-icon"><component :is="metric.icon" :size="17" /></span></div>
-            <div class="metric-value">{{ metric.value }}</div>
-            <div class="metric-foot"><span class="delta" :class="{ 'delta--down': !metric.positive }"><component :is="metric.positive ? ArrowUpRight : ArrowDownRight" :size="14" />{{ metric.delta }}</span><span>{{ metric.note }}</span></div>
-          </article>
+      <main v-else class="login-layout">
+        <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.2.0</span><h1>{{ t.signIn }}</h1><p>{{ t.demoNote }}</p></section>
+        <section class="login-panel">
+          <div class="login-panel-head"><span class="section-kicker">{{ t.role }}</span><div class="role-options">
+            <button :class="{ selected: role === 'admin' }" @click="role = 'admin'"><ShieldCheck :size="17" /><b>{{ t.admin }}</b><small>{{ t.adminDesc }}</small></button>
+            <button :class="{ selected: role === 'teacher' }" @click="role = 'teacher'"><BookOpen :size="17" /><b>{{ t.teacher }}</b><small>{{ t.teacherDesc }}</small></button>
+            <button :class="{ selected: role === 'student' }" @click="role = 'student'"><GraduationCap :size="17" /><b>{{ t.student }}</b><small>{{ t.studentDesc }}</small></button>
+          </div></div>
+          <form class="login-form" @submit.prevent="enterDemo(role)">
+            <label>{{ t.email }}<input v-model="email" type="email" autocomplete="username" required /></label>
+            <label>{{ t.password }}<input v-model="password" type="password" autocomplete="current-password" required /></label>
+            <button class="button button-primary button-full" type="submit">{{ t.continue }} <ArrowRight :size="16" /></button>
+            <p class="demo-hint"><ShieldCheck :size="14" /> {{ t.demoNote }}</p>
+          </form>
         </section>
+      </main>
+    </template>
 
-        <section class="dashboard-grid">
-          <article class="panel activity-panel">
-            <div class="panel-heading"><div><h3>Learning activity</h3><p>Assessment engagement over the last 12 weeks</p></div><button class="select-button">Last 12 weeks <ChevronDown :size="14" /></button></div>
-            <div class="chart-summary"><strong>18,492</strong><span class="chart-growth"><ArrowUpRight :size="14" /> 14.6%</span><small>total interactions</small></div>
-            <div class="chart-area"><div class="chart-y-labels"><span>2.5k</span><span>1.8k</span><span>1.2k</span><span>0.6k</span><span>0</span></div><div class="chart-plot"><div class="chart-gridline" v-for="n in 5" :key="n"></div><div class="bars"><div v-for="(bar, index) in chartBars" :key="index" class="bar-wrap"><div class="bar" :style="{ height: bar + '%' }"><span></span></div><small v-if="index % 2 === 0">W{{ index + 1 }}</small></div></div></div></div>
-          </article>
+    <div v-else class="workspace-shell">
+      <div v-if="mobileOpen" class="mobile-scrim" @click="mobileOpen = false"></div>
+      <aside class="sidebar" :class="{ 'sidebar-open': mobileOpen }">
+        <a class="brand" href="#" @click.prevent="changePage('overview')"><span class="brand-symbol"><i></i><b></b><em></em><strong>p⁺</strong></span><span class="brand-name"><b>PROTON</b><small>EXAM PLATFORM</small></span></a>
+        <div class="workspace-switch"><span class="workspace-avatar">P</span><span><b>Proton Workspace</b><small>{{ t.roleBadge }}</small></span><ChevronDown :size="15" /></div>
+        <span class="nav-caption">{{ t.workspace }}</span>
+        <nav class="side-nav">
+          <button v-for="item in navItems" :key="item.id" :class="{ active: page === item.id }" @click="changePage(item.id)"><component :is="item.icon" :size="18" /><span>{{ item.label }}</span><i v-if="item.id === 'exams'">8</i></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><CircleHelp :size="18" /><b>{{ t.help }}</b><small>{{ t.prototypeText }}</small></div>
+          <div class="profile-row"><span class="profile-avatar">{{ role === 'admin' ? 'KR' : role === 'teacher' ? 'TS' : 'ST' }}</span><span><b>{{ roleLabel }}</b><small>{{ t.profile }}</small></span><button aria-label="Sign out" @click="signOut"><LogOut :size="16" /></button></div>
+        </div>
+      </aside>
 
-          <article class="panel distribution-panel">
-            <div class="panel-heading"><div><h3>Performance snapshot</h3><p>Average score by subject</p></div><button class="more-button">···</button></div>
-            <div class="donut-wrap"><div class="donut"><div class="donut-center"><strong>84.6<span>%</span></strong><small>Overall average</small></div></div></div>
-            <div class="subject-list"><div><i class="subject-dot dot-purple"></i><span>Mathematics</span><strong>91%</strong></div><div><i class="subject-dot dot-blue"></i><span>Computer science</span><strong>86%</strong></div><div><i class="subject-dot dot-cyan"></i><span>Physics</span><strong>78%</strong></div></div>
-          </article>
-        </section>
-
-        <section class="panel exams-panel">
-          <div class="panel-heading"><div><h3>Examination overview</h3><p>Keep track of what’s happening in your workspace.</p></div><button class="text-button">View all examinations <span>→</span></button></div>
-          <div class="table-wrap"><table><thead><tr><th>EXAMINATION</th><th>SCHEDULE</th><th>PARTICIPANTS</th><th>PROGRESS</th><th>STATUS</th></tr></thead><tbody><tr v-for="exam in exams" :key="exam.name"><td><div class="exam-name">{{ exam.name }}</div><small class="exam-course">{{ exam.course }}</small></td><td class="schedule-cell">{{ exam.date }}</td><td class="participants-cell">{{ exam.participants }}</td><td><div class="progress-cell"><div class="progress-track"><span :style="{ width: exam.progress + '%' }"></span></div><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-' + exam.tone"><i></i>{{ exam.status }}</span></td></tr></tbody></table></div>
-        </section>
-
-        <footer class="footer"><span>© 2026 Proton Exam. Built for better learning.</span><span><ShieldCheck :size="14" /> Foundation preview · V0.1.0</span></footer>
-      </div>
-    </main>
+      <main class="workspace-main">
+        <header class="workspace-topbar">
+          <button class="mobile-menu" aria-label="Open menu" @click="mobileOpen = true"><Menu :size="20" /></button>
+          <div class="breadcrumbs"><span>{{ t.workspace }}</span><b>/</b><strong>{{ pageTitle }}</strong></div>
+          <div class="topbar-actions"><label class="search-box"><Search :size="16" /><input :placeholder="t.search" /></label><button class="top-icon" :aria-label="t.notifications"><Bell :size="18" /><i></i></button><button class="language-button" @click="toggleLanguage">{{ language === 'en' ? 'فا' : 'EN' }}</button><button class="theme-toggle" @click="dark = !dark" :aria-label="dark ? t.lightMode : t.darkMode"><Sun v-if="dark" :size="17" /><Moon v-else :size="17" /></button><button class="avatar-button" @click="signOut">KR</button></div>
+        </header>
+        <div class="workspace-content">
+          <template v-if="page === 'overview'">
+            <section class="welcome-row"><div><span class="section-kicker"><i></i> {{ t.roleBadge }} · {{ roleLabel }}</span><h1>{{ t.welcome }}, Kiyan <span>✦</span></h1><p>{{ t.today }}</p></div><button class="button button-primary" @click="changePage('exams')"><Plus :size="16" /> {{ t.create }}</button></section>
+            <section class="dashboard-hero"><div><span class="section-kicker"><Sparkles :size="14" /> PROTON INTELLIGENCE · COMING SOON</span><h2>{{ t.product }}</h2><p>{{ t.previewText }}</p><button class="hero-link" @click="changePage('reports')">{{ t.learnMore }} <ArrowRight :size="15" /></button></div><div class="hero-atom"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div><i class="electron electron-one"></i><i class="electron electron-two"></i></div></section>
+            <section class="metric-grid"><article v-for="metric in metrics" :key="metric.label" class="metric-card"><div><span>{{ metric.label }}</span><i><component :is="metric.icon" :size="17" /></i></div><strong>{{ metric.value }}</strong><small><ArrowUpRight :size="13" /> {{ metric.delta }} <em>vs. last month</em></small></article></section>
+            <section class="dashboard-grid"><article class="panel activity-panel"><div class="panel-heading"><div><h3>{{ t.activity }}</h3><p>{{ t.activitySub }}</p></div><span class="panel-chip">12 WEEKS</span></div><div class="chart-summary"><b>18,492</b><span><ArrowUpRight :size="14" /> 14.6%</span></div><div class="chart-area"><div class="chart-y"><span>2.5k</span><span>1.8k</span><span>1.2k</span><span>0.6k</span><span>0</span></div><div class="chart-plot"><i v-for="n in 5" :key="n"></i><div class="chart-bars"><div v-for="(bar, index) in chartBars" :key="index" class="bar-wrap"><span class="bar" :style="{ height: bar + '%' }"></span><small v-if="index % 2 === 0">W{{ index + 1 }}</small></div></div></div></div></article>
+              <article class="panel performance-panel"><div class="panel-heading"><div><h3>{{ t.performance }}</h3><p>{{ t.performanceSub }}</p></div><button class="dots-button">···</button></div><div class="donut-wrap"><div class="donut"><div><b>84.6<small>%</small></b><span>{{ t.avgScore }}</span></div></div></div><div class="subject-list"><span><i class="purple-dot"></i> Mathematics <b>91%</b></span><span><i class="blue-dot"></i> Computer science <b>86%</b></span><span><i class="cyan-dot"></i> Physics <b>78%</b></span></div></article></section>
+            <section class="panel exam-panel"><div class="panel-heading"><div><h3>{{ t.examOverview }}</h3><p>{{ t.examSub }}</p></div><button class="inline-link" @click="changePage('exams')">{{ t.viewAll }} <ArrowRight :size="14" /></button></div><div class="table-scroll"><table><thead><tr><th>{{ t.examination }}</th><th>{{ t.schedule }}</th><th>{{ t.participants }}</th><th>{{ t.progress }}</th><th>{{ t.status }}</th></tr></thead><tbody><tr v-for="exam in exams" :key="exam.name"><td><b>{{ exam.name }}</b><small>{{ exam.code }}</small></td><td>{{ exam.date }}</td><td>{{ exam.count }}</td><td><div class="progress-cell"><i><span :style="{ width: exam.progress + '%' }"></span></i><small>{{ exam.progress }}%</small></div></td><td><span class="status-pill" :class="'status-' + exam.status">{{ exam.status === 'live' ? t.inProgress : exam.status === 'scheduled' ? t.scheduled : t.completed }}</span></td></tr></tbody></table></div></section>
+          </template>
+          <section v-else-if="page === 'settings'" class="settings-page"><div class="page-heading"><span class="section-kicker">WORKSPACE PREFERENCES</span><h1>{{ t.navSettings }}</h1><p>{{ t.prototypeText }}</p></div><div class="panel settings-panel"><div class="setting-row"><div><b>{{ t.language }}</b><small>English / فارسی · RTL / LTR</small></div><button class="setting-select" @click="toggleLanguage">{{ language === 'en' ? 'English' : 'فارسی' }} <ChevronDown :size="15" /></button></div><div class="setting-row"><div><b>{{ t.theme }}</b><small>Choose the accent used across your workspace.</small></div><div class="theme-swatches"><button v-for="theme in ['violet','ocean','emerald','rose']" :key="theme" :class="['swatch', theme, { chosen: selectedTheme === theme }]" :aria-label="theme" @click="selectedTheme = theme; notifySaved()"><Check v-if="selectedTheme === theme" :size="14" /></button></div></div><div class="setting-row"><div><b>{{ t.darkMode }}</b><small>{{ dark ? t.darkMode : t.lightMode }}</small></div><button class="switch" :class="{ on: dark }" @click="dark = !dark"><i></i></button></div><div class="setting-row"><div><b>{{ t.role }}</b><small>{{ roleLabel }} · Demo role</small></div><button class="setting-select" @click="signOut">{{ t.logout }} <LogOut :size="14" /></button></div></div><p v-if="notice" class="save-notice"><Check :size="15" /> {{ notice }}</p></section>
+          <section v-else class="placeholder-page"><div class="placeholder-icon"><component :is="navItems.find(item => item.id === page)?.icon || LayoutDashboard" :size="25" /></div><span class="section-kicker">PROTON EXAM · NEXT MILESTONE</span><h1>{{ pageTitle }}</h1><p>{{ t.noData }}</p><button class="button button-primary" @click="changePage('overview')"><ArrowLeft :size="15" /> {{ t.back }}</button></section>
+          <footer class="workspace-footer"><span>© 2026 Proton Exam · V0.2.0</span><span><ShieldCheck :size="14" /> {{ t.prototype }}</span></footer>
+        </div>
+      </main>
+    </div>
   </div>
 </template>
