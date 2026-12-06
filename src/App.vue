@@ -219,18 +219,24 @@ const catalogServiceNames = computed(() => {
   }
   return selectedServices.value.map(id => names[id]?.[language.value === 'fa' ? 1 : 0] || id)
 })
-function sendCatalogRequest() {
-  const type = organizationType.value
-  const size = organizationSize.value
+async function sendCatalogRequest() {
   const subject = language.value === 'fa' ? 'درخواست مشاوره Proton Exam' : 'Proton Exam service enquiry'
   const body = [
-    language.value === 'fa' ? 'سلام، این نیازهای من برای Proton Exam است:' : 'Hello, these are my requirements for Proton Exam:',
+    subject,
     ...catalogServiceNames.value.map(name => '• ' + name),
-    (language.value === 'fa' ? 'نوع مجموعه: ' : 'Organization: ') + type,
-    (language.value === 'fa' ? 'اندازه مجموعه: ' : 'Organization size: ') + size,
+    (language.value === 'fa' ? 'نوع مجموعه: ' : 'Organization: ') + organizationType.value,
+    (language.value === 'fa' ? 'اندازه مجموعه: ' : 'Organization size: ') + organizationSize.value,
     (language.value === 'fa' ? 'توضیحات: ' : 'Notes: ') + catalogNotes.value
   ].join('\\n')
-  window.location.href = 'mailto:hello@protonexam.example?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+  try {
+    await navigator.clipboard.writeText(body)
+    requestCopied.value = true
+    window.setTimeout(() => { requestCopied.value = false }, 3500)
+  } catch {
+    requestCopied.value = false
+    notice.value = language.value === 'fa' ? 'مرورگر اجازه کپی نداد؛ متن انتخاب‌ها را از خلاصه مرور کنید.' : 'Clipboard access was blocked. You can review your selection summary above.'
+    window.setTimeout(() => { notice.value = '' }, 4000)
+  }
 }
 function openAuth(mode: 'login' | 'register' = 'login') {
   showCatalog.value = false
@@ -406,7 +412,7 @@ function notifySaved() {
           </div>
           <aside class="catalog-summary">
             <div><span class="section-kicker">03 / YOUR SELECTION</span><h3>{{ isRtl ? 'خلاصه انتخاب شما' : 'Your selected toolkit' }}</h3><p>{{ isRtl ? 'موارد انتخاب‌شده را بررسی کنید.' : 'Review the services you selected.' }}</p><ul v-if="selectedServices.length"><li v-for="name in catalogServiceNames" :key="name"><Check :size="14" /> {{ name }}</li></ul><p v-else class="catalog-empty">{{ isRtl ? 'هنوز خدمتی انتخاب نکرده‌اید.' : 'No services selected yet.' }}</p></div>
-            <div class="catalog-summary-actions"><button class="button button-primary button-large" :disabled="!selectedServices.length" @click="sendCatalogRequest">{{ isRtl ? 'ارسال درخواست من' : 'Send my requirements' }} <ArrowUpRight :size="17" /></button><small>{{ isRtl ? 'درخواست در نرم‌افزار ایمیل شما آماده می‌شود.' : 'Your email app will open with your selection.' }}</small></div>
+            <div class="catalog-summary-actions"><button class="button button-primary button-large" :disabled="!selectedServices.length" @click="sendCatalogRequest">{{ requestCopied ? (isRtl ? 'متن انتخاب‌ها کپی شد' : 'Selection copied') : (isRtl ? 'کپی خلاصه انتخاب‌ها' : 'Copy my selection') }} <ArrowUpRight :size="17" /></button><small>{{ isRtl ? 'خلاصه انتخاب‌ها کپی می‌شود تا بتوانید آن را ارسال کنید.' : 'Copy your selection summary to share it with the Proton team.' }}</small></div>
           </aside>
         </section>
         <section class="catalog-bottom-cta"><div><span class="section-kicker">PROTON EXAM</span><h2>{{ isRtl ? 'هنوز مطمئن نیستید چه چیزی نیاز دارید؟' : 'Not sure what your organization needs?' }}</h2><p>{{ isRtl ? 'با نسخه نمایشی آشنا شوید و تجربه نقش‌های مختلف را ببینید.' : 'Explore the interactive product preview and see how each role works.' }}</p></div><button class="button button-outline button-large" @click="openAuth('login')">{{ isRtl ? 'مشاهده نسخه نمایشی' : 'Explore the demo' }} <ArrowRight :size="17" /></button></section>
