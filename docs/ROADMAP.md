@@ -1,32 +1,39 @@
 # Proton Exam — Product Roadmap
 
-## Current release: V0.7.0 — Workspace Expansion
-- [x] Preserve the new public brand, landing page and service catalog
-- [x] Keep the legacy dashboard visual language isolated from public styles
-- [x] Expand examination list with local demo create/remove actions
-- [x] Add course overview and progress cards
-- [x] Add people directory with role/status information
-- [x] Add reporting metrics and activity visualization
-- [x] Persist demo exams and workspace preferences in browser storage
-- [x] Responsive dashboard modules
+## V0.7.0 — Workspace Expansion
+- [x] Preserve the public brand, landing page and service catalog
+- [x] Isolate internal workspace styling from the public website
+- [x] Expand exam, course, people and report modules
+- [x] Persist demo exams and workspace preferences
 
-## V0.8.0 — Backend Foundation
-- [ ] ASP.NET Core Web API
-- [ ] Database schema and migrations
+## V0.8.0 — Platform Core
+- [x] ASP.NET Core 10 Minimal API project
+- [x] PostgreSQL / EF Core domain model for courses, questions, exams and attempts
+- [x] Course and question list/create endpoints
+- [x] Exam creation and listing endpoints
+- [x] API-side grading endpoint foundation
+- [x] Typed frontend API client
+- [x] Separate API build workflow
 - [ ] Production authentication and server-side authorization
-- [ ] Secure session strategy, validation and rate limiting
-- [ ] Real service enquiry submission and lead management
-- [ ] Environment configuration and secret management
+- [ ] Secure session strategy, rate limiting and audit logs
+- [ ] Database migrations committed and tested against PostgreSQL
+- [ ] Deploy API and connect the public frontend
+- [ ] Real service-enquiry submission and lead management
 
 ## V0.9.0 — Learning & Assessment Engine
-- [ ] Persistent user, class and course management
+- [x] Browser-based question bank with subject and difficulty
+- [x] Multiple-choice question authoring and answer explanations
+- [x] Exam builder with duration and question selection
+- [x] Timed exam attempt with countdown
+- [x] Automatic demo grading and result history
+- [x] Per-demo-user result history
+- [ ] Persist learning content and attempts through the API
 - [ ] Teacher course tools and student enrollment
-- [ ] Question bank and exam builder
-- [ ] Timed exam attempts and submission workflow
-- [ ] Server-side grading and result publication
+- [ ] Randomized question and option delivery
+- [ ] Server-side result publication after authentication is complete
 
 ## V0.10.0 — Operations & Insights
-- [ ] Role-aware operational dashboards
+- [ ] Role-aware operational dashboards backed by real data
 - [ ] Advanced reporting and export
 - [ ] Notifications and audit history
 - [ ] Accessibility and cross-browser QA
@@ -37,3 +44,6 @@
 - [ ] Backup and recovery plan
 - [ ] Documentation and onboarding
 - [ ] Release candidate validation
+
+## Platform roadmap after V0.8
+Native Android, iOS and desktop clients will be tracked as separate platform releases after the core web/API milestones.
