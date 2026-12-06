@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser, type UserRole } from './services/auth'
+import { getCurrentUser, initializeAuth, signIn, signOut as clearAuthSession, signUp, type AuthUser } from './services/auth'
 import {
   Activity, ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen,
   Check, ChevronDown, CircleHelp, ClipboardCheck,
