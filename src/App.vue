@@ -65,7 +65,7 @@ const copy = {
     heroKicker: 'THE FUTURE OF LEARNING, IN FOCUS', heroTag: 'A smarter rhythm for education', heroMetricOne: 'ONE CONNECTED WORKSPACE', heroMetricTwo: 'THREE CORE EXPERIENCES', heroMetricThree: 'BUILT AROUND PROGRESS',
     storyKicker: 'MORE THAN AN EXAM TOOL', storyTitle: 'A better learning experience is built one insight at a time.', storyText: 'Proton Exam brings the essential pieces of assessment into one focused experience — so educators can spend less time managing tools and more time shaping outcomes.',
     stepTitle: 'From preparation to progress.', stepText: 'A simple flow that keeps the learning journey moving.', stepOne: 'Design', stepOneText: 'Shape assessments around the outcomes that matter.', stepTwo: 'Connect', stepTwoText: 'Bring educators, learners and learning spaces together.', stepThree: 'Understand', stepThreeText: 'See the signals, recognize progress and plan what comes next.',
-    closingTitle: 'Make every learning moment count.', closingText: 'Your next chapter in smarter assessment starts here.', closingButton: 'Explore Proton Exam',
+    closingTitle: 'Make every learning moment count.', closingText: 'Your next chapter in smarter assessment starts here.', closingButton: 'Explore Proton Exam', audienceTitle: 'Designed around the people who make learning happen.', audienceText: 'Different responsibilities. One shared destination: meaningful progress.', audienceNote: 'A focused experience for every role — with room to grow as your institution evolves.',
   },
   fa: {
     product: 'ارزیابی هوشمند، مسیر یادگیری روشن‌تر.',
@@ -102,7 +102,7 @@ const copy = {
     heroKicker: 'آینده یادگیری، شفاف‌تر از همیشه', heroTag: 'ریتمی هوشمندتر برای آموزش', heroMetricOne: 'یک فضای کاری یکپارچه', heroMetricTwo: 'سه تجربه اصلی', heroMetricThree: 'با محوریت پیشرفت',
     storyKicker: 'فراتر از یک ابزار آزمون', storyTitle: 'تجربه بهتر یادگیری، قدم‌به‌قدم و با هر بینش ساخته می‌شود.', storyText: 'پروتون اجزای مهم ارزیابی آموزشی را در تجربه‌ای متمرکز کنار هم می‌آورد؛ تا مدرس‌ها زمان کمتری صرف مدیریت ابزارها و زمان بیشتری صرف ساختن نتیجه کنند.',
     stepTitle: 'از آمادگی تا پیشرفت.', stepText: 'یک مسیر ساده برای اینکه جریان یادگیری متوقف نشود.', stepOne: 'طراحی', stepOneText: 'آزمون‌ها را بر اساس هدف‌های واقعی یادگیری بسازید.', stepTwo: 'ارتباط', stepTwoText: 'مدرس‌ها، دانشجویان و فضای آموزشی را کنار هم بیاورید.', stepThree: 'درک و تحلیل', stepThreeText: 'نشانه‌ها را ببینید، پیشرفت را بشناسید و قدم بعدی را برنامه‌ریزی کنید.',
-    closingTitle: 'هر لحظه یادگیری را ارزشمند کن.', closingText: 'فصل تازه ارزیابی هوشمند از همین‌جا شروع می‌شود.', closingButton: 'ورود به دنیای پروتون',
+    closingTitle: 'هر لحظه یادگیری را ارزشمند کن.', closingText: 'فصل تازه ارزیابی هوشمند از همین‌جا شروع می‌شود.', closingButton: 'ورود به دنیای پروتون', audienceTitle: 'برای کسانی ساخته شده که یادگیری را پیش می‌برند.', audienceText: 'مسئولیت‌های متفاوت، با یک مقصد مشترک: پیشرفت معنادار.', audienceNote: 'تجربه‌ای متمرکز برای هر نقش؛ با فضایی برای رشد هم‌زمان با توسعه مجموعه آموزشی شما.',
   }
 }
 const t = computed(() => copy[language.value])
@@ -232,7 +232,7 @@ function notifySaved() {
         <section class="landing-hero">
           <div class="hero-ambient ambient-one"></div><div class="hero-ambient ambient-two"></div>
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.4.0</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> {{ t.heroKicker }} · V0.4.1</div>
             <span class="hero-pretitle">{{ t.heroTag }}</span>
             <h1>{{ t.welcomeTitle }}</h1>
             <p>{{ t.welcomeText }}</p>
@@ -277,6 +277,16 @@ function notifySaved() {
             <article class="journey-card reveal reveal-delay"><span class="journey-index">02 / 03</span><div class="journey-icon cyan"><Users :size="23" /></div><h3>{{ t.stepTwo }}</h3><p>{{ t.stepTwoText }}</p><i class="journey-line"></i></article>
             <article class="journey-card reveal reveal-delay-two"><span class="journey-index">03 / 03</span><div class="journey-icon blue"><Activity :size="23" /></div><h3>{{ t.stepThree }}</h3><p>{{ t.stepThreeText }}</p><i class="journey-line"></i></article>
           </div>
+        </section>
+
+        <section class="audience-section">
+          <div class="section-heading reveal"><span class="section-kicker">ONE PLATFORM, MANY POSSIBILITIES</span><h2>{{ t.audienceTitle }}</h2><p>{{ t.audienceText }}</p></div>
+          <div class="audience-grid">
+            <article class="audience-card reveal"><div class="audience-top"><span class="audience-icon"><ShieldCheck :size="21" /></span><span class="audience-code">01 / ADMIN</span></div><h3>{{ t.admin }}</h3><p>{{ t.adminDesc }}</p><span class="audience-arrow"><ArrowUpRight :size="18" /></span><div class="audience-watermark">A</div></article>
+            <article class="audience-card reveal reveal-delay"><div class="audience-top"><span class="audience-icon cyan"><GraduationCap :size="21" /></span><span class="audience-code">02 / TEACH</span></div><h3>{{ t.teacher }}</h3><p>{{ t.teacherDesc }}</p><span class="audience-arrow"><ArrowUpRight :size="18" /></span><div class="audience-watermark">T</div></article>
+            <article class="audience-card reveal reveal-delay-two"><div class="audience-top"><span class="audience-icon blue"><BookOpen :size="21" /></span><span class="audience-code">03 / LEARN</span></div><h3>{{ t.student }}</h3><p>{{ t.studentDesc }}</p><span class="audience-arrow"><ArrowUpRight :size="18" /></span><div class="audience-watermark">S</div></article>
+          </div>
+          <div class="audience-note reveal"><Sparkles :size="17" /><span>{{ t.audienceNote }}</span></div>
         </section>
 
         <section id="preview" class="closing-band reveal"><div class="closing-glow"></div><span class="section-kicker">YOUR NEXT STEP STARTS HERE</span><h2>{{ t.closingTitle }}</h2><p>{{ t.closingText }}</p><button class="button button-primary button-large" @click="openAuth('login')">{{ t.closingButton }} <ArrowRight :size="17" /></button><div class="closing-mark">p⁺</div></section>
