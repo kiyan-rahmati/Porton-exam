@@ -417,7 +417,8 @@ function notifySaved() {
         <section class="catalog-bottom-cta"><div><span class="section-kicker">PROTON EXAM</span><h2>{{ isRtl ? 'هنوز مطمئن نیستید چه چیزی نیاز دارید؟' : 'Not sure what your organization needs?' }}</h2><p>{{ isRtl ? 'با نسخه نمایشی آشنا شوید و تجربه نقش‌های مختلف را ببینید.' : 'Explore the interactive product preview and see how each role works.' }}</p></div><button class="button button-outline button-large" @click="openAuth('login')">{{ isRtl ? 'مشاهده نسخه نمایشی' : 'Explore the demo' }} <ArrowRight :size="17" /></button></section>
         <footer class="public-footer"><span>© 2026 Proton Exam · V0.6.0</span><span>Designed around your needs <i>✦</i></span></footer>
       </main>
-\n      <main v-else class="login-layout">
+
+      <main v-else class="login-layout">
         <section class="login-intro"><button class="back-link" @click="showLogin = false"><ArrowLeft :size="16" /> {{ t.back }}</button><div class="login-brand-orbit"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-core"><span>p⁺</span></div></div><span class="section-kicker">PROTON EXAM · V0.6.0</span><h1>{{ authMode === 'login' ? t.signIn : t.register }}</h1><p>{{ authMode === 'login' ? t.demoNote : t.registerNote }}</p></section>
         <section class="login-panel">
           <div class="login-panel-head">
