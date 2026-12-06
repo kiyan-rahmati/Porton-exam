@@ -2,11 +2,10 @@
 import { computed, ref } from 'vue'
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, BookOpen, CalendarDays,
-  ChevronDown, CircleHelp, ClipboardCheck, Command, GraduationCap,
+  ChevronDown, CircleHelp, ClipboardCheck, GraduationCap,
   LayoutDashboard, Menu, Plus, Search, Settings2, ShieldCheck, Sparkles,
-  Users, X
+  Users
 } from 'lucide-vue-next'
-
 const activeNav = ref('Overview')
 const mobileOpen = ref(false)
 const greeting = computed(() => {
