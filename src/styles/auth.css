@@ -1,0 +1,7 @@
+.auth { min-height: calc(100vh - var(--header-h)); display: grid; grid-template-columns: .9fr 1.1fr }
+.auth__side { display: grid; place-items: center; background: radial-gradient(ellipse at 40% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--bg-2); border-inline-end: 1px solid var(--line) }
+.auth__panel { display: grid; place-items: center; padding: var(--sp-6) var(--sp-4) }
+.auth__card { width: min(440px, 100%) } .auth__card h1 { font-size: 30px; margin-bottom: var(--sp-2) } .auth__card form { margin-block: var(--sp-5) }
+.auth__switch { color: var(--muted); font-size: 14px }
+.demo-fill { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--sp-5); padding: var(--sp-4); border: 1px dashed var(--line); border-radius: var(--r-md) } .demo-fill small { width: 100%; display: flex; gap: 6px; align-items: center; color: var(--muted); font-weight: 700 } .demo-fill p { width: 100%; margin: 0 }
+@media (max-width: 860px) { .auth { grid-template-columns: 1fr } .auth__side { display: none } }

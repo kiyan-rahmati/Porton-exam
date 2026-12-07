@@ -1,0 +1,51 @@
+/* Design tokens: colors, type, spacing, radii, shadows, motion. Every other file consumes these. */
+:root {
+  --font-body: 'DM Sans', 'Vazirmatn', system-ui, sans-serif;
+  --font-head: 'Manrope', 'Vazirmatn', 'DM Sans', sans-serif;
+
+  --bg: #080913;
+  --bg-2: #0d0f1f;
+  --surface: #12142a;
+  --surface-2: #181b36;
+  --line: rgba(255, 255, 255, .09);
+  --text: #f3f1fb;
+  --muted: #9a9ab4;
+  --silver: #c9ced8;
+  --cyan: #68d5e5;
+  --accent: #a78bfa;
+  --accent-2: #7c5ce0;
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --danger: #f87171;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px; --sp-9: 104px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-xl: 26px;
+  --shadow-1: 0 6px 24px rgba(0, 0, 0, .22);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, .32);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: .18s; --t-med: .35s;
+  --header-h: 68px;
+  color-scheme: dark;
+}
+
+:root[data-mode='light'] {
+  --bg: #f4f5fb; --bg-2: #eceef8; --surface: #ffffff; --surface-2: #f3f4fb; --line: rgba(20, 21, 50, .12);
+  --text: #15162b; --muted: #5d5f7c; --silver: #6d7388; --shadow-1: 0 6px 20px rgba(40, 40, 90, .1); --shadow-2: 0 24px 50px rgba(40, 40, 90, .16);
+  color-scheme: light;
+}
+
+/* 12 accent themes (preserved from V0.10). Light mode darkens accents for contrast. */
+:root[data-theme='ocean'] { --accent: #67c9e8; --accent-2: #398dbb }
+:root[data-theme='emerald'] { --accent: #71d5ae; --accent-2: #309d79 }
+:root[data-theme='rose'] { --accent: #f29bb8; --accent-2: #c45c83 }
+:root[data-theme='amber'] { --accent: #f2bd67; --accent-2: #c58b36 }
+:root[data-theme='crimson'] { --accent: #f17c8e; --accent-2: #bd405c }
+:root[data-theme='sapphire'] { --accent: #78a9f5; --accent-2: #477acb }
+:root[data-theme='mint'] { --accent: #72d9c0; --accent-2: #35a88c }
+:root[data-theme='sunset'] { --accent: #f59b72; --accent-2: #d36b51 }
+:root[data-theme='graphite'] { --accent: #aeb8c7; --accent-2: #707d90 }
+:root[data-theme='lavender'] { --accent: #d1a8f4; --accent-2: #9d6acb }
+:root[data-theme='cyber'] { --accent: #6fe6ef; --accent-2: #7e6bf2 }
+:root[data-mode='light'][data-theme] { --accent-text: var(--accent-2) }
+:root { --accent-text: var(--accent) }
